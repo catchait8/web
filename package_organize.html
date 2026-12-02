@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>まるごと整理パッケージ（環境整理・最適化・セキュリティ） | CatchAIT</title>
+  <meta name="description" content="個人向けPC・スマホの環境整理・動作最適化・セキュリティ見直しを90〜120分でまとめて実施。オンライン＆一部エリア対面対応。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #070d18;
+      --dark:   #0f1b2d;
+      --surface:#132238;
+      --blue:   #2563eb;
+      --blue-l: #3b82f6;
+      --teal:   #0ea5e9;
+      --ok:     #22c55e;
+      --amber:  #f59e0b;
+      --rose:   #f43f5e;
+      --gray:   #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --font-sans: 'Noto Sans JP', 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --header-h: 56px;
+    }
+
+    html, body {
+      height: 100%; overflow: hidden;
+      font-family: var(--font-sans);
+      color: #f1f5f9; background: var(--navy);
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ── Unified Fixed Header (56px) ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); z-index: 100;
+      background: rgba(7, 13, 24, 0.88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
+    .logo span { color: var(--teal); }
+    nav { display: flex; align-items: center; gap: 10px; }
+    .nav-pill {
+      font-size: 0.76rem; color: #cbd5e1; padding: 5px 12px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); white-space: nowrap; transition: 0.2s;
+    }
+    .nav-pill:hover { border-color: var(--teal); color: #fff; }
+    .btn-cta {
+      background: var(--teal); color: #fff; padding: 6px 14px;
+      border-radius: 5px; font-weight: 600; font-size: 0.78rem; white-space: nowrap;
+    }
+    .btn-cta:hover { background: var(--blue-l); }
+
+    .hamburger {
+      width: 36px; height: 36px; background: transparent;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; position: relative;
+    }
+    .hamburger span {
+      position: absolute; left: 50%; top: 50%; width: 16px; height: 1.5px;
+      background: #fff; transform: translate(-50%, -50%); transition: 0.2s;
+    }
+    .hamburger span:nth-child(1) { transform: translate(-50%, calc(-50% - 5px)); }
+    .hamburger span:nth-child(3) { transform: translate(-50%, calc(-50% + 5px)); }
+    .hamburger.open span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translate(-50%, -50%) rotate(-45deg); }
+
+    .mobile-drawer {
+      position: fixed; top: var(--header-h); left: 0; right: 0;
+      background: rgba(10, 17, 30, 0.98); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 6px 24px 16px;
+      display: flex; flex-direction: column;
+      transform: translateY(-120%); opacity: 0; transition: 0.25s;
+      z-index: 99; pointer-events: none;
+    }
+    .mobile-drawer.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mobile-drawer a { padding: 11px 6px; font-size: 0.9rem; color: #e2e8f0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .mobile-drawer a:last-child { border-bottom: none; }
+    .mobile-drawer a.active { color: var(--teal); font-weight: 600; }
+
+    /* ── Deck & Slides + Stylish Transition ── */
+    .deck { height: 100dvh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+    .slide {
+      height: 100dvh; width: 100%; scroll-snap-align: start; scroll-snap-stop: always;
+      padding: calc(var(--header-h) + 14px) 42px 20px 28px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .slide-inner {
+      width: 100%; max-width: 1240px; height: 100%;
+      display: flex; flex-direction: column; justify-content: center;
+      opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(4px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.is-active .slide-inner { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .slide-inner { opacity: 1; transform: none; filter: none; transition: none; }
+    }
+
+    .slide-dots {
+      position: fixed; right: 14px; top: 50%; transform: translateY(-50%);
+      z-index: 90; display: flex; flex-direction: column; gap: 10px;
+    }
+    .slide-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.4);
+      padding: 0; transition: 0.2s;
+    }
+    .slide-dot.active { background: var(--teal); border-color: var(--teal); transform: scale(1.25); box-shadow: 0 0 10px rgba(14,165,233,0.7); }
+    .next-hint {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      font-family: var(--font-mono); font-size: 0.66rem; color: rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      padding: 2px 12px; border-radius: 999px;
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); border: 1px solid rgba(14,165,233,0.4);
+      padding: 3px 12px; border-radius: 999px; margin-bottom: 12px; width: fit-content;
+    }
+    .sec-title { font-size: clamp(1.4rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.32; color: #fff; margin-bottom: 10px; }
+    .sec-title em { font-style: normal; color: var(--teal); }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--teal); color: #fff; padding: 10px 22px;
+      border-radius: 6px; font-weight: 600; font-size: 0.88rem; border: none;
+      box-shadow: 0 6px 20px rgba(14,165,233,0.3); transition: 0.2s;
+    }
+    .btn-primary:hover { background: var(--blue-l); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.3); color: #fff;
+      padding: 10px 20px; border-radius: 6px; font-size: 0.86rem;
+      background: rgba(255,255,255,0.04); transition: 0.2s;
+    }
+
+    /* ── Slide 1: Hero + Self-Check Widget ── */
+    .s-hero {
+      background: radial-gradient(ellipse 75% 65% at 75% 35%, rgba(14,165,233,0.18), transparent 70%),
+                  linear-gradient(135deg, #070d18 0%, #0f1b2d 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center; }
+    .mode-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .mode-badge {
+      font-size: 0.74rem; padding: 3px 10px; border-radius: 5px;
+      background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); color: #86efac;
+    }
+    .hero-lead { font-size: clamp(0.86rem, 1.5vw, 1rem); color: #cbd5e1; line-height: 1.7; margin-bottom: 18px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .check-widget {
+      background: var(--surface); border: 1px solid rgba(14,165,233,0.3);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .check-widget h3 { font-size: 0.96rem; color: #fff; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .check-widget h3 span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--teal); }
+    .chk-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .chk-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 8px;
+      background: rgba(7,13,24,0.65); border: 1px solid var(--border);
+      font-size: 0.82rem; color: #cbd5e1; cursor: pointer; transition: 0.18s;
+      user-select: none;
+    }
+    .chk-item.checked { background: rgba(14,165,233,0.15); border-color: var(--teal); color: #fff; }
+    .chk-box {
+      width: 18px; height: 18px; border-radius: 4px;
+      border: 1.5px solid #64748b; display: grid; place-items: center;
+      font-size: 0.72rem; flex-shrink: 0;
+    }
+    .chk-item.checked .chk-box { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .chk-result {
+      padding: 9px 12px; border-radius: 8px;
+      background: rgba(245,158,11,0.12); border-left: 3px solid var(--amber);
+      font-size: 0.8rem; color: #fde68a;
+    }
+
+    /* ── Slide 2: 3 Pillars (Organize / Optimize / Security) ── */
+    .s-pillars { background: #0a1220; border-top: 1px solid var(--border); }
+    .pillar-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .p-tab {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--gray); padding: 7px 16px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 500; transition: 0.2s;
+    }
+    .p-tab.active { background: rgba(14,165,233,0.2); border-color: var(--teal); color: #fff; font-weight: 600; }
+    .p-tab span { font-family: var(--font-mono); color: var(--teal); margin-right: 5px; font-size: 0.76rem; }
+
+    .pillar-stage {
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 26px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px 26px;
+    }
+    .pillar-left h2 { font-size: clamp(1.25rem, 2.4vw, 1.65rem); margin-bottom: 8px; color: #fff; }
+    .pillar-left p { font-size: 0.9rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 14px; }
+    .pillar-tip {
+      background: rgba(14,165,233,0.1); border-left: 3px solid var(--teal);
+      padding: 10px 14px; border-radius: 0 8px 8px 0;
+      font-size: 0.82rem; color: #e2e8f0;
+    }
+    .pillar-tip small { display: block; font-family: var(--font-mono); font-size: 0.68rem; color: var(--teal); margin-bottom: 2px; }
+    .task-grid { display: flex; flex-direction: column; gap: 10px; }
+    .task-row {
+      background: rgba(7,13,24,0.7); border: 1px solid var(--border);
+      border-radius: 9px; padding: 11px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .task-row strong { display: block; font-size: 0.88rem; color: #fff; }
+    .task-row span { font-size: 0.78rem; color: var(--gray); }
+    .task-badge {
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--ok);
+      background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3);
+      padding: 3px 8px; border-radius: 4px; white-space: nowrap;
+    }
+
+    /* ── Slide 3: Privacy Policy & Before/After ── */
+    .s-trust { background: var(--navy); border-top: 1px solid var(--border); }
+    .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+    .trust-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .trust-card h3 { font-size: 1.1rem; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .privacy-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .privacy-list li {
+      padding: 10px 14px; background: rgba(7,13,24,0.65);
+      border-left: 3px solid var(--ok); border-radius: 0 8px 8px 0;
+      font-size: 0.85rem; color: #e2e8f0; line-height: 1.55;
+    }
+    .privacy-list li b { display: block; color: #86efac; font-size: 0.86rem; margin-bottom: 2px; }
+
+    .ba-list { display: flex; flex-direction: column; gap: 10px; }
+    .ba-row {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
+      padding: 10px 12px; background: rgba(7,13,24,0.65);
+      border: 1px solid var(--border); border-radius: 9px; font-size: 0.8rem;
+    }
+    .ba-row .old { color: #94a3b8; }
+    .ba-row .arr { color: var(--teal); font-weight: 700; }
+    .ba-row .new { color: #fff; font-weight: 600; }
+
+    /* ── Slide 4: Package Price & CTA ── */
+    .s-offer {
+      background: radial-gradient(ellipse 70% 70% at 50% 25%, rgba(14,165,233,0.16), transparent 70%), #0a1220;
+      border-top: 1px solid var(--border);
+    }
+    .offer-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: stretch; margin-bottom: 16px; }
+    .pkg-card {
+      background: linear-gradient(135deg, rgba(14,165,233,0.12), var(--surface));
+      border: 2px solid var(--teal); border-radius: 16px; padding: 24px 26px;
+      position: relative;
+    }
+    .pkg-badge {
+      position: absolute; top: -11px; left: 24px;
+      background: var(--amber); color: #070d18; font-size: 0.72rem; font-weight: 700;
+      padding: 2px 12px; border-radius: 999px;
+    }
+    .pkg-card h2 { font-size: 1.45rem; color: #fff; margin-bottom: 6px; }
+    .pkg-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .pkg-strike { text-decoration: line-through; color: var(--gray); font-size: 1rem; }
+    .pkg-price { font-size: 2rem; font-weight: 700; color: #fbbf24; font-family: var(--font-mono); }
+    .pkg-meta { font-size: 0.82rem; color: #cbd5e1; }
+    .pkg-features { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .pkg-features li { font-size: 0.82rem; color: #e2e8f0; padding-left: 16px; position: relative; }
+    .pkg-features li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+
+    .area-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .area-card h3 { font-size: 1.08rem; color: #fff; margin-bottom: 10px; }
+    .area-card p { font-size: 0.84rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 12px; }
+    .area-note {
+      font-size: 0.78rem; color: var(--gray); background: rgba(7,13,24,0.65);
+      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .mini-footer {
+      border-top: 1px solid var(--border); padding-top: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; font-size: 0.76rem; color: #64748b;
+    }
+    .mini-footer a:hover { color: var(--teal); }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-grid, .pillar-stage, .trust-grid, .offer-grid { grid-template-columns: 1fr; gap: 14px; }
+      .nav-pill { display: none; }
+    }
+    @media (max-width: 720px) and (orientation: portrait) {
+      .slide { height: auto; min-height: 100dvh; padding: calc(var(--header-h) + 18px) 32px 34px 16px; }
+      .pkg-features { grid-template-columns: 1fr; }
+    }
+    @media (max-height: 460px) and (orientation: landscape) {
+      :root { --header-h: 46px; }
+      .slide { padding: calc(var(--header-h) + 6px) 36px 10px 18px; }
+      .sec-title { font-size: 1.3rem; margin-bottom: 6px; }
+      .hero-lead { font-size: 0.78rem; margin-bottom: 10px; line-height: 1.5; }
+      .check-widget { padding: 12px 14px; }
+      .chk-list { gap: 5px; margin-bottom: 8px; }
+      .chk-item { padding: 6px 10px; font-size: 0.75rem; }
+      .pillar-stage { padding: 14px 16px; gap: 16px; }
+      .task-row { padding: 7px 10px; }
+      .trust-card { padding: 14px; }
+      .privacy-list { gap: 7px; }
+      .privacy-list li { padding: 7px 10px; font-size: 0.75rem; }
+      .pkg-card, .area-card { padding: 14px 16px; }
+      .pkg-price { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Catch<span>AIT</span></a>
+    <nav>
+      <a class="nav-pill" href="usecase_webcam.html">Webカメラ事例</a>
+      <a class="nav-pill" href="usecase_ai.html">AI業務事例</a>
+      <a href="hearing_form.html" class="btn-cta">いますぐ無料相談</a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="メニュー" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">ホーム</a>
+    <a href="package_organize.html" class="active">まるごと整理パッケージ</a>
+    <a href="usecase_webcam.html">ユースケース（Webカメラ検知）</a>
+    <a href="usecase_ai.html">ユースケース（AI・業務自動化）</a>
+    <a href="Apps/objDetectionPoc/index.html" target="_blank">人物検知ブラウザデモ (PoC)</a>
+    <a href="aboutUS.html">About Us</a>
+    <a href="hearing_form.html">無料相談・ヒアリングシート</a>
+  </div>
+
+  <div class="slide-dots" aria-label="セクション移動">
+    <button class="slide-dot active" data-slide="0" aria-label="概要"></button>
+    <button class="slide-dot" data-slide="1" aria-label="パッケージ内容"></button>
+    <button class="slide-dot" data-slide="2" aria-label="安心の進め方"></button>
+    <button class="slide-dot" data-slide="3" aria-label="料金と申し込み"></button>
+  </div>
+
+  <main class="deck" id="deck">
+
+    <!-- ════ SLIDE 1: HERO + CHECKLIST ════ -->
+    <section class="slide s-hero is-active" data-idx="0">
+      <div class="slide-inner">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Personal Package · Organize</span>
+            <div class="mode-badges">
+              <span class="mode-badge">✓ 全国オンライン対応</span>
+              <span class="mode-badge">✓ 一部エリア対面（F2F）可</span>
+            </div>
+            <h1 class="sec-title">PC・スマホの<br /><em>「重い・散らかる・不安」</em>を<br />まるごとスッキリ。</h1>
+            <p class="hero-lead">
+              環境の整理・動作の最適化・セキュリティ見直しを1つのパッケージで実施。買い替えの前に、いまの環境を安全で快適な状態へ整えます。
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-primary" onclick="goSlide(1)">パッケージ内容を見る ↓</button>
+              <a href="hearing_form.html" class="btn-ghost">無料相談する</a>
+            </div>
+          </div>
+
+          <div class="check-widget">
+            <h3>いまの環境セルフチェック <span id="chkCount">2 / 4 選択中</span></h3>
+            <div class="chk-list" id="chkList">
+              <div class="chk-item checked" data-chk="0"><span class="chk-box">✓</span><span>写真・動画・クラウド容量がいつもギリギリ</span></div>
+              <div class="chk-item checked" data-chk="1"><span class="chk-box">✓</span><span>同じパスワードを使い回していて少し怖い</span></div>
+              <div class="chk-item" data-chk="2"><span class="chk-box"></span><span>PCやスマホの動作が重く、通知やアプリが多い</span></div>
+              <div class="chk-item" data-chk="3"><span class="chk-box"></span><span>不要なサブスク・追加課金を払っている気がする</span></div>
+            </div>
+            <div class="chk-result" id="chkResult">
+              2つ以上当てはまる方は「まるごと整理パッケージ」で大幅な改善が見込めます。
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="next-hint" type="button" onclick="goSlide(1)">NEXT · パッケージ内容 ▾</button>
+    </section>
+
+    <!-- ════ SLIDE 2: 3 PILLARS ════ -->
+    <section class="slide s-pillars" data-idx="1">
+      <div class="slide-inner">
+        <div class="pillar-tabs" role="tablist">
+          <button class="p-tab active" data-p="organize"><span>01</span>環境整理 (Organize)</button>
+          <button class="p-tab" data-p="optimize"><span>02</span>動作最適化 (Optimize)</button>
+          <button class="p-tab" data-p="security"><span>03</span>セキュリティ見直し (Security)</button>
+        </div>
+
+        <div class="pillar-stage">
+          <div class="pillar-left">
+            <span class="eyebrow" id="pEyebrow" style="margin-bottom:8px;">STEP 01 · ORGANIZE</span>
+            <h2 id="pTitle">散らかったデータ・アプリ・課金を棚卸し</h2>
+            <p id="pDesc">デスクトップやダウンロードフォルダ、スマホのアプリやクラウド容量を整理し、必要なものにすぐ辿り着ける状態にします。</p>
+            <div class="pillar-tip">
+              <small>PROMOTION POINT</small>
+              <span id="pTip">使っていないクラウド追加課金やサブスクが見つかり、毎月の固定費が下がるケースも多数あります。</span>
+            </div>
+          </div>
+
+          <div class="task-grid" id="pTasks"></div>
+        </div>
+      </div>
+      <button class="next-hint" type="button" onclick="goSlide(2)">NEXT · 安心の進め方 ▾</button>
+    </section>
+
+    <!-- ════ SLIDE 3: PRIVACY & BEFORE/AFTER ════ -->
+    <section class="slide s-trust" data-idx="2">
+      <div class="slide-inner">
+        <span class="eyebrow">Privacy &amp; Impact</span>
+        <h2 class="sec-title">見られたくないものは「見せない」進め方</h2>
+        <div class="trust-grid">
+          <div class="trust-card">
+            <h3>🔒 プライバシー保護の3原則</h3>
+            <ul class="privacy-list">
+              <li><b>操作はご自身の手元で実施</b>画面共有を見ながら手順をご案内するため、勝手にPCを遠隔操作しません。</li>
+              <li><b>機密フォルダ・口座情報は非公開でOK</b>プライベート写真や銀行・決済画面は共有を一時停止したまま進められます。</li>
+              <li><b>パスワードや個人データは一切保持しません</b>作業終了後、お客様の認証情報やログがこちらに残ることはありません。</li>
+            </ul>
+          </div>
+
+          <div class="trust-card">
+            <h3>✨ 実施後の変化（Before / After）</h3>
+            <div class="ba-list">
+              <div class="ba-row"><span class="old">容量不足で課金寸前</span><span class="arr">→</span><span class="new">重複整理で空き容量を回復</span></div>
+              <div class="ba-row"><span class="old">起動・動作が遅い</span><span class="arr">→</span><span class="new">不要常駐を止めサクサク動作</span></div>
+              <div class="ba-row"><span class="old">パスワード使い回し</span><span class="arr">→</span><span class="new">管理ツール＋2FAで安全化</span></div>
+              <div class="ba-row"><span class="old">何の課金か不明</span><span class="arr">→</span><span class="new">不要サブスク解約で固定費減</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="next-hint" type="button" onclick="goSlide(3)">NEXT · 料金とお申し込み ▾</button>
+    </section>
+
+    <!-- ════ SLIDE 4: PACKAGE OFFER & CTA ════ -->
+    <section class="slide s-offer" data-idx="3">
+      <div class="slide-inner">
+        <div class="offer-grid">
+          <div class="pkg-card">
+            <span class="pkg-badge">初回特別パッケージ</span>
+            <h2>まるごと整理パッケージ</h2>
+            <div class="pkg-price-row">
+              <span class="pkg-strike">通常 ¥12,000</span>
+              <span class="pkg-price">¥9,800</span>
+              <span class="pkg-meta">（税込 / 所要 90〜120分）</span>
+            </div>
+            <ul class="pkg-features">
+              <li>PC・スマホの環境整理</li>
+              <li>クラウド容量（Google/iCloud）最適化</li>
+              <li>動作軽量化・バックアップ確認</li>
+              <li>パスワード管理＋2段階認証設定</li>
+              <li>不要サブスク・拡張機能チェック</li>
+              <li>今後の運用ワンポイント資料付き</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="hearing_form.html" class="btn-primary">パッケージを申し込む / 無料相談</a>
+            </div>
+          </div>
+
+          <div class="area-card">
+            <h3>提供方法：オンライン ＋ 一部エリア対面（F2F）</h3>
+            <p>
+              <strong>オンライン（全国対応）</strong>：Zoom / Google Meet 等の画面共有で、ご自身のペースで進められます。<br />
+              <strong>対面（F2F）対応</strong>：一部エリアでは直接お伺い・お会いしてのサポートも可能です。
+            </p>
+            <div class="area-note">
+              💡 「まずは1つだけ相談したい」という方は、単発60分の <strong>One time support（¥6,000）</strong> もご利用いただけます。
+            </div>
+          </div>
+        </div>
+
+        <footer class="mini-footer">
+          <span>&copy; 2026 CatchAIT / Catch8. All rights reserved.</span>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <a href="index.html">ホームへ戻る</a>
+            <a href="usecase_webcam.html">Webカメラ事例</a>
+            <a href="usecase_ai.html">AI業務事例</a>
+            <a href="tokutei.html">特定商取引法に基づく表示</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ── Drawer ── */
+    (function () {
+      const btn = document.getElementById('hamburger');
+      const drawer = document.getElementById('mobileDrawer');
+      const close = () => { btn.classList.remove('open'); drawer.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
+      btn.addEventListener('click', () => {
+        const open = btn.classList.toggle('open');
+        drawer.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+      document.addEventListener('click', e => { if (drawer.classList.contains('open') && !drawer.contains(e.target) && !btn.contains(e.target)) close(); });
+    })();
+
+    /* ── Slide Navigation & Active Animation ── */
+    const deck = document.getElementById('deck');
+    const dots = document.querySelectorAll('.slide-dot');
+    const slides = document.querySelectorAll('.slide');
+    function goSlide(idx) { slides[idx]?.scrollIntoView({ behavior: 'smooth' }); }
+    dots.forEach(d => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-active');
+          const i = Number(en.target.dataset.idx);
+          dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+        }
+      });
+    }, { root: deck, threshold: 0.45 });
+    slides.forEach(s => obs.observe(s));
+
+    /* ── Self-Check Interactive Widget ── */
+    document.querySelectorAll('.chk-item').forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('checked');
+        item.querySelector('.chk-box').textContent = item.classList.contains('checked') ? '✓' : '';
+        const n = document.querySelectorAll('.chk-item.checked').length;
+        document.getElementById('chkCount').textContent = `${n} / 4 選択中`;
+        const res = document.getElementById('chkResult');
+        if (n === 0) res.textContent = '気になる項目をクリックしてチェックしてみてください。';
+        else if (n === 1) res.textContent = '1点のみのお悩みは「One time support (60分 ¥6,000)」もおすすめです。';
+        else res.textContent = `${n}つ当てはまる方は「まるごと整理パッケージ」で大幅な改善が見込めます。`;
+      });
+    });
+
+    /* ── 3 Pillars Data ── */
+    const PILLARS = {
+      organize: {
+        eyebrow: 'STEP 01 · ORGANIZE',
+        title: '散らかったデータ・アプリ・課金を棚卸し',
+        desc: 'デスクトップやダウンロードフォルダ、スマホのアプリやクラウド容量を整理し、必要なものにすぐ辿り着ける状態にします。',
+        tip: '使っていないクラウド追加課金やサブスクが見つかり、毎月の固定費が下がるケースも多数あります。',
+        tasks: [
+          ['ファイル・写真・重複データの整理', '散乱したフォルダ構造とクラウド容量をスッキリ整理', '整理'],
+          ['不要アプリ・ブラウザタブ・通知の削減', '集中を妨げる通知や使っていないアプリを棚卸し', '快適化'],
+          ['Google Drive / iCloud / サブスク見直し', '重複契約や不要な月額課金がないか点検', '節約']
+        ]
+      },
+      optimize: {
+        eyebrow: 'STEP 02 · OPTIMIZE',
+        title: '買い替え前に「本来の速さ」を取り戻す',
+        desc: 'PCやスマホが重くなる原因（自動起動アプリ、空き容量不足、同期設定の競合）を特定してチューニングします。',
+        tip: '「PCが重いから買い替えようか」と相談された方が、最適化だけで快適になり買い替え不要になった例もあります。',
+        tasks: [
+          ['スタートアップ・常駐ソフトの軽量化', '起動を遅くしている裏側プログラムを整理', '高速化'],
+          ['PC・スマホ間のデータ連携最適化', '写真・メモ・予定をシームレスに同期する設定', '効率化'],
+          ['データ消失を防ぐバックアップ確認', '万が一の故障に備えた最低限の保全ルート構築', '安心']
+        ]
+      },
+      security: {
+        eyebrow: 'STEP 03 · SECURITY',
+        title: '「乗っ取り・詐欺」への不安を根本から解消',
+        desc: 'パスワードの使い回しや危険なブラウザ拡張、2段階認証の未設定を点検し、個人でも無理なく続けられる安全環境を作ります。',
+        tip: '複雑な管理を強いるのではなく、標準機能やパスワードマネージャーを使って「楽なのに安全」な仕組みにします。',
+        tasks: [
+          ['パスワード管理ツールの導入・整理', '使い回しをやめ、覚える負担を減らす安全な管理', '安全化'],
+          ['主要アカウントの2段階認証（2FA）設定', 'Google / LINE / SNS等の不正ログイン対策', '防御'],
+          ['OS・ブラウザ・怪しい拡張機能の点検', 'フィッシングや不要な権限付与のリスクを排除', '診断']
+        ]
+      }
+    };
+
+    function renderPillar(key) {
+      const d = PILLARS[key];
+      document.getElementById('pEyebrow').textContent = d.eyebrow;
+      document.getElementById('pTitle').textContent = d.title;
+      document.getElementById('pDesc').textContent = d.desc;
+      document.getElementById('pTip').textContent = d.tip;
+      document.getElementById('pTasks').innerHTML = d.tasks.map(([t, sub, badge]) => `
+        <div class="task-row">
+          <div><strong>${t}</strong><span>${sub}</span></div>
+          <span class="task-badge">${badge}</span>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.p-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.p-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderPillar(tab.dataset.p);
+      });
+    });
+
+    renderPillar('organize');
+  </script>
+</body>
+</html>
