@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>年末のスマホ大掃除（90分）｜Catch8</title>
+  <meta name="description" content="年内にスマホとPCの中身を一度すっきり整える90分サポート。写真・アプリ・クラウド容量・パスワードと2段階認証・LINE整理まで。現在モニター実施中。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --navy:    #070d18;
+      --dark:    #0f1b2d;
+      --surface: #132238;
+      --blue:    #2563eb;
+      --blue-l:  #3b82f6;
+      --teal:    #0ea5e9;
+      --ok:      #22c55e;
+      --amber:   #f59e0b;
+      --gray:    #94a3b8;
+      --border:  rgba(255, 255, 255, 0.1);
+      --font-sans: 'Noto Sans JP', 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --header-h: 56px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: #f1f5f9;
+      background: var(--navy);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ── Header (56px 統一) ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); z-index: 100;
+      background: rgba(7, 13, 24, 0.9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
+    .logo span { color: var(--teal); }
+    nav { display: flex; align-items: center; gap: 10px; }
+    .nav-pill {
+      font-size: 0.76rem; color: #cbd5e1; padding: 5px 12px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); white-space: nowrap; transition: 0.2s;
+    }
+    .nav-pill:hover { border-color: var(--teal); color: #fff; }
+    .btn-cta {
+      background: var(--teal); color: #fff; padding: 6px 14px;
+      border-radius: 5px; font-weight: 600; font-size: 0.78rem; white-space: nowrap;
+    }
+    .btn-cta:hover { background: var(--blue-l); }
+
+    .hamburger {
+      width: 36px; height: 36px; background: transparent;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; position: relative;
+    }
+    .hamburger span {
+      position: absolute; left: 50%; top: 50%; width: 16px; height: 1.5px;
+      background: #fff; transform: translate(-50%, -50%); transition: 0.2s;
+    }
+    .hamburger span:nth-child(1) { transform: translate(-50%, calc(-50% - 5px)); }
+    .hamburger span:nth-child(3) { transform: translate(-50%, calc(-50% + 5px)); }
+    .hamburger.open span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translate(-50%, -50%) rotate(-45deg); }
+
+    .mobile-drawer {
+      position: fixed; top: var(--header-h); left: 0; right: 0;
+      background: rgba(10, 17, 30, 0.98); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 6px 24px 16px;
+      display: flex; flex-direction: column;
+      transform: translateY(-120%); opacity: 0; transition: 0.25s;
+      z-index: 99; pointer-events: none;
+    }
+    .mobile-drawer.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mobile-drawer a { padding: 11px 6px; font-size: 0.9rem; color: #e2e8f0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .mobile-drawer a:last-child { border-bottom: none; }
+    .mobile-drawer a.active { color: var(--teal); font-weight: 600; }
+
+    /* ── Sections & Containers ── */
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+      font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); border: 1px solid rgba(14,165,233,0.4);
+      padding: 3px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .sec-title { font-size: clamp(1.4rem, 3.2vw, 2.1rem); font-weight: 700; line-height: 1.38; color: #fff; margin-bottom: 14px; }
+    .sec-title em { font-style: normal; color: var(--teal); }
+    .sec-lead { font-size: 0.94rem; color: var(--gray); max-width: 680px; line-height: 1.8; margin-bottom: 28px; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--teal); color: #fff; padding: 12px 24px;
+      border-radius: 6px; font-weight: 600; font-size: 0.92rem; border: none;
+      box-shadow: 0 6px 20px rgba(14,165,233,0.3); transition: 0.2s;
+    }
+    .btn-primary:hover { background: var(--blue-l); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.3); color: #fff;
+      padding: 12px 22px; border-radius: 6px; font-size: 0.9rem;
+      background: rgba(255,255,255,0.04); transition: 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--teal); }
+
+    /* ── 1. Hero ── */
+    .hero {
+      border-top: none;
+      padding: calc(var(--header-h) + 56px) 0 72px;
+      background: radial-gradient(ellipse 80% 60% at 50% 25%, rgba(14,165,233,0.18), transparent 70%),
+                  linear-gradient(135deg, #070d18 0%, #0f1b2d 100%);
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+    .hero h1 em { font-style: normal; color: var(--teal); }
+    .hero p { font-size: 0.98rem; color: #cbd5e1; max-width: 600px; margin: 0 auto 24px; line-height: 1.85; }
+    .hero-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .badge-pill {
+      font-size: 0.76rem; padding: 4px 12px; border-radius: 999px;
+      background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); color: #86efac;
+    }
+    .badge-pill.monitor {
+      background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #fde68a;
+    }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── 2. こんなお悩み ── */
+    .s-alt { background: #0a1220; }
+    .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pain-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--teal); border-radius: 10px;
+      padding: 16px 18px; font-size: 0.9rem; color: #e2e8f0;
+    }
+
+    /* ── 3. 当日の流れ（90分） ── */
+    .flow-list { display: flex; flex-direction: column; gap: 14px; }
+    .flow-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px;
+      display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center;
+    }
+    .flow-time {
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+      color: var(--teal); background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.3); border-radius: 8px;
+      padding: 8px 10px; text-align: center;
+    }
+    .flow-card h3 { font-size: 1.02rem; color: #fff; margin-bottom: 4px; }
+    .flow-card p { font-size: 0.86rem; color: var(--gray); line-height: 1.65; }
+    .privacy-note {
+      margin-top: 20px; padding: 14px 18px; border-radius: 8px;
+      background: rgba(34,197,94,0.08); border-left: 3px solid var(--ok);
+      font-size: 0.86rem; color: #cbd5e1;
+    }
+
+    /* ── 4. 持ち物・事前準備 ── */
+    .prep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .prep-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 18px;
+    }
+    .prep-card h3 { font-size: 0.96rem; color: var(--teal); margin-bottom: 6px; }
+    .prep-card p { font-size: 0.84rem; color: #cbd5e1; line-height: 1.65; }
+
+    /* ── 5. 料金（package_organize.html と完全統一） ── */
+    .pkg-card {
+      background: linear-gradient(135deg, rgba(14,165,233,0.12), var(--surface));
+      border: 2px solid var(--teal); border-radius: 16px; padding: 28px 26px;
+      position: relative; max-width: 720px; margin: 0 auto;
+    }
+    .pkg-badge {
+      position: absolute; top: -12px; left: 24px;
+      background: var(--amber); color: #070d18; font-size: 0.74rem; font-weight: 700;
+      padding: 3px 12px; border-radius: 999px;
+    }
+    .pkg-card h3 { font-size: 1.35rem; color: #fff; margin-bottom: 8px; }
+    .pkg-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .pkg-strike { text-decoration: line-through; color: var(--gray); font-size: 1rem; }
+    .pkg-price { font-size: 2rem; font-weight: 700; color: #fbbf24; font-family: var(--font-mono); }
+    .pkg-meta { font-size: 0.85rem; color: #cbd5e1; }
+    .pkg-features { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+    .pkg-features li { font-size: 0.85rem; color: #e2e8f0; padding-left: 18px; position: relative; }
+    .pkg-features li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+
+    /* ── 6. よくある質問 ── */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px 20px;
+    }
+    .faq-item h3 { font-size: 0.96rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { font-size: 0.86rem; color: #cbd5e1; line-height: 1.7; }
+
+    /* ── 7. Footer ── */
+    footer {
+      background: #050911; border-top: 1px solid var(--border);
+      color: var(--gray); padding: 32px 20px; text-align: center; font-size: 0.78rem;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+    .footer-links a { color: #cbd5e1; }
+    .footer-links a:hover { color: var(--teal); }
+
+    @media (max-width: 720px) {
+      .nav-pill { display: none; }
+      .pain-grid, .prep-grid, .pkg-features { grid-template-columns: 1fr; }
+      .flow-card { grid-template-columns: 1fr; gap: 10px; }
+      section { padding: 52px 0; }
+      .hero { padding: calc(var(--header-h) + 36px) 0 52px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Catch<span>AIT</span></a>
+    <nav>
+      <a class="nav-pill" href="package_organize.html">まるごと整理パッケージ</a>
+      <a class="nav-pill" href="index.html">ホーム</a>
+      <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-cta">無料相談を予約</a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="メニュー" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">ホーム</a>
+    <a href="year_end_cleanup.html" class="active">年末のスマホ大掃除（90分）</a>
+    <a href="package_organize.html">まるごと整理パッケージ</a>
+    <a href="usecase_webcam.html">ユースケース（Webカメラ検知）</a>
+    <a href="usecase_ai.html">ユースケース（AI・業務自動化）</a>
+    <a href="aboutUS.html">About Us</a>
+    <a href="hearing_form.html">ヒアリングシート</a>
+  </div>
+
+  <!-- ════ 1. HERO ════ -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Year-End Cleanup · 90 min</span>
+      <div class="hero-badges">
+        <span class="badge-pill monitor">現在モニター実施中</span>
+        <span class="badge-pill">全国オンライン / 一都三県は対面可</span>
+        <span class="badge-pill">個人・個人事業主向け</span>
+      </div>
+      <h1><em>年末のスマホ大掃除</em>（90分）<br />年内に、スマホとPCをすっきり整える</h1>
+      <p>
+        溜まった写真やアプリ、ギリギリのクラウド容量、気になっているパスワード管理やLINEの整理まで。
+        年内に一度まとめて整えて、来年の業務や日常の「自動化の種」も1つ見つけましょう。
+      </p>
+      <div class="actions">
+        <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">パッケージを申し込む</a>
+        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 2. こんなお悩み ════ -->
+  <section class="s-alt">
+    <div class="container">
+      <span class="eyebrow">Checklist</span>
+      <h2 class="sec-title">こんなお悩み、今年のうちに片付けませんか？</h2>
+      <div class="pain-grid">
+        <div class="pain-card">写真やスクリーンショット、使っていないアプリが溜まってスマホが重い</div>
+        <div class="pain-card">Google Drive や iCloud の「空き容量不足」の通知がずっと気になっている</div>
+        <div class="pain-card">パスワードの使い回しや2段階認証の未設定が怖いが、一人だと後回しになる</div>
+        <div class="pain-card">連絡先やLINEのトーク・公式アカウントが散らかって大事な連絡が埋もれる</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 3. 当日の流れ（90分） ════ -->
+  <section>
+    <div class="container">
+      <span class="eyebrow">90-Min Flow</span>
+      <h2 class="sec-title">当日の流れ（90分）</h2>
+      <p class="sec-lead">オンラインの画面共有で、ご自身の操作をガイドしながら進めます。難しい専門用語は使いません。</p>
+      <div class="flow-list">
+        <div class="flow-card">
+          <div class="flow-time">0〜15分</div>
+          <div>
+            <h3>現状の棚卸し・優先順位決め</h3>
+            <p>いま一番困っていること（容量・動作・セキュリティ・LINE整理など）を伺い、90分の進め方を決めます。</p>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-time">15〜45分</div>
+          <div>
+            <h3>写真・アプリ・通知 ＆ クラウド空き容量の整理</h3>
+            <p>不要アプリ・通知の整理と、Google Drive / iCloud 等の容量を圧迫しているデータの整理を進めます。</p>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-time">45〜70分</div>
+          <div>
+            <h3>パスワード・2段階認証の見直し ＆ LINE・連絡先整理</h3>
+            <p>主要アカウントの2段階認証やパスワード管理の整え方を確認し、LINEや連絡先の整理を行います。</p>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-time">70〜90分</div>
+          <div>
+            <h3>来年の「自動化の種」を1つ見つける</h3>
+            <p>日常や業務で「毎回手でやっている作業」を1つピックアップし、来年に向けた時短・自動化のアイデアをご提案します。</p>
+          </div>
+        </div>
+      </div>
+      <div class="privacy-note">
+        🔒 <strong>プライバシー保護について</strong>：サポートは原則としてお客様ご自身の操作で進め、パスワードそのものは一切お聞きしません・お預かりしません。見られたくないフォルダや口座画面は非公開のまま進められます。
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 4. 持ち物・事前準備 ════ -->
+  <section class="s-alt">
+    <div class="container">
+      <span class="eyebrow">Preparation</span>
+      <h2 class="sec-title">当日の持ち物・事前準備</h2>
+      <div class="prep-grid">
+        <div class="prep-card">
+          <h3>1. 整理したい端末</h3>
+          <p>お使いのスマートフォン、および（あわせて整えたい場合は）PCをご用意ください。</p>
+        </div>
+        <div class="prep-card">
+          <h3>2. オンライン環境</h3>
+          <p>Google Meet に接続できる環境（Wi-Fi 推奨）。充電ケーブルも手元にあると安心です。</p>
+        </div>
+        <div class="prep-card">
+          <h3>3. 気になっているメモ</h3>
+          <p>「この通知を止めたい」「この容量を減らしたい」など、ざっくりとしたメモがあれば十分です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 5. 料金（package_organize.html と統一） ════ -->
+  <section id="pricing">
+    <div class="container">
+      <span class="eyebrow">Pricing</span>
+      <h2 class="sec-title" style="text-align:center;">料金</h2>
+      <p class="sec-lead" style="text-align:center;margin:0 auto 32px;">年内の大掃除には「PC・スマホまるごと整理パッケージ（90分）」をご利用いただけます。</p>
+
+      <div class="pkg-card">
+        <span class="pkg-badge">初回特別パッケージ</span>
+        <h3>PC・スマホまるごと整理パッケージ（90分）</h3>
+        <div class="pkg-price-row">
+          <span class="pkg-strike">通常 ¥12,000</span>
+          <span class="pkg-price">¥9,800</span>
+          <span class="pkg-meta">（税込 / 所要 90〜120分）</span>
+        </div>
+        <ul class="pkg-features">
+          <li>PC・スマホの環境整理</li>
+          <li>クラウド容量（Google/iCloud）最適化</li>
+          <li>動作軽量化・バックアップ確認</li>
+          <li>パスワード管理＋2段階認証設定</li>
+          <li>不要サブスク・拡張機能チェック</li>
+          <li>今後の運用ワンポイント資料付き</li>
+        </ul>
+        <div class="actions">
+          <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">パッケージを申し込む</a>
+          <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 6. よくある質問 ════ -->
+  <section class="s-alt">
+    <div class="container">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sec-title">よくある質問</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Q. パスワードやプライベートな写真を相手に見せる必要はありますか？</h3>
+          <p>いいえ、ありません。操作は画面共有でガイドしながらご自身の手元で行っていただくため、パスワードをお聞きしたり保存したりすることはありません。プライベートな画面は一時的に共有を止めて進められます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. スマホだけでも参加できますか？</h3>
+          <p>
+            はい、スマホだけでも大丈夫です。オンライン（Google Meet）で画面を共有しながら一緒に整理できますし、PC とスマホの両方をまとめて整えることも可能です。<br />
+            なお、おすすめは本件に集中できるお時間を確保いただき、カフェなどの落ち着いた場所で直接お会いしながら進める方法です。対面であれば操作や画面の確認に時間を要さずスムーズに進みます。<strong>一都三県</strong>であれば対面での対応が可能ですので、それ以外の地域の方もまずはお気軽にご相談ください。
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 申し込む前に、自分の環境でも対応できるか相談できますか？</h3>
+          <p>はい。まずは 30分の無料相談（Google Meet）にてお悩みを伺い、当日の進め方をご案内できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 7. BOTTOM CTA ════ -->
+  <section style="text-align:center;">
+    <div class="container">
+      <span class="eyebrow">Ready for 2027</span>
+      <h2 class="sec-title">すっきりした端末で、新しい年を迎えましょう</h2>
+      <p class="sec-lead" style="margin:0 auto 24px;">まずは無料相談で話してみるだけでも歓迎です。</p>
+      <div class="actions">
+        <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">パッケージを申し込む</a>
+        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">ホーム</a>
+      <a href="package_organize.html">まるごと整理パッケージ</a>
+      <a href="usecase_webcam.html">Webカメラ事例</a>
+      <a href="usecase_ai.html">AI業務自動化事例</a>
+      <a href="tokutei.html">特定商取引法に基づく表示</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 CatchAIT / Catch8（運営責任者：飛松章太 / <a href="mailto:catch.ait.8@gmail.com" style="text-decoration:underline;">catch.ait.8@gmail.com</a>）. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('hamburger');
+      const drawer = document.getElementById('mobileDrawer');
+      const close = () => { btn.classList.remove('open'); drawer.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
+      btn.addEventListener('click', () => {
+        const open = btn.classList.toggle('open');
+        drawer.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+      document.addEventListener('click', e => { if (drawer.classList.contains('open') && !drawer.contains(e.target) && !btn.contains(e.target)) close(); });
+    })();
+  </script>
+</body>
+</html>
