@@ -420,7 +420,7 @@
   </main>
 
   <footer>
-    &copy; 2026 <span>CatchAIT</span> / Catch8 ｜ <a href="index.html" style="color:inherit;text-decoration:underline;">ホームへ戻る</a> ｜ <a href="tokutei.html" style="color:inherit;text-decoration:underline;">特定商取引法に基づく表示</a>
+    &copy; 2026 <span>CatchAIT</span> / Catch8 ｜ <a href="index.html" style="color:inherit;text-decoration:underline;">ホームへ戻る</a> ｜ <a href="tokutei.html" style="color:inherit;text-decoration:underline;">特定商取引法に基づく表示</a> ｜ <a href="privacy.html" style="color:inherit;text-decoration:underline;">プライバシーポリシー</a>
   </footer>
 
   <script>
@@ -511,7 +511,7 @@
           mode: 'no-cors',
           body: fd,
         });
-        showStatus('success', '送信が完了しました。ご回答ありがとうございました。');
+        showStatus('success', '送信が完了しました。ご回答ありがとうございました。無料相談をご希望の方はこちらから日程をご予約いただけます → <a href="https://calendar.app.google.com/P1r3C9QkPEF5sxU97" style="color:#38bdf8;text-decoration:underline;font-weight:600;">無料相談を予約（30分）</a>');
         form.reset();
         contactGroup.classList.add('disabled');
       } catch (err) {
@@ -525,7 +525,7 @@
 
     function showStatus(type, msg) {
       statusEl.className = `status ${type}`;
-      statusEl.textContent = msg;
+      statusEl.innerHTML = msg;
       statusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   </script>
