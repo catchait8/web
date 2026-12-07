@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>無料相談（30分）の内容｜Catch8</title>
+  <meta name="description" content="Catch8 の無料相談（30分・オンライン）で何をするかをまとめたページです。お悩みの整理、スマホ整理のミニ体験、進め方のご提案まで。売り込みや作業の強制はありません。" />
+  <link rel="canonical" href="https://catchait8.github.io/web/free_consult.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Catch8（CatchAIT）" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="無料相談（30分）の内容｜Catch8" />
+  <meta property="og:description" content="お悩みの整理、スマホ整理のミニ体験、進め方のご提案まで。30分・オンライン・無料。" />
+  <meta property="og:url" content="https://catchait8.github.io/web/free_consult.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --navy: #070d18; --dark: #0f1b2d; --surface: #132238;
+      --blue: #2563eb; --blue-l: #3b82f6; --teal: #0ea5e9;
+      --ok: #22c55e; --amber: #f59e0b; --ng: #f87171; --gray: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --font-sans: 'Noto Sans JP', 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --header-h: 56px;
+    }
+    body { font-family: var(--font-sans); color: #f1f5f9; background: var(--navy); line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+
+    header {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); z-index: 100;
+      background: rgba(7, 13, 24, 0.9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
+    .logo span { color: var(--teal); }
+    nav { display: flex; align-items: center; gap: 10px; }
+    .nav-pill { font-size: 0.76rem; color: #cbd5e1; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); white-space: nowrap; transition: 0.2s; }
+    .nav-pill:hover { border-color: var(--teal); color: #fff; }
+    .btn-cta { background: var(--teal); color: #fff; padding: 6px 14px; border-radius: 5px; font-weight: 600; font-size: 0.78rem; white-space: nowrap; }
+    .btn-cta:hover { background: var(--blue-l); }
+    .hamburger { width: 36px; height: 36px; background: transparent; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; position: relative; }
+    .hamburger span { position: absolute; left: 50%; top: 50%; width: 16px; height: 1.5px; background: #fff; transform: translate(-50%, -50%); transition: 0.2s; }
+    .hamburger span:nth-child(1) { transform: translate(-50%, calc(-50% - 5px)); }
+    .hamburger span:nth-child(3) { transform: translate(-50%, calc(-50% + 5px)); }
+    .hamburger.open span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translate(-50%, -50%) rotate(-45deg); }
+    .mobile-drawer { position: fixed; top: var(--header-h); left: 0; right: 0; background: rgba(10, 17, 30, 0.98); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 6px 24px 16px; display: flex; flex-direction: column; transform: translateY(-120%); opacity: 0; transition: 0.25s; z-index: 99; pointer-events: none; }
+    .mobile-drawer.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mobile-drawer a { padding: 11px 6px; font-size: 0.9rem; color: #e2e8f0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .mobile-drawer a:last-child { border-bottom: none; }
+    .mobile-drawer a.active { color: var(--teal); font-weight: 600; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .s-alt { background: #0a1220; }
+    .eyebrow { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); border: 1px solid rgba(14,165,233,0.4); padding: 3px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .sec-title { font-size: clamp(1.4rem, 3.2vw, 2.1rem); font-weight: 700; line-height: 1.38; color: #fff; margin-bottom: 14px; }
+    .sec-title em { font-style: normal; color: var(--teal); }
+    .sec-lead { font-size: 0.94rem; color: var(--gray); max-width: 680px; line-height: 1.8; margin-bottom: 28px; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--teal); color: #fff; padding: 12px 24px; border-radius: 6px; font-weight: 600; font-size: 0.92rem; border: none; box-shadow: 0 6px 20px rgba(14,165,233,0.3); transition: 0.2s; }
+    .btn-primary:hover { background: var(--blue-l); transform: translateY(-1px); }
+    .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 12px 22px; border-radius: 6px; font-size: 0.9rem; background: rgba(255,255,255,0.04); transition: 0.2s; }
+    .btn-ghost:hover { border-color: var(--teal); }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .hero { border-top: none; padding: calc(var(--header-h) + 56px) 0 72px; background: radial-gradient(ellipse 80% 60% at 50% 25%, rgba(14,165,233,0.18), transparent 70%), linear-gradient(135deg, #070d18 0%, #0f1b2d 100%); text-align: center; }
+    .hero h1 { font-size: clamp(1.75rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+    .hero h1 em { font-style: normal; color: var(--teal); }
+    .hero p { font-size: 0.98rem; color: #cbd5e1; max-width: 620px; margin: 0 auto 24px; line-height: 1.85; }
+    .hero-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .badge-pill { font-size: 0.76rem; padding: 4px 12px; border-radius: 999px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); color: #86efac; }
+
+    .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--teal); border-radius: 10px; padding: 16px 18px; font-size: 0.9rem; color: #e2e8f0; }
+
+    .flow-list { display: flex; flex-direction: column; gap: 14px; }
+    .flow-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; }
+    .flow-time { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--teal); background: rgba(14,165,233,0.12); border: 1px solid rgba(14,165,233,0.3); border-radius: 8px; padding: 8px 10px; text-align: center; }
+    .flow-card h3 { font-size: 1.02rem; color: #fff; margin-bottom: 4px; }
+    .flow-card p { font-size: 0.86rem; color: var(--gray); line-height: 1.65; }
+    .flow-card ul { margin: 6px 0 0 1.1em; font-size: 0.86rem; color: var(--gray); }
+
+    .do-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .do-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 20px; }
+    .do-box h3 { font-size: 1rem; margin-bottom: 10px; }
+    .do-box.yes h3 { color: #86efac; }
+    .do-box.no h3 { color: #fca5a5; }
+    .do-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .do-box li { font-size: 0.88rem; color: #e2e8f0; padding-left: 20px; position: relative; }
+    .do-box.yes li::before { content: '✓'; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+    .do-box.no li::before { content: '×'; position: absolute; left: 0; color: var(--ng); font-weight: 700; }
+
+    .prep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .prep-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 18px; }
+    .prep-card h3 { font-size: 0.96rem; color: var(--teal); margin-bottom: 6px; }
+    .prep-card p { font-size: 0.84rem; color: #cbd5e1; line-height: 1.65; }
+
+    .privacy-note { margin-top: 20px; padding: 14px 18px; border-radius: 8px; background: rgba(34,197,94,0.08); border-left: 3px solid var(--ok); font-size: 0.86rem; color: #cbd5e1; }
+
+    .steps { counter-reset: st; display: flex; flex-direction: column; gap: 12px; }
+    .step { counter-increment: st; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px 16px 58px; position: relative; font-size: 0.9rem; color: #e2e8f0; }
+    .step::before { content: counter(st); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: rgba(14,165,233,0.15); border: 1px solid rgba(14,165,233,0.45); color: var(--teal); font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; }
+    .step b { color: #fff; }
+    .step small { display: block; color: var(--gray); font-size: 0.82rem; margin-top: 2px; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+    .faq-item h3 { font-size: 0.96rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { font-size: 0.86rem; color: #cbd5e1; line-height: 1.7; }
+
+    footer { background: #050911; border-top: 1px solid var(--border); color: var(--gray); padding: 32px 20px; text-align: center; font-size: 0.78rem; }
+    .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+    .footer-links a { color: #cbd5e1; }
+    .footer-links a:hover { color: var(--teal); }
+
+    @media (max-width: 720px) {
+      .nav-pill { display: none; }
+      .card-grid, .prep-grid, .do-grid { grid-template-columns: 1fr; }
+      .flow-card { grid-template-columns: 1fr; gap: 10px; }
+      section { padding: 52px 0; }
+      .hero { padding: calc(var(--header-h) + 36px) 0 52px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Catch<span>AIT</span></a>
+    <nav>
+      <a class="nav-pill" href="first_session.html">初回作業（90分）</a>
+      <a class="nav-pill" href="index.html">ホーム</a>
+      <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-cta">無料相談を予約</a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="メニュー" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">ホーム</a>
+    <a href="free_consult.html" class="active">無料相談（30分）の内容</a>
+    <a href="first_session.html">初回作業（90分）の内容</a>
+    <a href="year_end_cleanup.html">年末のスマホ大掃除（90分）</a>
+    <a href="package_organize.html">まるごと整理パッケージ</a>
+    <a href="aboutUS.html">About Us</a>
+    <a href="hearing_form.html">ヒアリングシート</a>
+  </div>
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Free Consultation · 30 min</span>
+      <div class="hero-badges">
+        <span class="badge-pill">無料</span>
+        <span class="badge-pill">オンライン（Google Meet）</span>
+        <span class="badge-pill">個人・個人事業主・小さな会社向け</span>
+      </div>
+      <h1><em>無料相談（30分）</em>で<br />していること</h1>
+      <p>
+        「何から頼めばいいか分からない」段階で大丈夫です。
+        30分で、お悩みを一緒に整理し、スマホ整理のコツを1つ体験していただき、進め方をご提案します。
+        その場で申し込みを迫ることはありません。
+      </p>
+      <div class="actions">
+        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-primary">無料相談を予約（30分）</a>
+        <a href="first_session.html" class="btn-ghost">初回作業（90分）の内容を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. こんな方に -->
+  <section class="s-alt">
+    <div class="container">
+      <span class="eyebrow">For You</span>
+      <h2 class="sec-title">こんな方におすすめです</h2>
+      <div class="card-grid">
+        <div class="card">スマホやPCの容量・動作が気になるが、どこから手をつければいいか分からない</div>
+        <div class="card">写真のバックアップ（iCloud・Google フォト）がどうなっているか、正直よく分かっていない</div>
+        <div class="card">お店や仕事で「毎回手でやっている作業」を、AI や自動化で楽にできないか知りたい</div>
+        <div class="card">有料サービスを頼む前に、自分の環境で何ができるか一度話を聞いてみたい</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 30分の流れ -->
+  <section>
+    <div class="container">
+      <span class="eyebrow">30-Min Flow</span>
+      <h2 class="sec-title">30分の流れ</h2>
+      <p class="sec-lead">Google Meet でお話しします。お手元にスマホがあれば、体験パートもそのまま一緒に進められます。</p>
+      <div class="flow-list">
+        <div class="flow-card">
+          <div class="flow-time">0〜5分</div>
+          <div>
+            <h3>お悩みを伺う</h3>
+            <p>いま困っていること、気になっていることを自由にお話しください。ヒアリングシートを事前にご記入いただいた方は、その内容から始めます。</p>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-time">5〜15分</div>
+          <div>
+            <h3>スマホ整理のミニ体験（約10分）</h3>
+            <p>スマホに最初から入っている機能だけで、次のことをご自身の手で確かめていただきます。アプリの追加は不要です。</p>
+            <ul>
+              <li>何が容量を使っているか（写真・動画・アプリの内訳）</li>
+              <li>写真のバックアップがどこにあるか（iCloud・Google フォトなど）</li>
+              <li>同じ写真の重なりや、たまったスクリーンショット・大きな動画の見つけ方</li>
+              <li>しばらく使っていないアプリの見つけ方</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-time">15〜25分</div>
+          <div>
+            <h3>進め方のご提案</h3>
+            <p>ご自身で続けられる手順と、手伝いがあると早い部分を分けてお伝えします。必要な場合は、初回作業（90分）や単発サポートなど、合いそうなメニューをご案内します。</p>
+          </div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-time">25〜30分</div>
+          <div>
+            <h3>ご質問・今後について</h3>
+            <p>気になる点にお答えします。お申し込みはその場でなくてもかまいません。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. する・しない -->
+  <section class="s-alt">
+    <div class="container">
+      <span class="eyebrow">Scope</span>
+      <h2 class="sec-title">無料相談で<em>すること・しないこと</em></h2>
+      <div class="do-grid">
+        <div class="do-box yes">
+          <h3>すること</h3>
+          <ul>
+            <li>お悩みの整理と、優先順位づけ</li>
+            <li>スマホ標準機能を使った整理のミニ体験</li>
+            <li>ご自身で続けられる手順のご案内</li>
+            <li>合うメニューと料金のご説明</li>
+          </ul>
+        </div>
+        <div class="do-box no">
+          <h3>しないこと</h3>
+          <ul>
+            <li>写真やアプリの削除（消すかどうかは、後でご自身で決めていただきます）</li>
+            <li>パスワードを伺うこと・お預かりすること</li>
+            <li>お客様のデータをお預かりして持ち帰ること</li>
+            <li>その場での申し込みのお願い</li>
+          </ul>
+        </div>
+      </div>
+      <div class="privacy-note">
+        🔒 <strong>写真の中身は拝見しません</strong>：操作はお客様ご自身の手元で行っていただきます。画面を見せたくない場面では、画面共有を止めたまま、口頭の案内だけで進められます。
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 準備 -->
+  <section>
+    <div class="container">
+      <span class="eyebrow">Preparation</span>
+      <h2 class="sec-title">ご用意いただくもの</h2>
+      <div class="prep-grid">
+        <div class="prep-card">
+          <h3>1. 相談したい端末</h3>
+          <p>主にスマートフォン。PC の相談がある方は PC も。充電は多めに。</p>
+        </div>
+        <div class="prep-card">
+          <h3>2. オンライン環境</h3>
+          <p>Google Meet につながる環境（Wi-Fi 推奨）。スマホで体験する場合は、Meet を PC かもう1台の端末で開くと進めやすくなります。</p>
+        </div>
+        <div class="prep-card">
+          <h3>3. （任意）ヒアリングシート</h3>
+          <p>事前に<a href="hearing_form.html" style="color:var(--teal);text-decoration:underline;">ヒアリングシート</a>をご記入いただくと、30分を有効に使えます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 相談のあと -->
+  <section class="s-alt">
+    <div class="container">
+      <span class="eyebrow">After</span>
+      <h2 class="sec-title">相談のあとの流れ</h2>
+      <div class="steps">
+        <div class="step"><b>ご提案メール</b><small>ご希望の方に、相談当日中にお送りします（内容・料金・日程の候補）。お断りいただいてもかまいません。</small></div>
+        <div class="step"><b>お申し込み・お支払い</b><small>メニューのページから、クレジットカード（Stripe）でお申し込みください。</small></div>
+        <div class="step"><b>日程の確定</b><small>お申し込み後、作業日をご相談して決めます。</small></div>
+        <div class="step"><b>当日の作業</b><small>初回作業（90分）の内容は<a href="first_session.html" style="color:var(--teal);text-decoration:underline;">こちらのページ</a>にまとめています。</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section>
+    <div class="container">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sec-title">よくある質問</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Q. 本当に無料ですか？あとから費用はかかりませんか？</h3>
+          <p>はい、30分の相談は無料です。有料メニューは、ご自身でお申し込みいただいた場合だけ発生します。通信料はお客様のご負担となります。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. iPhone でも Android でも大丈夫ですか？</h3>
+          <p>どちらにも対応しています。ミニ体験は、それぞれのスマホに最初から入っている機能で行います。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. スマホ以外の相談（業務の自動化など）でもいいですか？</h3>
+          <p>はい。その場合は「ミニ体験」の時間を、お困りの作業の聞き取りと、自動化できそうかの見立てに使います。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 相談したら申し込まないといけませんか？</h3>
+          <p>いいえ。ご自身で続けられそうであれば、それで十分です。無理にお勧めすることはありません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CTA -->
+  <section class="s-alt" style="text-align:center;">
+    <div class="container">
+      <span class="eyebrow">Book</span>
+      <h2 class="sec-title">まずは30分、話してみませんか</h2>
+      <p class="sec-lead" style="margin:0 auto 24px;">予約ページから、ご都合のよい時間をお選びください。</p>
+      <div class="actions">
+        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-primary">無料相談を予約（30分）</a>
+        <a href="hearing_form.html" class="btn-ghost">ヒアリングシートに記入する</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">ホーム</a>
+      <a href="first_session.html">初回作業（90分）</a>
+      <a href="package_organize.html">まるごと整理パッケージ</a>
+      <a href="tokutei.html">特定商取引法に基づく表示</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 CatchAIT / Catch8（運営責任者：飛松章太 / <a href="mailto:catch.ait.8@gmail.com" style="text-decoration:underline;">catch.ait.8@gmail.com</a>）. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('hamburger');
+      const drawer = document.getElementById('mobileDrawer');
+      const close = () => { btn.classList.remove('open'); drawer.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
+      btn.addEventListener('click', () => {
+        const open = btn.classList.toggle('open');
+        drawer.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+      document.addEventListener('click', e => { if (drawer.classList.contains('open') && !drawer.contains(e.target) && !btn.contains(e.target)) close(); });
+    })();
+  </script>
+</body>
+</html>

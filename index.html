@@ -314,14 +314,16 @@
       border-radius: 12px; padding: 18px 16px; position: relative;
       display: flex; flex-direction: column;
     }
-    .plan-card.spot { border-color: rgba(245,158,11,0.55); background: linear-gradient(180deg, rgba(245,158,11,0.08), var(--surface)); }
+    .plan-card.spot { border-color: rgba(148,163,184,0.35); background: var(--surface); }
+    .plan-card.campaign { border: 1.5px solid rgba(245,158,11,0.65); background: linear-gradient(180deg, rgba(245,158,11,0.1), var(--surface)); }
     .plan-card.featured { border: 2px solid var(--teal); }
     .plan-badge {
       position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
       background: var(--teal); color: #fff; font-size: 0.66rem; font-weight: 700;
       padding: 2px 10px; border-radius: 999px; white-space: nowrap;
     }
-    .plan-card.spot .plan-badge { background: var(--amber); color: #070d18; }
+    .plan-card.spot .plan-badge { background: #334155; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.15); }
+    .plan-card.campaign .plan-badge { background: var(--amber); color: #070d18; }
     .plan-card h3 { font-size: 0.96rem; color: #fff; margin-bottom: 6px; }
     .plan-price {
       padding-bottom: 10px; margin-bottom: 10px;
@@ -329,7 +331,8 @@
     }
     .plan-price strong { display: block; font-size: 1.08rem; color: #fff; }
     .price-strike { text-decoration: line-through; color: #64748b; font-size: 0.82rem; margin-right: 6px; }
-    .price-sale { color: #fbbf24; font-size: 1.18rem; font-weight: 700; }
+    .price-sale { color: #f8fafc; font-size: 1.18rem; font-weight: 700; }
+    .plan-card.campaign .price-sale { color: #fbbf24; }
     .plan-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; flex: 1; }
     .plan-card ul li { font-size: 0.78rem; color: #cbd5e1; padding-left: 16px; position: relative; line-height: 1.45; }
     .plan-card ul li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
@@ -339,8 +342,8 @@
       transition: 0.2s;
     }
     .btn-plan:hover, .plan-card.featured .btn-plan { background: var(--teal); color: #fff; }
-    .plan-card.spot .btn-plan { border-color: var(--amber); color: #fbbf24; }
-    .plan-card.spot .btn-plan:hover { background: var(--amber); color: #070d18; }
+    .plan-card.campaign .btn-plan { border-color: var(--amber); color: #fbbf24; }
+    .plan-card.campaign .btn-plan:hover { background: var(--amber); color: #070d18; }
 
     /* ── Slide 6: Contact + Community + Footer ── */
     .s-end {
@@ -569,51 +572,50 @@
           <span class="eyebrow">Plans</span>
           <h2 class="sec-title">あなたのニーズに柔軟に対応するサポートプラン</h2>
           <p class="sec-desc">まずは単発で試したい方から継続伴走まで。無料相談後に環境・規模に合わせた最適なお見積りをご提示します。（<a href="package_organize.html" style="color:var(--teal);text-decoration:underline;">個人向け「まるごと整理パッケージ」はこちら →</a>）</p>
+          <p class="sec-desc" style="margin-top:6px;font-weight:600;color:var(--teal);">月額プランは、パーソナルトレーニングの月謝くらいの感覚で。スクールに通わなくても、ご自身のPC・スマホでそのまま相談できます。</p>
         </div>
 
         <div class="plans-grid">
           <div class="plan-card spot">
-            <div class="plan-badge">単発OK・特別価格</div>
+            <div class="plan-badge">単発OK</div>
             <h3>One time support</h3>
             <div class="plan-price">
               <span class="price-strike">¥8,000</span><span class="price-sale">¥6,000</span>
-              <span>税込 / 60分スポットサポート</span>
+              <span>税込 / 45分スポットサポート</span>
             </div>
             <ul>
-              <li>1回60分の集中オンライン支援</li>
-              <li>対象外：税務・行政書士業務等</li>
+              <li>1回45分の集中オンライン支援</li>
               <li>単発完結（継続契約なし）</li>
             </ul>
-            <a href="https://buy.stripe.com/8x25kveykexL0kj3ei1kA03" class="btn-plan">申し込む</a>
+            <a href="https://buy.stripe.com/8x200b89WdtH0kjeX01kA06" class="btn-plan">申し込む</a>
           </div>
 
-          <div class="plan-card">
+          <div class="plan-card campaign">
+            <div class="plan-badge">キャンペーン中</div>
             <h3>ライトプラン</h3>
             <div class="plan-price">
-              <strong>月額 ¥15,000 <small style="font-size:0.72rem;color:var(--gray);">(税込)</small></strong>
-              <span>想定稼働：約3h/月</span>
+              <span class="price-strike">¥10,000</span><span class="price-sale">¥8,000</span>
+              <span>月額（税込）</span>
             </div>
             <ul>
               <li>相談月8回・定例月1回30分・小改修1件</li>
-              <li>対象外：税務判断・行政書士業務等</li>
               <li>解約：前月末連絡で翌月末終了</li>
             </ul>
-            <a href="https://buy.stripe.com/aFa9AL1LyexLeb9aGK1kA04" class="btn-plan">申し込む</a>
+            <a href="https://buy.stripe.com/00w00bai40GV8QP16a1kA07" class="btn-plan">申し込む</a>
           </div>
 
           <div class="plan-card featured">
             <div class="plan-badge">おすすめ</div>
             <h3>スタンダードプラン</h3>
             <div class="plan-price">
-              <strong>月額 ¥35,000 <small style="font-size:0.72rem;color:var(--gray);">(税込)</small></strong>
-              <span>想定稼働：約7h/月</span>
+              <strong>月額 ¥25,000 <small style="font-size:0.72rem;color:var(--gray);">(税込)</small></strong>
+              <span>継続伴走プラン</span>
             </div>
             <ul>
-              <li>相談無制限・定例60分・小改修2件</li>
-              <li>対象外：税務判断・行政書士業務等</li>
+              <li>相談無制限・定例月2回（各60分）・小改修2件</li>
               <li>解約：前月末連絡で翌月末終了</li>
             </ul>
-            <a href="https://buy.stripe.com/fZu3cn2PCdtH6IHaGK1kA05" class="btn-plan">申し込む</a>
+            <a href="https://buy.stripe.com/6oU4gr2PC2P39UTg141kA08" class="btn-plan">申し込む</a>
           </div>
 
           <div class="plan-card">
@@ -623,13 +625,15 @@
               <span>税込（無料相談後にお見積り）</span>
             </div>
             <ul>
-              <li>想定稼働：月8hまたは16h（超過別）</li>
-              <li>対象外：税務・行政書士業務等</li>
+              <li>業務棚卸し・自動化設計・小規模開発</li>
               <li>解約：3か月毎更新（1か月前申出）</li>
             </ul>
             <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-plan">無料相談を予約（30分）</a>
           </div>
         </div>
+        <p style="text-align:center;margin-top:12px;font-size:0.76rem;color:var(--gray);">
+          ※ 対象外：税務の判断・申告書の作成（税理士業務）、補助金・官公署向け書類作成（行政書士業務）、違法・権利侵害にあたる作業
+        </p>
       </div>
       <button class="next-hint" type="button" onclick="goSlide(5)">NEXT · 導入事例 ▾</button>
     </section>
