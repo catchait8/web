@@ -146,6 +146,26 @@
       background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #fde68a;
     }
     .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .actions > .btn-primary,
+    .actions > .btn-ghost {
+      min-width: 240px;
+      justify-content: center;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 320px;
+        margin-inline: auto;
+      }
+      .actions > .btn-primary,
+      .actions > .btn-ghost {
+        width: 100%;
+        min-width: 0;
+      }
+    }
 
     /* ── 2. こんなお悩み ── */
     .s-alt { background: #0a1220; }
@@ -240,7 +260,7 @@
     <nav>
       <a class="nav-pill" href="package_organize.html">まるごと整理パッケージ</a>
       <a class="nav-pill" href="index.html">ホーム</a>
-      <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-cta">無料相談を予約</a>
+      <a href="reserve_consult.html" class="btn-cta">無料相談を予約</a>
       <button class="hamburger" id="hamburger" type="button" aria-label="メニュー" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -273,7 +293,7 @@
       </p>
       <div class="actions">
         <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">パッケージを申し込む</a>
-        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+        <a href="reserve_consult.html" class="btn-ghost">無料相談を予約（30分）</a>
       </div>
     </div>
   </section>
@@ -385,7 +405,7 @@
         </ul>
         <div class="actions">
           <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">パッケージを申し込む</a>
-          <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+          <a href="reserve_consult.html" class="btn-ghost">無料相談を予約（30分）</a>
         </div>
       </div>
     </div>
@@ -424,7 +444,7 @@
       <p class="sec-lead" style="margin:0 auto 24px;">まずは無料相談で話してみるだけでも歓迎です。</p>
       <div class="actions">
         <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">パッケージを申し込む</a>
-        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+        <a href="reserve_consult.html" class="btn-ghost">無料相談を予約（30分）</a>
       </div>
     </div>
   </section>

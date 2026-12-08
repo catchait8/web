@@ -69,6 +69,26 @@
     .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 12px 22px; border-radius: 6px; font-size: 0.9rem; background: rgba(255,255,255,0.04); transition: 0.2s; }
     .btn-ghost:hover { border-color: var(--teal); }
     .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .actions > .btn-primary,
+    .actions > .btn-ghost {
+      min-width: 240px;
+      justify-content: center;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 320px;
+        margin-inline: auto;
+      }
+      .actions > .btn-primary,
+      .actions > .btn-ghost {
+        width: 100%;
+        min-width: 0;
+      }
+    }
 
     .hero { border-top: none; padding: calc(var(--header-h) + 56px) 0 72px; background: radial-gradient(ellipse 80% 60% at 50% 25%, rgba(14,165,233,0.18), transparent 70%), linear-gradient(135deg, #070d18 0%, #0f1b2d 100%); text-align: center; }
     .hero h1 { font-size: clamp(1.75rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
@@ -136,7 +156,7 @@
     <nav>
       <a class="nav-pill" href="first_session.html">初回作業（90分）</a>
       <a class="nav-pill" href="index.html">ホーム</a>
-      <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-cta">無料相談を予約</a>
+      <a href="reserve_consult.html" class="btn-cta">無料相談を予約</a>
       <button class="hamburger" id="hamburger" type="button" aria-label="メニュー" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -169,7 +189,7 @@
         その場で申し込みを迫ることはありません。
       </p>
       <div class="actions">
-        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-primary">無料相談を予約（30分）</a>
+        <a href="reserve_consult.html" class="btn-primary">無料相談を予約（30分）</a>
         <a href="first_session.html" class="btn-ghost">初回作業（90分）の内容を見る</a>
       </div>
     </div>
@@ -334,7 +354,7 @@
       <h2 class="sec-title">まずは30分、話してみませんか</h2>
       <p class="sec-lead" style="margin:0 auto 24px;">予約ページから、ご都合のよい時間をお選びください。</p>
       <div class="actions">
-        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-primary">無料相談を予約（30分）</a>
+        <a href="reserve_consult.html" class="btn-primary">無料相談を予約（30分）</a>
         <a href="hearing_form.html" class="btn-ghost">ヒアリングシートに記入する</a>
       </div>
     </div>

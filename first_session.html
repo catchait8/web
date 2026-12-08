@@ -69,6 +69,26 @@
     .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 12px 22px; border-radius: 6px; font-size: 0.9rem; background: rgba(255,255,255,0.04); transition: 0.2s; }
     .btn-ghost:hover { border-color: var(--teal); }
     .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .actions > .btn-primary,
+    .actions > .btn-ghost {
+      min-width: 240px;
+      justify-content: center;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 320px;
+        margin-inline: auto;
+      }
+      .actions > .btn-primary,
+      .actions > .btn-ghost {
+        width: 100%;
+        min-width: 0;
+      }
+    }
 
     .hero { border-top: none; padding: calc(var(--header-h) + 56px) 0 72px; background: radial-gradient(ellipse 80% 60% at 50% 25%, rgba(14,165,233,0.18), transparent 70%), linear-gradient(135deg, #070d18 0%, #0f1b2d 100%); text-align: center; }
     .hero h1 { font-size: clamp(1.75rem, 4.5vw, 2.8rem); font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
@@ -148,7 +168,7 @@
     <nav>
       <a class="nav-pill" href="free_consult.html">無料相談（30分）</a>
       <a class="nav-pill" href="index.html">ホーム</a>
-      <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-cta">無料相談を予約</a>
+      <a href="reserve_consult.html" class="btn-cta">無料相談を予約</a>
       <button class="hamburger" id="hamburger" type="button" aria-label="メニュー" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -345,7 +365,7 @@
         </ul>
         <div class="actions">
           <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">申し込む（¥9,800・税込）</a>
-          <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+          <a href="reserve_consult.html" class="btn-ghost">無料相談を予約（30分）</a>
         </div>
         <p class="pkg-note">
           お支払い：お申し込み時にクレジットカード（Stripe）。<br />
@@ -404,7 +424,7 @@
       <p class="sec-lead" style="margin:0 auto 24px;">迷ったら、まずは無料相談でご相談ください。</p>
       <div class="actions">
         <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">申し込む（¥9,800・税込）</a>
-        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+        <a href="reserve_consult.html" class="btn-ghost">無料相談を予約（30分）</a>
       </div>
     </div>
   </section>

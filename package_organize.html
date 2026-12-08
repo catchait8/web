@@ -171,6 +171,26 @@
     }
     .hero-lead { font-size: clamp(0.86rem, 1.5vw, 1rem); color: #cbd5e1; line-height: 1.7; margin-bottom: 18px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-actions > .btn-primary,
+    .hero-actions > .btn-ghost {
+      min-width: 220px;
+      justify-content: center;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 320px;
+        margin-inline: auto;
+      }
+      .hero-actions > .btn-primary,
+      .hero-actions > .btn-ghost {
+        width: 100%;
+        min-width: 0;
+      }
+    }
 
     .check-widget {
       background: var(--surface); border: 1px solid rgba(14,165,233,0.3);

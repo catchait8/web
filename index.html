@@ -243,6 +243,26 @@
       color: #cbd5e1; max-width: 600px; margin: 0 auto 28px; line-height: 1.8;
     }
     .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero-actions > .btn-primary,
+    .hero-actions > .btn-ghost {
+      min-width: 230px;
+      justify-content: center;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 320px;
+        margin-inline: auto;
+      }
+      .hero-actions > .btn-primary,
+      .hero-actions > .btn-ghost {
+        width: 100%;
+        min-width: 0;
+      }
+    }
 
     /* ── Slide 2: About ── */
     .s-about { background: #0a1220; border-top: 1px solid var(--border); }
@@ -458,7 +478,7 @@
             個人・個人事業主・小規模企業向けに、AI・IT環境の最適化と自動化ツール・伴走サポートを提供します。
           </p>
           <div class="hero-actions">
-            <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-primary">無料相談を予約（30分）</a>
+            <a href="reserve_consult.html" class="btn-primary">無料相談を予約（30分）</a>
             <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-ghost" style="border-color:var(--teal);">パッケージを申し込む</a>
             <button type="button" class="btn-ghost" onclick="goSlide(2)">技術と事例を見る ↓</button>
           </div>
@@ -628,7 +648,7 @@
               <li>業務棚卸し・自動化設計・小規模開発</li>
               <li>解約：3か月毎更新（1か月前申出）</li>
             </ul>
-            <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-plan">無料相談を予約（30分）</a>
+            <a href="reserve_consult.html" class="btn-plan">無料相談を予約（30分）</a>
           </div>
         </div>
         <p style="text-align:center;margin-top:12px;font-size:0.76rem;color:var(--gray);">
@@ -678,8 +698,8 @@
               あなたの業務や生活の課題をヒアリングし、最適なAI・IT活用をご提案します。<br />
               初回相談（30分・オンライン）は完全無料です。申込・契約の義務はありません。
             </p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-primary">無料相談を予約（30分）</a>
+            <div class="hero-actions" style="justify-content:flex-start;">
+              <a href="reserve_consult.html" class="btn-primary">無料相談を予約（30分）</a>
               <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-ghost" style="border-color:var(--teal);">パッケージを申し込む</a>
               <a href="hearing_form.html" class="btn-ghost">ヒアリングシート</a>
             </div>
