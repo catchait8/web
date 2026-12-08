@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gmail のメール大掃除｜Catch8</title>
+  <meta name="description" content="Gmail の会員登録サイト棚卸し・メルマガ整理・ラベル分け・旧住所チェックを行うサポート。外部アプリ連携やパスワード預かりは一切なし。現在モニター実施中。" />
+  <link rel="canonical" href="https://catchait8.github.io/web/mail_cleanup.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Catch8（CatchAIT）" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="Gmail のメール大掃除｜Catch8" />
+  <meta property="og:description" content="会員登録サイトの棚卸し・メルマガ整理・ラベル分け・古い登録住所の確認まで。設定変更やパスワード預かりは一切なし。" />
+  <meta property="og:url" content="https://catchait8.github.io/web/mail_cleanup.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --navy:    #070d18;
+      --dark:    #0f1b2d;
+      --surface: #132238;
+      --blue:    #2563eb;
+      --blue-l:  #3b82f6;
+      --teal:    #0ea5e9;
+      --ok:      #22c55e;
+      --amber:   #f59e0b;
+      --ng:      #f87171;
+      --gray:    #94a3b8;
+      --border:  rgba(255, 255, 255, 0.1);
+      --font-sans: 'Noto Sans JP', 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --header-h: 56px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: #f1f5f9;
+      background: var(--navy);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+    code {
+      font-family: var(--font-mono); font-size: 0.84em;
+      background: rgba(14,165,233,0.12); color: #7dd3fc;
+      padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(14,165,233,0.28);
+    }
+
+    /* ── Header (56px 統一) ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); z-index: 100;
+      background: rgba(7, 13, 24, 0.9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
+    .logo span { color: var(--teal); }
+    nav { display: flex; align-items: center; gap: 10px; }
+    .nav-pill {
+      font-size: 0.76rem; color: #cbd5e1; padding: 5px 12px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); white-space: nowrap; transition: 0.2s;
+    }
+    .nav-pill:hover { border-color: var(--teal); color: #fff; }
+    .btn-cta {
+      background: var(--teal); color: #fff; padding: 6px 14px;
+      border-radius: 5px; font-weight: 600; font-size: 0.78rem; white-space: nowrap;
+    }
+    .btn-cta:hover { background: var(--blue-l); }
+
+    .hamburger {
+      width: 36px; height: 36px; background: transparent;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; position: relative;
+    }
+    .hamburger span {
+      position: absolute; left: 50%; top: 50%; width: 16px; height: 1.5px;
+      background: #fff; transform: translate(-50%, -50%); transition: 0.2s;
+    }
+    .hamburger span:nth-child(1) { transform: translate(-50%, calc(-50% - 5px)); }
+    .hamburger span:nth-child(3) { transform: translate(-50%, calc(-50% + 5px)); }
+    .hamburger.open span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translate(-50%, -50%) rotate(-45deg); }
+
+    .mobile-drawer {
+      position: fixed; top: var(--header-h); left: 0; right: 0;
+      background: rgba(10, 17, 30, 0.98); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 6px 24px 16px;
+      display: flex; flex-direction: column;
+      transform: translateY(-120%); opacity: 0; transition: 0.25s;
+      z-index: 99; pointer-events: none;
+    }
+    .mobile-drawer.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mobile-drawer a { padding: 11px 6px; font-size: 0.9rem; color: #e2e8f0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .mobile-drawer a:last-child { border-bottom: none; }
+    .mobile-drawer a.active { color: var(--teal); font-weight: 600; }
+
+    /* ── Sections & Containers ── */
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .s-alt { background: #0a1220; }
+    .eyebrow {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+      font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); border: 1px solid rgba(14,165,233,0.4);
+      padding: 3px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .sec-title { font-size: clamp(1.4rem, 3.2vw, 2.1rem); font-weight: 700; line-height: 1.38; color: #fff; margin-bottom: 14px; }
+    .sec-title em { font-style: normal; color: var(--teal); }
+    .sec-lead { font-size: 0.94rem; color: var(--gray); max-width: 680px; line-height: 1.8; margin-bottom: 28px; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--teal); color: #fff; padding: 12px 24px;
+      border-radius: 6px; font-weight: 600; font-size: 0.92rem; border: none;
+      box-shadow: 0 6px 20px rgba(14,165,233,0.3); transition: 0.2s;
+    }
+    .btn-primary:hover { background: var(--blue-l); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid rgba(255,255,255,0.3); color: #fff;
+      padding: 12px 22px; border-radius: 6px; font-size: 0.9rem;
+      background: rgba(255,255,255,0.04); transition: 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--teal); }
+
+    /* ── 1. Hero ── */
+    .hero {
+      border-top: none;
+      padding: calc(var(--header-h) + 56px) 0 72px;
+      background: radial-gradient(ellipse 80% 60% at 50% 25%, rgba(14,165,233,0.18), transparent 70%),
+                  linear-gradient(135deg, #070d18 0%, #0f1b2d 100%);
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 4.5vw, 2.7rem); font-weight: 700; line-height: 1.35; margin-bottom: 16px; }
+    .hero h1 em { font-style: normal; color: var(--teal); }
+    .hero p { font-size: 0.98rem; color: #cbd5e1; max-width: 640px; margin: 0 auto 24px; line-height: 1.85; }
+    .hero-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .badge-pill {
+      font-size: 0.76rem; padding: 4px 12px; border-radius: 999px;
+      background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); color: #86efac;
+    }
+    .badge-pill.monitor {
+      background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #fde68a;
+    }
+    .hero-promise {
+      max-width: 680px; margin: 0 auto 26px; padding: 14px 18px; border-radius: 10px;
+      background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.32);
+      font-size: 0.88rem; color: #dcfce7; text-align: left; line-height: 1.7;
+    }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .actions > .btn-primary,
+    .actions > .btn-ghost {
+      min-width: 240px;
+      justify-content: center;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 320px;
+        margin-inline: auto;
+      }
+      .actions > .btn-primary,
+      .actions > .btn-ghost {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+
+    /* ── 2. こんなお悩み ── */
+    .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .pain-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--teal); border-radius: 10px;
+      padding: 16px 18px; font-size: 0.9rem; color: #e2e8f0;
+    }
+
+    /* ── 3. 進め方（3ステップ） ── */
+    .flow-list { display: flex; flex-direction: column; gap: 16px; }
+    .flow-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 22px;
+      display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: start;
+    }
+    .flow-time {
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+      color: var(--teal); background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.3); border-radius: 8px;
+      padding: 8px 10px; text-align: center;
+    }
+    .flow-card h3 { font-size: 1.04rem; color: #fff; margin-bottom: 8px; }
+    .flow-card p, .flow-card li { font-size: 0.88rem; color: #cbd5e1; line-height: 1.75; }
+    .flow-sub { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .flow-sub li { padding-left: 16px; position: relative; }
+    .flow-sub li::before { content: '•'; position: absolute; left: 2px; color: var(--teal); font-weight: 700; }
+    .flow-note {
+      margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+      background: rgba(245,158,11,0.08); border-left: 3px solid var(--amber);
+      font-size: 0.82rem; color: #fde68a; line-height: 1.65;
+    }
+
+    /* ── 4. Takeout のデータはどう扱うか ── */
+    .data-flow-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      margin-bottom: 24px;
+    }
+    .df-step {
+      background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.28);
+      border-radius: 10px; padding: 14px 12px; text-align: center;
+    }
+    .df-num {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      color: var(--teal); letter-spacing: 0.08em; margin-bottom: 4px;
+    }
+    .df-title { font-size: 0.88rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .df-desc { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
+
+    .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .data-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px;
+    }
+    .data-card h3 { font-size: 0.96rem; color: var(--teal); margin-bottom: 8px; }
+    .data-card p, .data-card li { font-size: 0.85rem; color: #cbd5e1; line-height: 1.7; }
+    .data-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+    .data-card li { padding-left: 16px; position: relative; }
+    .data-card li::before { content: '•'; position: absolute; left: 2px; color: var(--teal); }
+    .warn-box {
+      margin-top: 18px; padding: 14px 18px; border-radius: 10px;
+      background: rgba(248,113,113,0.08); border-left: 3px solid var(--ng);
+      font-size: 0.85rem; color: #fecaca; line-height: 1.7;
+    }
+
+    /* ── 5. 持ち物・事前準備 ── */
+    .prep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .prep-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 18px;
+    }
+    .prep-card h3 { font-size: 0.96rem; color: var(--teal); margin-bottom: 6px; }
+    .prep-card p { font-size: 0.84rem; color: #cbd5e1; line-height: 1.65; }
+
+    /* ── 6. 料金（package_organize.html と完全統一） ── */
+    .pkg-card {
+      background: linear-gradient(135deg, rgba(14,165,233,0.12), var(--surface));
+      border: 2px solid var(--teal); border-radius: 16px; padding: 28px 26px;
+      position: relative; max-width: 720px; margin: 0 auto;
+    }
+    .pkg-badge {
+      position: absolute; top: -12px; left: 24px;
+      background: var(--amber); color: #070d18; font-size: 0.74rem; font-weight: 700;
+      padding: 3px 12px; border-radius: 999px;
+    }
+    .pkg-card h3 { font-size: 1.35rem; color: #fff; margin-bottom: 8px; }
+    .pkg-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .pkg-strike { text-decoration: line-through; color: var(--gray); font-size: 1rem; }
+    .pkg-price { font-size: 2rem; font-weight: 700; color: #fbbf24; font-family: var(--font-mono); }
+    .pkg-meta { font-size: 0.85rem; color: #cbd5e1; }
+    .pkg-features { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+    .pkg-features li { font-size: 0.85rem; color: #e2e8f0; padding-left: 18px; position: relative; }
+    .pkg-features li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+
+    /* ── 7. よくある質問 ── */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px 20px;
+    }
+    .faq-item h3 { font-size: 0.96rem; color: #fff; margin-bottom: 6px; }
+    .faq-item p { font-size: 0.86rem; color: #cbd5e1; line-height: 1.7; }
+
+    /* ── Footer ── */
+    footer {
+      background: #050911; border-top: 1px solid var(--border);
+      color: var(--gray); padding: 32px 20px; text-align: center; font-size: 0.78rem;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+    .footer-links a { color: #cbd5e1; }
+    .footer-links a:hover { color: var(--teal); }
+
+    @media (max-width: 720px) {
+      .nav-pill { display: none; }
+      .pain-grid, .data-grid, .prep-grid, .pkg-features { grid-template-columns: 1fr; }
+      .data-flow-bar { grid-template-columns: 1fr 1fr; }
+      .flow-card { grid-template-columns: 1fr; gap: 10px; }
+      section { padding: 52px 0; }
+      .hero { padding: calc(var(--header-h) + 36px) 0 52px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Catch<span>AIT</span></a>
+    <nav>
+      <a class="nav-pill" href="year_end_cleanup.html">年末のスマホ大掃除</a>
+      <a class="nav-pill" href="package_organize.html">まるごと整理パッケージ</a>
+      <a class="nav-pill" href="index.html">ホーム</a>
+      <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-cta">無料相談を予約</a>
+      <button class="hamburger" id="hamburger" type="button" aria-label="メニュー" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">ホーム</a>
+    <a href="year_end_cleanup.html">年末のスマホ大掃除（90分）</a>
+    <a href="mail_cleanup.html" class="active">Gmail のメール大掃除</a>
+    <a href="package_organize.html">まるごと整理パッケージ</a>
+    <a href="usecase_webcam.html">ユースケース（Webカメラ検知）</a>
+    <a href="usecase_ai.html">ユースケース（AI・業務自動化）</a>
+    <a href="aboutUS.html">About Us</a>
+    <a href="hearing_form.html">ヒアリングシート</a>
+  </div>
+
+  <!-- ════ 1. HERO ════ -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Year-End Menu · Gmail Cleanup</span>
+      <div class="hero-badges">
+        <span class="badge-pill monitor">現在モニター実施中</span>
+        <span class="badge-pill">設定変更なし・標準機能のみ</span>
+        <span class="badge-pill">全国オンライン / 一都三県は対面可</span>
+      </div>
+      <h1><em>Gmail のメール大掃除</em><br />会員登録の棚卸しとメルマガ整理</h1>
+      <p>
+        どのサイトに会員登録しているか、どんなメルマガが届いているかを一覧にして見える化し、
+        不要なメルマガを止め、残すメールはラベルで整理。登録したままの古い住所や電話番号がないかも一緒に確認します。
+      </p>
+      <div class="hero-promise">
+        🔒 <strong>アカウント設定は変えません</strong>：外部アプリへの権限付与・連携アプリの追加・パスワードの聞き取りは一切行いません。Gmail 標準機能と Google データエクスポート（Takeout）だけで安全に進めます。
+      </div>
+      <div class="actions">
+        <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">パッケージを申し込む</a>
+        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 2. こんなお悩み ════ -->
+  <section class="s-alt">
+    <div class="container">
+      <span class="eyebrow">Checklist</span>
+      <h2 class="sec-title">こんなお悩み、ありませんか？</h2>
+      <div class="pain-grid">
+        <div class="pain-card">昔登録したショップやサービスのメルマガが毎日届き、大事なメールが埋もれてしまう</div>
+        <div class="pain-card">自分がどのサイトに会員登録しているのか把握できておらず、使っていないアカウントが残っている</div>
+        <div class="pain-card">引っ越し前の古い住所や電話番号が登録されたままのサイトがないか気になっている</div>
+        <div class="pain-card">外部の怪しい整理アプリに Gmail のアクセス権限を渡したくない</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 3. 進め方（3ステップ） ════ -->
+  <section>
+    <div class="container">
+      <span class="eyebrow">3-Step Workflow</span>
+      <h2 class="sec-title">進め方（3ステップ）</h2>
+      <p class="sec-lead">Gmail 標準機能と公式のエクスポート機能だけを使い、お客様の操作と Catch8 の整理作業を組み合わせて進めます。</p>
+
+      <div class="flow-list">
+        <div class="flow-card">
+          <div class="flow-time">STEP 1<br />書き出し</div>
+          <div>
+            <h3>メールの書き出し（Google データエクスポート / Takeout）</h3>
+            <p>お客様ご自身がログイン済みのブラウザで <code>takeout.google.com</code> を開き、「メール」だけを選んで書き出しを依頼します（スマホのブラウザからも依頼できます）。</p>
+            <ul class="flow-sub">
+              <li>準備ができると Google から完了通知メールが届きます。届いたファイル（mbox 形式）をダウンロードします。</li>
+            </ul>
+            <div class="flow-note">
+              ⏱ メール量によっては書き出し完了まで<strong>数時間〜数日</strong>かかる場合があります。事前のご準備がおすすめです。
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-time">STEP 2<br />棚卸し</div>
+          <div>
+            <h3>一覧づくりと「止める・残す」の判断</h3>
+            <p>書き出したデータから、会員登録サイトの一覧・メルマガの一覧（届く頻度・最後に届いた日）・登録情報の確認結果を作成してお渡しします。</p>
+            <ul class="flow-sub">
+              <li>一覧を見ながら、お客様と一緒に送信元ごとに<strong>「止める / 残す / 退会を検討」</strong>を決めていきます。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-card">
+          <div class="flow-time">STEP 3<br />Gmail 整理</div>
+          <div>
+            <h3>Gmail の画面で整理（お客様の操作）</h3>
+            <p>決定した内容に沿って、画面をご案内しながらお客様ご自身の操作で Gmail を整えます。</p>
+            <ul class="flow-sub">
+              <li><strong>配信停止</strong>：Gmail 左メニュー「もっと見る」→「定期購読の管理」から、止めると決めた送信元の「登録解除」を押します（Gmail が停止依頼を代わりに送信します）。</li>
+              <li><strong>ラベル整理</strong>：こちらでお渡しする検索キーワード（例：<code>from:(example.com OR example.jp)</code>）を Gmail の検索欄に貼り付け → 全選択 → ラベル付け／今後も自動で振り分けるフィルタを作成します。</li>
+              <li><strong>登録情報の変更</strong>：住所・電話番号・メールアドレスの変更は、各サイトにお客様がログインして行います。こちらは「どのサイトから変えるか」の優先順位リストと手順をお渡しします。</li>
+            </ul>
+            <div class="flow-note">
+              ※ Gmail の「定期購読の管理」は順次提供の機能のため、アカウントによっては表示されない場合があります。表示されない場合はメール内の配信停止リンクから一緒に手続きします。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 4. Takeout のデータはどう扱うか ════ -->
+  <section class="s-alt">
+    <div class="container">
+      <span class="eyebrow">Data Handling</span>
+      <h2 class="sec-title">Takeout のデータはどう扱うか</h2>
+      <p class="sec-lead">メールというプライベートな情報を扱うため、処理場所・読み取る範囲・削除ルールを明確に定めています。</p>
+
+      <div class="data-flow-bar">
+        <div class="df-step">
+          <div class="df-num">01 / PLACE</div>
+          <div class="df-title">手元 PC で処理</div>
+          <div class="df-desc">外部サーバーやクラウドには送りません</div>
+        </div>
+        <div class="df-step">
+          <div class="df-num">02 / SCOPE</div>
+          <div class="df-title">主に見出し情報を確認</div>
+          <div class="df-desc">個人間のメールは一覧から除外</div>
+        </div>
+        <div class="df-step">
+          <div class="df-num">03 / OUTPUT</div>
+          <div class="df-title">一覧表だけを作成</div>
+          <div class="df-desc">PDF または表としてお渡し</div>
+        </div>
+        <div class="df-step">
+          <div class="df-num">04 / DELETE</div>
+          <div class="df-title">作業後にデータ削除</div>
+          <div class="df-desc">お客様と一緒に削除を確認</div>
+        </div>
+      </div>
+
+      <div class="data-grid">
+        <div class="data-card">
+          <h3>処理する場所</h3>
+          <p>原則として<strong>お客様の PC の中</strong>で処理します。データを Catch8 のサーバーやクラウドに送信しません（Catch8 はそもそもデータ保管用のサーバーを持ちません）。</p>
+          <p style="margin-top:8px;">スマホのみのお客様は、対面時に作業用 PC でその場で処理し、作業が終わったら<strong>お客様の目の前でデータを削除</strong>します。</p>
+        </div>
+
+        <div class="data-card">
+          <h3>読むところ・除外するもの</h3>
+          <ul>
+            <li>主にメールの<strong>「見出し情報（ヘッダ）」</strong>（差出人、件名、日付、配信停止用の <code>List-Unsubscribe</code> 情報、配信リスト情報）を確認します。</li>
+            <li>本文を読むのは「会員登録完了」「登録情報の変更」などのお知らせメールに限り、住所・電話番号らしき部分を探す目的だけです。</li>
+            <li><strong>個人どうしのやりとり</strong>（Gmail 等の個人アドレスからのメール）は一覧から除外します。</li>
+          </ul>
+        </div>
+
+        <div class="data-card">
+          <h3>整理で何が分かるか</h3>
+          <ul>
+            <li><strong>① 会員登録サイトの一覧</strong>：初めて届いた日・最後に届いた日・月あたりの通数</li>
+            <li><strong>② メルマガ・定期メールの一覧と止め方</strong>：ワンクリックで止められる／メールで依頼が必要／サイトで手続きが必要</li>
+            <li><strong>③ 登録されている住所・電話番号の一覧</strong>：現在の情報と違うもの（旧住所の可能性）</li>
+          </ul>
+        </div>
+
+        <div class="data-card">
+          <h3>AI の使用と、残すもの・消すもの</h3>
+          <ul>
+            <li><strong>AI の使用</strong>：基本は決まったルールで機械的に分類し、AI は使いません。どうしても分類できない送信元だけ、お客様の了承を得て AI に「送信元のドメインと件名」だけを渡します（本文・住所・電話番号は渡しません）。</li>
+            <li><strong>残すもの・消すもの</strong>：お渡しするのは一覧（PDF または表）だけです。Takeout のファイルと解析途中のデータは作業後に削除します（削除はお客様と一緒に確認します）。</li>
+            <li>Takeout のファイルにはメール全文が含まれるため、お客様側でも保管場所・作業後の削除にご注意ください。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        ⚠️ <strong>配信停止リンクの注意点</strong>：迷惑メールやなりすましの疑いがあるメールでは、本文中の「配信停止リンク」は押さないでください（押すと「このアドレスは使われている」と相手に知らせてしまうため）。不審なメールは「迷惑メールとして報告」をおすすめします。
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 5. 持ち物・事前準備 ════ -->
+  <section>
+    <div class="container">
+      <span class="eyebrow">Preparation</span>
+      <h2 class="sec-title">持ち物・事前準備</h2>
+      <div class="prep-grid">
+        <div class="prep-card">
+          <h3>1. Gmail にログインできる端末</h3>
+          <p>PC（推奨）またはスマートフォンをご用意ください。PC がない場合は対面で作業用 PC を使います。</p>
+        </div>
+        <div class="prep-card">
+          <h3>2. Takeout の書き出し依頼</h3>
+          <p>事前に <code>takeout.google.com</code> から「メール」の書き出しを済ませておくと当日スムーズです（やり方が不安な場合は無料相談でご案内します）。</p>
+        </div>
+        <div class="prep-card">
+          <h3>3. 現在の住所・残したい連絡メモ</h3>
+          <p>古い住所との見比べ用に、現在のお住まいや「この取引先のメールだけは残したい」というメモがあると安心です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 6. 料金（package_organize.html と統一） ════ -->
+  <section class="s-alt" id="pricing">
+    <div class="container">
+      <span class="eyebrow">Pricing</span>
+      <h2 class="sec-title" style="text-align:center;">料金</h2>
+      <p class="sec-lead" style="text-align:center;margin:0 auto 32px;">Gmail のメール大掃除は「PC・スマホまるごと整理パッケージ（90分）」の中でご利用いただけます。</p>
+
+      <div class="pkg-card">
+        <span class="pkg-badge">初回特別パッケージ</span>
+        <h3>PC・スマホまるごと整理パッケージ（90分）</h3>
+        <div class="pkg-price-row">
+          <span class="pkg-strike">通常 ¥12,000</span>
+          <span class="pkg-price">¥9,800</span>
+          <span class="pkg-meta">（税込 / 所要 90〜120分）</span>
+        </div>
+        <ul class="pkg-features">
+          <li>PC・スマホの環境整理</li>
+          <li>クラウド容量（Google/iCloud）最適化</li>
+          <li>動作軽量化・バックアップ確認</li>
+          <li>パスワード管理＋2段階認証設定</li>
+          <li>不要サブスク・拡張機能チェック</li>
+          <li>今後の運用ワンポイント資料付き</li>
+        </ul>
+        <div class="actions">
+          <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">パッケージを申し込む</a>
+          <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 7. よくある質問 ════ -->
+  <section>
+    <div class="container">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sec-title">よくある質問</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Q. Gmail のパスワードを教えたり、外部アプリと連携したりする必要はありますか？</h3>
+          <p>いいえ、一切ありません。パスワードはお聞きせず、外部アプリへのアクセス権限の付与や設定変更も行いません。Google データエクスポート（Takeout）と Gmail 標準の画面だけを使って進めます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. スマホだけでも参加できますか？</h3>
+          <p>
+            はい、スマホだけでも大丈夫です。Takeout の書き出し依頼や Gmail の「定期購読の管理」による配信停止はスマホからでも操作できます。<br />
+            なお、スマホのみの場合は対面（一都三県）にて作業用 PC でその場で一覧を作成し、終了後にお客様の目の前でデータを削除する流れがスムーズです。それ以外の地域の方もまずはお気軽にご相談ください。
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. Takeout の準備に時間がかかる場合はどうすればよいですか？</h3>
+          <p>メールの量によっては Google 側での書き出し完了まで数時間〜数日かかることがあります。お申し込み前でも無料相談（30分）にて書き出し手順をお伝えできますので、先に書き出しを済ませてから当日を迎えることも可能です。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 年末のスマホ大掃除（90分）と合わせて相談できますか？</h3>
+          <p>はい。写真・アプリ・クラウド容量などのスマホ整理とあわせて、優先順位を決めながら進めることができます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 8. BOTTOM CTA ════ -->
+  <section class="s-alt" style="text-align:center;">
+    <div class="container">
+      <span class="eyebrow">Get Started</span>
+      <h2 class="sec-title">受信トレイと登録アカウントを、すっきり棚卸ししませんか</h2>
+      <p class="sec-lead" style="margin:0 auto 24px;">まずは 30分の無料相談で、現在の受信トレイのお悩みや進め方を気軽にご相談ください。</p>
+      <div class="actions">
+        <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-primary">パッケージを申し込む</a>
+        <a href="https://calendar.app.google/P1r3C9QkPEF5sxU97" class="btn-ghost">無料相談を予約（30分）</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">ホーム</a>
+      <a href="year_end_cleanup.html">年末のスマホ大掃除（90分）</a>
+      <a href="package_organize.html">まるごと整理パッケージ</a>
+      <a href="tokutei.html">特定商取引法に基づく表示</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+    </div>
+    <p>&copy; 2026 CatchAIT / Catch8（運営責任者：飛松章太 / <a href="mailto:catch.ait.8@gmail.com" style="text-decoration:underline;">catch.ait.8@gmail.com</a>）. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('hamburger');
+      const drawer = document.getElementById('mobileDrawer');
+      const close = () => { btn.classList.remove('open'); drawer.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
+      btn.addEventListener('click', () => {
+        const open = btn.classList.toggle('open');
+        drawer.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+      document.addEventListener('click', e => { if (drawer.classList.contains('open') && !drawer.contains(e.target) && !btn.contains(e.target)) close(); });
+    })();
+  </script>
+</body>
+</html>
