@@ -197,6 +197,21 @@
       font-size: 0.86rem; color: #cbd5e1;
     }
 
+    /* ── 3b. サブスク・メルマガの棚卸し ── */
+    .subs-card {
+      margin-top: 18px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: start;
+    }
+    .subs-card figure { margin: 0; }
+    .subs-card img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    .subs-card figcaption { font-size: 0.76rem; color: var(--gray); margin-top: 6px; line-height: 1.5; }
+    .subs-card h3 { font-size: 1.05rem; color: #fff; margin-bottom: 8px; }
+    .subs-card p { font-size: 0.86rem; color: #cbd5e1; line-height: 1.75; margin-bottom: 8px; }
+    @media (max-width: 640px) {
+      .subs-card { grid-template-columns: 1fr; }
+      .subs-card figure { max-width: 260px; margin: 0 auto; }
+    }
+
     /* ── 4. 持ち物・事前準備 ── */
     .prep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .prep-card {
@@ -308,6 +323,7 @@
         <div class="pain-card">Google Drive や iCloud の「空き容量不足」の通知がずっと気になっている</div>
         <div class="pain-card">パスワードの使い回しや2段階認証の未設定が怖いが、一人だと後回しになる</div>
         <div class="pain-card">連絡先やLINEのトーク・公式アカウントが散らかって大事な連絡が埋もれる</div>
+        <div class="pain-card">使っていないサブスクやメルマガがいくつあるか分からず、毎月の支払いと受信箱がもやもやしている</div>
       </div>
     </div>
   </section>
@@ -355,6 +371,17 @@
         <div style="font-size:0.86rem;color:#e2e8f0;">✉️ <strong>追加メニュー：Gmail のメール大掃除</strong>（会員登録サイトの棚卸し・メルマガ整理・旧住所チェック）も選べます。</div>
         <a href="mail_cleanup.html" style="font-size:0.84rem;font-weight:600;color:var(--teal);text-decoration:underline;white-space:nowrap;">詳しく見る →</a>
       </div>
+      <div class="subs-card" id="subs-inventory">
+        <figure>
+          <img src="assets/images/subs_inventory_sample.png" alt="送信元ごとに解約・残す・保留を選べる一覧の見本" width="720" height="1066" loading="lazy" />
+          <figcaption>見本：送信元ごとに「解約・残す・保留」を選べる一覧（名前は架空のものです）</figcaption>
+        </figure>
+        <div>
+          <h3>サブスク・メルマガの棚卸し</h3>
+          <p>毎月お支払いのサブスクと、届いているメルマガを1つの一覧にまとめます。送信元ごとに届いた通数と止め方を添えて、スマホでタップしながら「解約・残す・保留」を選べます。</p>
+          <p>解約や配信停止の操作はお客様ご自身の手元で行い、パスワードはお聞きしません。金額やカード番号をこちらにお見せいただく必要もありません。</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -400,7 +427,7 @@
           <li>クラウド容量（Google/iCloud）最適化</li>
           <li>動作軽量化・バックアップ確認</li>
           <li>パスワード管理＋2段階認証設定</li>
-          <li>不要サブスク・拡張機能チェック</li>
+          <li>サブスク・メルマガの棚卸し＋拡張機能チェック</li>
           <li>今後の運用ワンポイント資料付き</li>
         </ul>
         <div class="c8-status" style="margin-bottom:18px;"></div>
