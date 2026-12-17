@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>30分の無料相談｜日程を選ぶ｜Catch8</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Catch8 の30分無料相談（オンライン）の日程選択ページです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#070d18;--dark:#0f1b2d;--surface:#132238;--blue:#2563eb;--sky:#38bdf8;--amber:#f59e0b;
+    --ok:#22c55e;--ink:#0f172a;--sub:#475569;--muted:#94a3b8;--line:#e2e8f0;--bg:#eef2f8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.75 'Noto Sans JP','Hiragino Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue)}
+  .preview{background:#fef3c7;color:#92400e;font-size:13px;text-align:center;padding:8px 12px;font-weight:700}
+  header{background:var(--dark);padding:14px 20px}
+  header .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+  .logo{font:700 20px Inter,sans-serif;color:#fff;text-decoration:none;letter-spacing:.3px}
+  .logo span{color:var(--sky)}
+  header small{color:var(--muted);font-size:12px}
+  .hero{background:linear-gradient(135deg,#0f1b2d 0%,#132f5a 60%,#0e4a7a 100%);color:#fff;padding:26px 20px 64px}
+  .hero .in{max-width:720px;margin:0 auto}
+  .eyebrow{font:700 11px Inter,sans-serif;letter-spacing:2px;color:var(--sky)}
+  .hero h1{font-size:24px;line-height:1.5;margin:8px 0 10px}
+  .hero p{color:#cbd5e1;margin:0;font-size:14px}
+  .for{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);color:#e0f2fe;font-size:13px;font-weight:500}
+  main{max-width:720px;margin:-44px auto 0;padding:0 14px 40px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,27,45,.08);padding:22px 18px;margin-bottom:14px}
+  .step{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:700;font-size:16px}
+  .num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 14px Inter,sans-serif;flex:none}
+  .opt{font-size:11px;color:var(--sub);background:#f1f5f9;border-radius:999px;padding:1px 8px;font-weight:500}
+  .days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .days::-webkit-scrollbar{height:6px}.days::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+  .day{flex:none;scroll-snap-align:start;width:68px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 4px;text-align:center;cursor:pointer;font-family:inherit;color:inherit}
+  .day .m{font-size:11px;color:var(--sub)}
+  .day .d{font:700 22px/1.2 Inter,sans-serif}
+  .day .w{font-size:12px;font-weight:700}
+  .day.sat .w{color:#2563eb}.day.sun .w{color:#dc2626}
+  .day .c{font-size:10px;color:var(--ok);font-weight:700}
+  .day[disabled]{opacity:.38;cursor:not-allowed}
+  .day[disabled] .c{color:var(--muted)}
+  .day.on{border-color:var(--blue);background:var(--blue);color:#fff}
+  .day.on .m,.day.on .w,.day.on .c{color:#e0ecff}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+  .slot{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 4px;font:700 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+  .slot small{display:block;font:500 11px 'Noto Sans JP',sans-serif;color:var(--sub)}
+  .slot.on{border-color:var(--amber);background:#fffbeb;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+  .slot[disabled]{text-decoration:line-through;color:#cbd5e1;cursor:not-allowed;background:#f8fafc}
+  .hint{font-size:12px;color:var(--sub);margin:10px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit;color:inherit}
+  .chip.on{border-color:var(--blue);background:#eff6ff;color:#1d4ed8;font-weight:700}
+  .group-label{font-size:13px;font-weight:700;color:var(--sub);margin:16px 0 8px}
+  .group-label:first-of-type{margin-top:0}
+  textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;font-family:inherit;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--blue)}
+  .summary{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+  .summary b{color:var(--ink)}
+  .summary .empty{color:var(--muted)}
+  .submit{display:block;width:100%;border:0;border-radius:999px;background:var(--amber);color:#0f172a;font:700 17px 'Noto Sans JP',sans-serif;padding:16px;cursor:pointer;box-shadow:0 6px 18px rgba(245,158,11,.35)}
+  .submit[disabled]{background:#e2e8f0;color:#94a3b8;box-shadow:none;cursor:not-allowed}
+  .note{font-size:12px;color:var(--sub);margin:10px 0 0;text-align:center}
+  .err{display:none;color:#b91c1c;background:#fef2f2;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+  .err.on{display:block}
+  .safe{display:grid;gap:6px;font-size:13px;color:#1f2937}
+  .safe div::before{content:"✓ ";color:var(--ok);font-weight:700}
+  .done{display:none;text-align:center;padding:30px 18px}
+  .done.on{display:block}
+  .done .ic{width:64px;height:64px;border-radius:50%;background:#dcfce7;color:#16a34a;font:700 34px/64px Inter,sans-serif;margin:0 auto 12px}
+  .done h2{font-size:20px;margin:0 0 8px}
+  .done p{color:var(--sub);font-size:14px;margin:0 0 6px}
+  .done .summary{text-align:left;margin-top:14px}
+  .nobook{display:none}
+  .nobook.on{display:block}
+  footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:12px;color:var(--muted);text-align:center}
+  footer a{color:var(--muted)}
+  @media(min-width:640px){.card{padding:26px 28px}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="preview" id="previewBar" hidden>プレビュー表示です（このページからは申し込みは送られません）</div>
+<header><div class="in"><a class="logo" href="https://catchait8.github.io/web/">Catch<span>8</span></a><small>パソコン・スマホとAIの困りごと支援</small></div></header>
+
+<section class="hero"><div class="in">
+  <div class="eyebrow">FREE CONSULTATION ・ 30 MIN</div>
+  <h1>30分の無料相談<br>ご都合のよい日時をお選びください</h1>
+  <p>オンライン（またはお電話）で、今の状況を伺うだけでも大丈夫です。</p>
+  <div class="for" id="forLabel">ご案内メールからお越しの方専用ページ</div>
+</div></section>
+
+<main>
+  <!-- 識別子がないとき -->
+  <div class="card nobook" id="noBook">
+    <p style="margin:0 0 8px;font-weight:700">このページは、ご案内メールのボタンからお越しの方専用です。</p>
+    <p style="margin:0;font-size:14px;color:var(--sub)">はじめての方は、こちらの<a href="https://catchait8.github.io/web/reserve_consult.html">無料相談の予約フォーム</a>からお申し込みください。</p>
+  </div>
+
+  <form id="bookForm" novalidate>
+    <div class="card">
+      <div class="step"><span class="num">1</span>日にちを選ぶ</div>
+      <div class="days" id="days" role="listbox" aria-label="日にち"></div>
+      <div class="step" style="margin-top:14px"><span class="num">2</span>時間を選ぶ <span class="opt">30分</span></div>
+      <div class="slots" id="slots"></div>
+      <p class="hint" id="slotHint">日にちを選ぶと、空いている時間が表示されます。</p>
+    </div>
+
+    <div class="card">
+      <div class="step"><span class="num">3</span>ご相談の方法と内容 <span class="opt">任意</span></div>
+      <div class="group-label">ご相談の方法</div>
+      <div class="chips" data-name="method" data-single>
+        <button type="button" class="chip on" data-v="オンライン（Google Meet）">💻 オンライン</button>
+        <button type="button" class="chip" data-v="お電話">📞 お電話</button>
+        <button type="button" class="chip" data-v="対面（エリア・日時はご相談）">🤝 対面を相談したい</button>
+      </div>
+      <div class="group-label">気になっていること（いくつでも）</div>
+      <div class="chips" data-name="topics">
+        <button type="button" class="chip" data-v="スマホ・PCの容量・写真の整理">📷 容量・写真の整理</button>
+        <button type="button" class="chip" data-v="LINE・Googleなどのアカウントの不安">🔐 アカウント・パスワードの不安</button>
+        <button type="button" class="chip" data-v="予約・問い合わせ対応を楽にしたい">📅 予約・問い合わせ対応</button>
+        <button type="button" class="chip" data-v="事務作業の効率化">🗂️ 事務作業の効率化</button>
+        <button type="button" class="chip" data-v="AIを仕事で使ってみたい">🤖 AIを使ってみたい</button>
+        <button type="button" class="chip" data-v="まだ決まっていない">💬 まだ決まっていない</button>
+      </div>
+      <div class="group-label">ひとこと（未記入で大丈夫です）</div>
+      <textarea id="comment" maxlength="600" placeholder="例：お店のスマホがいっぱいで動きが重い／予約の返信に時間がかかる など"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="step"><span class="num">4</span>内容を確かめて申し込む</div>
+      <div class="summary" id="summary"><span class="empty">日にちと時間を選んでください。</span></div>
+      <div class="err" id="err"></div>
+      <button type="submit" class="submit" id="submitBtn" disabled>この日時で無料相談を申し込む</button>
+      <p class="note">お名前・ご連絡先の入力は不要です。ご案内メールの宛先あてに、確定のご連絡を差し上げます。</p>
+    </div>
+
+    <div class="card">
+      <div class="group-label" style="color:#166534">🔒 安心してご相談いただくために</div>
+      <div class="safe">
+        <div>パスワードは一切伺いません・お預かりしません</div>
+        <div>操作はお客様の手元で。こちらで勝手に消したりしません</div>
+        <div>見せたくない画面は隠したまま進められます</div>
+        <div>無料相談の場で無理におすすめすることはありません</div>
+      </div>
+    </div>
+  </form>
+
+  <div class="card done" id="done">
+    <div class="ic">✓</div>
+    <h2>お申し込みを受け付けました</h2>
+    <p>原則24時間以内に、ご案内メールをお送りした宛先へ、日時の確定のご連絡を差し上げます。</p>
+    <p>オンラインの場合は、そのメールに Google Meet のリンクをお付けします。</p>
+    <div class="summary" id="doneSummary"></div>
+    <p style="font-size:12px">日時の変更やご質問は、ご案内メールにそのままご返信いただくか、090-5536-7113 へ SMS でご連絡ください。</p>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 CatchAIT / Catch8 ｜ <a href="https://catchait8.github.io/web/free_consult.html">無料相談の内容</a> ｜ <a href="https://catchait8.github.io/web/tokutei.html">特定商取引法に基づく表示</a> ｜ <a href="https://catchait8.github.io/web/privacy.html">プライバシーポリシー</a>
+</footer>
+
+<script>
+(function(){
+  /* ── 設定 ─────────────────────────────────────────── */
+  const CONFIG = {
+    // 受付時間（日本時間）。平日 11:00〜15:00、土日 10:00〜16:00（終了時刻までに終わる30分枠）
+    hours: { weekday: ['11:00','15:00'], weekend: ['10:00','16:00'] },
+    slotMinutes: 30,
+    leadDays: 2,          // 今日から何日後の枠から出すか（確定の連絡に余裕を持たせる）
+    rangeDays: 21,        // 何日先まで出すか
+    closed: ['2026-12-31','2027-01-01','2027-01-02','2027-01-03'], // 受付しない日（年末年始など）
+    holidaysAsWeekend: ['2027-01-11'],  // 祝日は土日の時間帯で受付
+    busyUrl: 'assets/consult_busy.json', // 埋まっている時間帯（予定名なし・開始と終了だけ）。無ければ受付時間すべてを表示
+    formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSd6UjHWClyVfutnkHLgyenR8mNjgNVfVGF_MY_Zx0LHSwRhng/formResponse',
+    entry: { q3:'entry.1682807607', name:'entry.2106525102', remarks:'entry.1423164391' },
+    liveHosts: ['catchait8.github.io']  // ここ以外（ポータル・ローカル）ではプレビュー扱いで送信しない
+  };
+
+  const $ = s => document.querySelector(s);
+  const WD = ['日','月','火','水','木','金','土'];
+  const params = new URLSearchParams(location.search);
+  const sid = (params.get('s') || '').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);
+  const shopName = decodeName(params.get('n'));
+  const preview = params.get('preview') === '1' || !CONFIG.liveHosts.includes(location.hostname);
+
+  function decodeName(v){
+    if(!v) return '';
+    try{
+      const b = v.replace(/-/g,'+').replace(/_/g,'/');
+      const bin = atob(b + '==='.slice((b.length+3)%4));
+      const s = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+      return s.replace(/[<>"'`]/g,'').slice(0,60);
+    }catch(e){ return ''; }
+  }
+
+  if(preview) $('#previewBar').hidden = false;
+  if(!sid && !preview){
+    $('#noBook').classList.add('on');
+    $('#bookForm').style.display = 'none';
+    return;
+  }
+  if(shopName) $('#forLabel').textContent = shopName + ' 様 専用の予約ページ';
+
+  /* ── 日本時間の日付計算 ─────────────────────────── */
+  const pad = n => String(n).padStart(2,'0');
+  function jstNow(){ return new Date(Date.now() + 9*3600e3); } // UTC系メソッドで日本時間として扱う
+  function keyOf(d){ return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate()); }
+  function toMin(t){ const [h,m]=t.split(':').map(Number); return h*60+m; }
+  function fmt(m){ return pad(Math.floor(m/60))+':'+pad(m%60); }
+  function epoch(dateKey, min){ return Date.parse(dateKey+'T'+fmt(min)+':00+09:00'); }
+
+  let busy = [];
+  const state = { day:null, slot:null, method:'オンライン（Google Meet）', topics:new Set() };
+
+  function buildDays(){
+    const base = jstNow(); base.setUTCHours(0,0,0,0);
+    const out = [];
+    for(let i=CONFIG.leadDays; i<CONFIG.leadDays+CONFIG.rangeDays; i++){
+      const d = new Date(base.getTime() + i*864e5);
+      const key = keyOf(d), dow = d.getUTCDay();
+      const weekend = dow===0 || dow===6 || CONFIG.holidaysAsWeekend.includes(key);
+      const [s,e] = weekend ? CONFIG.hours.weekend : CONFIG.hours.weekday;
+      const slots = [];
+      if(!CONFIG.closed.includes(key)){
+        for(let m=toMin(s); m+CONFIG.slotMinutes<=toMin(e); m+=CONFIG.slotMinutes){
+          const a = epoch(key,m), b = a + CONFIG.slotMinutes*60e3;
+          const taken = busy.some(([bs,be]) => a < be && b > bs);
+          slots.push({ min:m, taken });
+        }
+      }
+      out.push({ key, d, dow, slots, free: slots.filter(x=>!x.taken).length });
+    }
+    return out;
+  }
+
+  let DAYS = [];
+  function renderDays(){
+    const box = $('#days'); box.innerHTML = '';
+    DAYS.forEach(day => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day' + (day.dow===6?' sat':'') + (day.dow===0?' sun':'') + (state.day===day.key?' on':'');
+      b.disabled = day.free === 0;
+      b.innerHTML = '<div class="m">'+(day.d.getUTCMonth()+1)+'月</div><div class="d">'+day.d.getUTCDate()+'</div><div class="w">'+WD[day.dow]+'</div><div class="c">'+(day.free? '空き'+day.free : (CONFIG.closed.includes(day.key)?'休み':'満'))+'</div>';
+      b.addEventListener('click', () => { state.day = day.key; state.slot = null; renderDays(); renderSlots(); renderSummary(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderSlots(){
+    const box = $('#slots'); box.innerHTML = '';
+    const day = DAYS.find(x => x.key === state.day);
+    if(!day){ $('#slotHint').textContent = '日にちを選ぶと、空いている時間が表示されます。'; return; }
+    day.slots.forEach(s => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slot' + (state.slot===s.min?' on':'');
+      b.disabled = s.taken;
+      b.innerHTML = fmt(s.min) + '<small>〜' + fmt(s.min+CONFIG.slotMinutes) + '</small>';
+      b.addEventListener('click', () => { state.slot = s.min; renderSlots(); renderSummary(); });
+      box.appendChild(b);
+    });
+    $('#slotHint').textContent = '時間はすべて日本時間です。ご希望の枠がない場合は、ご案内メールにご返信ください。';
+  }
+
+  function label(){
+    const day = DAYS.find(x => x.key === state.day);
+    if(!day || state.slot===null) return '';
+    return (day.d.getUTCMonth()+1)+'月'+day.d.getUTCDate()+'日（'+WD[day.dow]+'） '+fmt(state.slot)+'〜'+fmt(state.slot+CONFIG.slotMinutes);
+  }
+
+  function summaryHTML(){
+    const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+    const rows = [['日時', label()], ['方法', state.method]];
+    if(state.topics.size) rows.push(['気になること', [...state.topics].join('、')]);
+    const c = $('#comment').value.trim();
+    if(c) rows.push(['ひとこと', c]);
+    return rows.map(([k,v]) => '<div><b>'+k+'：</b>'+esc(v)+'</div>').join('');
+  }
+
+  function renderSummary(){
+    const ok = !!label();
+    $('#summary').innerHTML = ok ? summaryHTML() : '<span class="empty">日にちと時間を選んでください。</span>';
+    $('#submitBtn').disabled = !ok;
+  }
+
+  document.querySelectorAll('.chips').forEach(group => {
+    const single = group.hasAttribute('data-single');
+    group.addEventListener('click', e => {
+      const c = e.target.closest('.chip'); if(!c) return;
+      if(single){
+        group.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x===c));
+        state.method = c.dataset.v;
+      } else {
+        c.classList.toggle('on');
+        c.classList.contains('on') ? state.topics.add(c.dataset.v) : state.topics.delete(c.dataset.v);
+      }
+      renderSummary();
+    });
+  });
+  $('#comment').addEventListener('input', renderSummary);
+
+  $('#bookForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if(!label()) return;
+    const btn = $('#submitBtn');
+    btn.disabled = true; btn.textContent = '送信中…';
+    const remarks = [
+      '[無料相談の予約｜営業メール経由]',
+      'ID: ' + (sid || '(なし)'),
+      '店名: ' + (shopName || '(URLに店名なし)'),
+      '希望日時: ' + label(),
+      '方法: ' + state.method,
+      '気になること: ' + ([...state.topics].join('、') || 'なし'),
+      'ひとこと: ' + ($('#comment').value.trim() || 'なし')
+    ].join('\n');
+    if(!preview){
+      const fd = new FormData();
+      fd.append(CONFIG.entry.q3, 'はい');
+      fd.append(CONFIG.entry.name, '【営業メール】' + (shopName || sid));
+      fd.append(CONFIG.entry.remarks, remarks);
+      try{ await fetch(CONFIG.formAction, { method:'POST', mode:'no-cors', body:fd }); }
+      catch(err){
+        $('#err').textContent = '送信できませんでした。通信状態をご確認のうえ、もう一度お試しください。';
+        $('#err').classList.add('on'); btn.disabled = false; btn.textContent = 'この日時で無料相談を申し込む';
+        return;
+      }
+    } else {
+      console.log('[preview] 送信内容\n' + remarks);
+    }
+    $('#doneSummary').innerHTML = summaryHTML();
+    $('#bookForm').style.display = 'none';
+    $('#done').classList.add('on');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function start(){ DAYS = buildDays(); const first = DAYS.find(d => d.free>0); if(first) state.day = first.key; renderDays(); renderSlots(); renderSummary(); }
+  fetch(CONFIG.busyUrl, { cache:'no-store' })
+    .then(r => r.ok ? r.json() : { busy:[] })
+    .then(j => { busy = (j.busy || []).map(([a,b]) => [Date.parse(a), Date.parse(b)]).filter(x => !isNaN(x[0]) && !isNaN(x[1])); })
+    .catch(() => {})
+    .finally(start);
+})();
+</script>
+</body>
+</html>
