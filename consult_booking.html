@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>30分の無料相談｜日程を選ぶ｜Catch8</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かんたんアンケート（1分）｜Catch8</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Catch8 の30分無料相談（オンライン）の日程選択ページです。">
+<meta name="description" content="スマホ・パソコン・AIで気になっていることを伺う、1分ほどのアンケートです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
   .eyebrow{font:700 11px Inter,sans-serif;letter-spacing:2px;color:var(--sky)}
   .hero h1{font-size:24px;line-height:1.5;margin:8px 0 10px}
   .hero p{color:#cbd5e1;margin:0;font-size:14px}
-  .for{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);color:#e0f2fe;font-size:13px;font-weight:500}
+  .xfor{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);color:#e0f2fe;font-size:13px;font-weight:500}
   main{max-width:720px;margin:-44px auto 0;padding:0 14px 40px}
   .card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,27,45,.08);padding:22px 18px;margin-bottom:14px}
   .step{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:700;font-size:16px}
@@ -81,82 +81,143 @@
   footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:12px;color:var(--muted);text-align:center}
   footer a{color:var(--muted)}
   @media(min-width:640px){.card{padding:26px 28px}.hero h1{font-size:28px}}
+  .q{font-weight:700;font-size:16px;margin:0 0 4px;line-height:1.6}
+  .qsub{font-size:12px;color:var(--sub);margin:0 0 12px}
+  .list{display:grid;gap:8px}
+  .item{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font:500 15px/1.5 'Noto Sans JP',sans-serif;color:var(--ink);cursor:pointer;width:100%}
+  .item::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #cbd5e1;flex:none;box-sizing:border-box}
+  .item.on{border-color:var(--blue);background:#eff6ff;color:#1d4ed8;font-weight:700}
+  .item.on::before{border:6px solid var(--blue)}
+  .yes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .yes .item{justify-content:center;font-weight:700}
+  .yes .item::before{display:none}
+  .yes .item.on.y{background:#fffbeb;border-color:var(--amber);color:#92400e}
+  .sub{display:none;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+  .sub.on{display:block}
+  input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:16px 'Noto Sans JP',sans-serif}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--blue)}
+  textarea{font-size:16px}
+  .progress{display:flex;gap:6px;margin-top:16px}
+  .progress i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.2)}
+  .progress i.on{background:var(--sky)}
+  .req{font-size:11px;color:#b91c1c;background:#fef2f2;border-radius:999px;padding:1px 8px;font-weight:500}
 </style>
 </head>
 <body>
-<div class="preview" id="previewBar" hidden>プレビュー表示です（このページからは申し込みは送られません）</div>
+<div class="preview" id="previewBar" hidden>プレビュー表示です（このページからは回答は送られません）</div>
 <header><div class="in"><a class="logo" href="https://catchait8.github.io/web/">Catch<span>8</span></a><small>パソコン・スマホとAIの困りごと支援</small></div></header>
 
 <section class="hero"><div class="in">
-  <div class="eyebrow">FREE CONSULTATION ・ 30 MIN</div>
-  <h1>30分の無料相談<br>ご都合のよい日時をお選びください</h1>
-  <p>オンライン（またはお電話）で、今の状況を伺うだけでも大丈夫です。</p>
-  <div class="for" id="forLabel">ご案内メールからお越しの方専用ページ</div>
+  <div class="eyebrow">QUICK SURVEY ・ 1 MIN</div>
+  <h1>スマホ・パソコン・AIの<br>「気になる」を教えてください</h1>
+  <p>4つの質問に答えるだけ、1分ほどで終わります。<br>いただいた回答をもとに、お役に立てる話題をご用意します。</p>
+  <div class="progress" id="progress"><i></i><i></i><i></i><i></i></div>
 </div></section>
 
 <main>
-  <!-- 識別子がないとき -->
-  <div class="card nobook" id="noBook">
-    <p style="margin:0 0 8px;font-weight:700">このページは、ご案内メールのボタンからお越しの方専用です。</p>
-    <p style="margin:0;font-size:14px;color:var(--sub)">はじめての方は、こちらの<a href="https://catchait8.github.io/web/reserve_consult.html">無料相談の予約フォーム</a>からお申し込みください。</p>
-  </div>
-
-  <form id="bookForm" novalidate>
+  <form id="f" novalidate>
     <div class="card">
-      <div class="step"><span class="num">1</span>日にちを選ぶ</div>
-      <div class="days" id="days" role="listbox" aria-label="日にち"></div>
-      <div class="step" style="margin-top:14px"><span class="num">2</span>時間を選ぶ <span class="opt">30分</span></div>
-      <div class="slots" id="slots"></div>
-      <p class="hint" id="slotHint">日にちを選ぶと、空いている時間が表示されます。</p>
+      <div class="step"><span class="num">1</span>いま気になっていること <span class="opt">いくつでも</span></div>
+      <div class="chips" data-multi="topics">
+        <button type="button" class="chip" data-v="スマホの容量がいっぱい">📱 スマホの容量がいっぱい</button>
+        <button type="button" class="chip" data-v="写真・動画の整理">🖼️ 写真・動画の整理</button>
+        <button type="button" class="chip" data-v="メルマガ・サブスクの見直し">📩 メルマガ・サブスクの見直し</button>
+        <button type="button" class="chip" data-v="パスワード・セキュリティの不安">🔐 パスワード・セキュリティの不安</button>
+        <button type="button" class="chip" data-v="AIに仕事を任せたい（AIエージェント）">🤖 AIに仕事を任せたい（AIエージェント）</button>
+        <button type="button" class="chip" data-v="予約・問い合わせ対応の手間">📅 予約・問い合わせ対応の手間</button>
+        <button type="button" class="chip" data-v="事務作業・書類の効率化">🗂️ 事務作業・書類の効率化</button>
+        <button type="button" class="chip" data-v="パソコンの動きが遅い・調子が悪い">💻 パソコンの動きが遅い・調子が悪い</button>
+        <button type="button" class="chip" data-v="その他">✏️ その他</button>
+      </div>
+      <div class="group-label" style="margin-top:16px">具体的に書いていただくと、より合ったお話ができます <span class="opt">任意</span></div>
+      <textarea id="topicNote" maxlength="600" placeholder="例：お店のスマホが写真でいっぱい／LINEの通知を見落としがち など"></textarea>
     </div>
 
     <div class="card">
-      <div class="step"><span class="num">3</span>ご相談の方法と内容 <span class="opt">任意</span></div>
-      <div class="group-label">ご相談の方法</div>
-      <div class="chips" data-name="method" data-single>
-        <button type="button" class="chip on" data-v="オンライン（Google Meet）">💻 オンライン</button>
-        <button type="button" class="chip" data-v="お電話">📞 お電話</button>
-        <button type="button" class="chip" data-v="対面（エリア・日時はご相談）">🤝 対面を相談したい</button>
+      <div class="step"><span class="num">2</span>AIの使いぐあい</div>
+      <p class="q">いま、AI（ChatGPTなど）をどのくらい使っていますか？</p>
+      <div class="list" data-single="aiNow">
+        <button type="button" class="item" data-v="まだ使ったことがない">まだ使ったことがない</button>
+        <button type="button" class="item" data-v="試したことはあるが、ほとんど使っていない">試したことはあるが、ほとんど使っていない</button>
+        <button type="button" class="item" data-v="調べものや文章づくりに、ときどき使っている">調べものや文章づくりに、ときどき使っている</button>
+        <button type="button" class="item" data-v="仕事でほぼ毎日使っている">仕事でほぼ毎日使っている</button>
+        <button type="button" class="item" data-v="仕事の一部をAIに任せている">仕事の一部をAIに任せている</button>
       </div>
-      <div class="group-label">気になっていること（いくつでも）</div>
-      <div class="chips" data-name="topics">
-        <button type="button" class="chip" data-v="スマホ・PCの容量・写真の整理">📷 容量・写真の整理</button>
-        <button type="button" class="chip" data-v="LINE・Googleなどのアカウントの不安">🔐 アカウント・パスワードの不安</button>
-        <button type="button" class="chip" data-v="予約・問い合わせ対応を楽にしたい">📅 予約・問い合わせ対応</button>
-        <button type="button" class="chip" data-v="事務作業の効率化">🗂️ 事務作業の効率化</button>
-        <button type="button" class="chip" data-v="AIを仕事で使ってみたい">🤖 AIを使ってみたい</button>
-        <button type="button" class="chip" data-v="まだ決まっていない">💬 まだ決まっていない</button>
-      </div>
-      <div class="group-label">ひとこと（未記入で大丈夫です）</div>
-      <textarea id="comment" maxlength="600" placeholder="例：お店のスマホがいっぱいで動きが重い／予約の返信に時間がかかる など"></textarea>
     </div>
 
     <div class="card">
-      <div class="step"><span class="num">4</span>内容を確かめて申し込む</div>
-      <div class="summary" id="summary"><span class="empty">日にちと時間を選んでください。</span></div>
+      <div class="step"><span class="num">3</span>これからのAI</div>
+      <p class="q">どのくらい使えるようになりたいですか？</p>
+      <div class="list" data-single="aiGoal">
+        <button type="button" class="item" data-v="まずは安心して試せるようになりたい">まずは安心して試せるようになりたい</button>
+        <button type="button" class="item" data-v="調べもの・文章づくりで普段使いしたい">調べもの・文章づくりで普段使いしたい</button>
+        <button type="button" class="item" data-v="予約・問い合わせ・事務などお店の仕事に役立てたい">予約・問い合わせ・事務など、お店の仕事に役立てたい</button>
+        <button type="button" class="item" data-v="決まった作業はAIに任せて自動化したい">決まった作業はAIに任せて自動化したい</button>
+        <button type="button" class="item" data-v="今のところ考えていない">今のところ考えていない</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step"><span class="num">4</span>無料のご相談・情報共有</div>
+      <p class="q">選んでいただいたテーマを中心に、30分ほどのご相談・情報共有の場（無料・オンライン可）を設けさせていただけますか？</p>
+      <p class="qsub">ご相談の場で、無理におすすめすることはありません。</p>
+      <div class="yes" data-single="consult">
+        <button type="button" class="item y" data-v="はい">はい、設定したい</button>
+        <button type="button" class="item" data-v="いいえ">いいえ</button>
+      </div>
+
+      <div class="sub" id="subYes">
+        <p class="q" style="font-size:15px">日程の決め方をお選びください</p>
+        <div class="list" data-single="how">
+          <button type="button" class="item" data-v="self">空いている日時を自分で選ぶ</button>
+          <button type="button" class="item" data-v="propose">日程を提案してほしい（ここで入力は終わりです）</button>
+        </div>
+
+        <div class="sub" id="subSelf">
+          <div class="group-label">日にち</div>
+          <div class="days" id="days" role="listbox" aria-label="日にち"></div>
+          <div class="group-label">時間 <span class="opt">30分・日本時間</span></div>
+          <div class="slots" id="slots"></div>
+          <p class="hint" id="slotHint">日にちを選ぶと、空いている時間が表示されます。</p>
+          <div class="group-label">ご相談の方法</div>
+          <div class="chips" data-method>
+            <button type="button" class="chip on" data-v="オンライン（Google Meet）">💻 オンライン</button>
+            <button type="button" class="chip" data-v="お電話">📞 お電話</button>
+            <button type="button" class="chip" data-v="対面（エリア・日時はご相談）">🤝 対面を相談したい</button>
+          </div>
+        </div>
+
+        <div class="sub" id="subPropose">
+          <div class="group-label">ご都合のよい曜日・時間帯があれば <span class="opt">任意</span></div>
+          <textarea id="prefer" maxlength="300" placeholder="例：平日の午後／火曜と木曜の午前 など"></textarea>
+          <p class="hint">後日、こちらから候補日をいくつかお送りします。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="contactCard">
+      <div class="step"><span class="num">✓</span>お名前・ご連絡先 <span class="opt" id="contactTag">任意</span></div>
+      <p class="qsub" id="contactHint">ご案内をお送りした宛先にご連絡します。ほかの連絡先をご希望の場合だけご記入ください。</p>
+      <div class="group-label">お店の名前・お名前</div>
+      <input type="text" id="who" maxlength="60" autocomplete="organization" placeholder="例：〇〇整体院 山田">
+      <div class="group-label">メールアドレスまたは電話番号</div>
+      <input type="text" id="contact" maxlength="100" inputmode="email" autocomplete="email" placeholder="例：info@example.com／090-xxxx-xxxx">
+    </div>
+
+    <div class="card">
+      <div class="summary" id="summary"></div>
       <div class="err" id="err"></div>
-      <button type="submit" class="submit" id="submitBtn" disabled>この日時で無料相談を申し込む</button>
-      <p class="note">お名前・ご連絡先の入力は不要です。ご案内メールの宛先あてに、確定のご連絡を差し上げます。</p>
-    </div>
-
-    <div class="card">
-      <div class="group-label" style="color:#166534">🔒 安心してご相談いただくために</div>
-      <div class="safe">
-        <div>パスワードは一切伺いません・お預かりしません</div>
-        <div>操作はお客様の手元で。こちらで勝手に消したりしません</div>
-        <div>見せたくない画面は隠したまま進められます</div>
-        <div>無料相談の場で無理におすすめすることはありません</div>
-      </div>
+      <button type="submit" class="submit" id="submitBtn" disabled>アンケートを送る</button>
+      <p class="note">パスワードやカード情報を伺うことはありません。</p>
     </div>
   </form>
 
   <div class="card done" id="done">
     <div class="ic">✓</div>
-    <h2>お申し込みを受け付けました</h2>
-    <p>原則24時間以内に、ご案内メールをお送りした宛先へ、日時の確定のご連絡を差し上げます。</p>
-    <p>オンラインの場合は、そのメールに Google Meet のリンクをお付けします。</p>
+    <h2 id="doneTitle">ご回答ありがとうございました</h2>
+    <p id="doneMsg"></p>
     <div class="summary" id="doneSummary"></div>
-    <p style="font-size:12px">日時の変更やご質問は、ご案内メールにそのままご返信いただくか、090-5536-7113 へ SMS でご連絡ください。</p>
+    <p style="font-size:12px">ご質問は、ご案内にそのままご返信いただくか、090-5536-7113 へ SMS でご連絡ください。</p>
   </div>
 </main>
 
@@ -166,7 +227,6 @@
 
 <script>
 (function(){
-  /* ── 設定 ─────────────────────────────────────────── */
   const CONFIG = {
     // 受付時間（日本時間）。平日 11:00〜15:00、土日 10:00〜16:00（終了時刻までに終わる30分枠）
     hours: { weekday: ['11:00','15:00'], weekend: ['10:00','16:00'] },
@@ -184,6 +244,7 @@
   const $ = s => document.querySelector(s);
   const WD = ['日','月','火','水','木','金','土'];
   const params = new URLSearchParams(location.search);
+  // 店の識別（ご案内のリンクに付いている s・n）。画面には出さず、回答にだけ記録する
   const sid = (params.get('s') || '').replace(/[^A-Za-z0-9_-]/g,'').slice(0,20);
   const shopName = decodeName(params.get('n'));
   const preview = params.get('preview') === '1' || !CONFIG.liveHosts.includes(location.hostname);
@@ -197,14 +258,8 @@
       return s.replace(/[<>"'`]/g,'').slice(0,60);
     }catch(e){ return ''; }
   }
-
   if(preview) $('#previewBar').hidden = false;
-  if(!sid && !preview){
-    $('#noBook').classList.add('on');
-    $('#bookForm').style.display = 'none';
-    return;
-  }
-  if(shopName) $('#forLabel').textContent = shopName + ' 様 専用の予約ページ';
+  const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
   /* ── 日本時間の日付計算 ─────────────────────────── */
   const pad = n => String(n).padStart(2,'0');
@@ -215,7 +270,7 @@
   function epoch(dateKey, min){ return Date.parse(dateKey+'T'+fmt(min)+':00+09:00'); }
 
   let busy = [];
-  const state = { day:null, slot:null, method:'オンライン（Google Meet）', topics:new Set() };
+  const state = { day:null, slot:null, method:'オンライン（Google Meet）', topics:new Set(), aiNow:'', aiGoal:'', consult:'', how:'' };
 
   function buildDays(){
     const base = jstNow(); base.setUTCHours(0,0,0,0);
@@ -247,7 +302,7 @@
       b.className = 'day' + (day.dow===6?' sat':'') + (day.dow===0?' sun':'') + (state.day===day.key?' on':'');
       b.disabled = day.free === 0;
       b.innerHTML = '<div class="m">'+(day.d.getUTCMonth()+1)+'月</div><div class="d">'+day.d.getUTCDate()+'</div><div class="w">'+WD[day.dow]+'</div><div class="c">'+(day.free? '空き'+day.free : (CONFIG.closed.includes(day.key)?'休み':'満'))+'</div>';
-      b.addEventListener('click', () => { state.day = day.key; state.slot = null; renderDays(); renderSlots(); renderSummary(); });
+      b.addEventListener('click', () => { state.day = day.key; state.slot = null; renderDays(); renderSlots(); update(); });
       box.appendChild(b);
     });
   }
@@ -262,11 +317,12 @@
       b.className = 'slot' + (state.slot===s.min?' on':'');
       b.disabled = s.taken;
       b.innerHTML = fmt(s.min) + '<small>〜' + fmt(s.min+CONFIG.slotMinutes) + '</small>';
-      b.addEventListener('click', () => { state.slot = s.min; renderSlots(); renderSummary(); });
+      b.addEventListener('click', () => { state.slot = s.min; renderSlots(); update(); });
       box.appendChild(b);
     });
-    $('#slotHint').textContent = '時間はすべて日本時間です。ご希望の枠がない場合は、ご案内メールにご返信ください。';
+    $('#slotHint').textContent = '時間はすべて日本時間です。ご希望の枠がない場合は「日程を提案してほしい」をお選びください。';
   }
+
 
   function label(){
     const day = DAYS.find(x => x.key === state.day);
@@ -274,72 +330,123 @@
     return (day.d.getUTCMonth()+1)+'月'+day.d.getUTCDate()+'日（'+WD[day.dow]+'） '+fmt(state.slot)+'〜'+fmt(state.slot+CONFIG.slotMinutes);
   }
 
-  function summaryHTML(){
-    const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-    const rows = [['日時', label()], ['方法', state.method]];
-    if(state.topics.size) rows.push(['気になること', [...state.topics].join('、')]);
-    const c = $('#comment').value.trim();
-    if(c) rows.push(['ひとこと', c]);
-    return rows.map(([k,v]) => '<div><b>'+k+'：</b>'+esc(v)+'</div>').join('');
+  function rows(){
+    const r = [];
+    if(state.topics.size) r.push(['気になること', [...state.topics].join('、')]);
+    const tn = $('#topicNote').value.trim(); if(tn) r.push(['具体的に', tn]);
+    if(state.aiNow) r.push(['AIの利用', state.aiNow]);
+    if(state.aiGoal) r.push(['これから', state.aiGoal]);
+    if(state.consult==='はい'){
+      if(state.how==='self') r.push(['ご相談', label() ? label()+'（'+state.method+'）' : '日時を選んでください']);
+      else if(state.how==='propose'){ const p=$('#prefer').value.trim(); r.push(['ご相談', '日程の提案を希望' + (p ? '（'+p+'）' : '')]); }
+      else r.push(['ご相談', '希望する（日程の決め方を選んでください）']);
+    } else if(state.consult==='いいえ') r.push(['ご相談', '今回はアンケートのみ']);
+    const w=$('#who').value.trim(), c=$('#contact').value.trim();
+    if(w) r.push(['お名前', w]); if(c) r.push(['ご連絡先', c]);
+    return r;
   }
 
-  function renderSummary(){
-    const ok = !!label();
-    $('#summary').innerHTML = ok ? summaryHTML() : '<span class="empty">日にちと時間を選んでください。</span>';
-    $('#submitBtn').disabled = !ok;
+  function problem(){
+    if(!state.consult) return '最後の質問（ご相談の場）にお答えください。';
+    if(state.consult==='はい' && !state.how) return '日程の決め方をお選びください。';
+    if(state.consult==='はい' && state.how==='self' && !label()) return '日にちと時間をお選びください。';
+    if(state.consult==='はい' && !sid && !$('#contact').value.trim()) return 'ご連絡先をご記入ください。';
+    return '';
   }
 
-  document.querySelectorAll('.chips').forEach(group => {
-    const single = group.hasAttribute('data-single');
-    group.addEventListener('click', e => {
-      const c = e.target.closest('.chip'); if(!c) return;
-      if(single){
-        group.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x===c));
-        state.method = c.dataset.v;
-      } else {
-        c.classList.toggle('on');
-        c.classList.contains('on') ? state.topics.add(c.dataset.v) : state.topics.delete(c.dataset.v);
-      }
-      renderSummary();
-    });
-  });
-  $('#comment').addEventListener('input', renderSummary);
-
-  $('#bookForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    if(!label()) return;
+  function update(){
+    $('#subYes').classList.toggle('on', state.consult==='はい');
+    $('#subSelf').classList.toggle('on', state.consult==='はい' && state.how==='self');
+    $('#subPropose').classList.toggle('on', state.consult==='はい' && state.how==='propose');
+    const needContact = state.consult==='はい' && !sid;
+    $('#contactTag').textContent = needContact ? '必須' : '任意';
+    $('#contactTag').className = needContact ? 'req' : 'opt';
+    $('#contactHint').textContent = sid ? 'ご案内をお送りした宛先にご連絡します。ほかの連絡先をご希望の場合だけご記入ください。'
+      : (needContact ? '日程のご連絡に使います。メールアドレスか電話番号のどちらかで大丈夫です。' : 'ご返信をご希望の場合はご記入ください。');
+    const done = [state.topics.size>0 || $('#topicNote').value.trim(), state.aiNow, state.aiGoal, state.consult];
+    document.querySelectorAll('#progress i').forEach((i,k) => i.classList.toggle('on', !!done[k]));
+    const r = rows();
+    $('#summary').innerHTML = r.length ? r.map(([k,v]) => '<div><b>'+k+'：</b>'+esc(v)+'</div>').join('') : '<span class="empty">質問にお答えいただくと、ここに内容が表示されます。</span>';
+    const p = problem();
     const btn = $('#submitBtn');
+    btn.disabled = !!p;
+    btn.textContent = state.consult==='はい' ? (state.how==='self' ? '回答して、この日時で申し込む' : (state.how==='propose' ? '回答して、日程の提案を待つ' : '回答を送る')) : 'アンケートを送る';
+    $('#err').textContent = p; $('#err').classList.toggle('on', !!p && !!state.consult);
+  }
+
+  document.querySelectorAll('[data-multi]').forEach(g => g.addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if(!c) return;
+    c.classList.toggle('on');
+    c.classList.contains('on') ? state.topics.add(c.dataset.v) : state.topics.delete(c.dataset.v);
+    update();
+  }));
+  document.querySelectorAll('[data-single]').forEach(g => g.addEventListener('click', e => {
+    const c = e.target.closest('.item'); if(!c) return;
+    g.querySelectorAll('.item').forEach(x => x.classList.toggle('on', x===c));
+    state[g.dataset.single] = c.dataset.v;
+    update();
+  }));
+  document.querySelector('[data-method]').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if(!c) return;
+    e.currentTarget.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x===c));
+    state.method = c.dataset.v; update();
+  });
+  ['#topicNote','#prefer','#who','#contact'].forEach(s => $(s).addEventListener('input', update));
+
+  $('#f').addEventListener('submit', async e => {
+    e.preventDefault();
+    if(problem()) return;
+    const btn = $('#submitBtn'); const label0 = btn.textContent;
     btn.disabled = true; btn.textContent = '送信中…';
+    const consultLine = state.consult==='はい'
+      ? (state.how==='self' ? '希望する／日時: ' + label() + '／方法: ' + state.method : '希望する／日程の提案を希望' + ($('#prefer').value.trim() ? '（' + $('#prefer').value.trim() + '）' : ''))
+      : '希望しない（アンケートのみ）';
     const remarks = [
-      '[無料相談の予約｜営業メール経由]',
+      '[アンケート｜' + (sid ? 'ご案内リンク経由' : '直接アクセス') + ']',
       'ID: ' + (sid || '(なし)'),
-      '店名: ' + (shopName || '(URLに店名なし)'),
-      '希望日時: ' + label(),
-      '方法: ' + state.method,
+      '店名(リンク): ' + (shopName || '(なし)'),
       '気になること: ' + ([...state.topics].join('、') || 'なし'),
-      'ひとこと: ' + ($('#comment').value.trim() || 'なし')
+      '具体的に: ' + ($('#topicNote').value.trim() || 'なし'),
+      'AIの利用: ' + (state.aiNow || '未回答'),
+      'これから: ' + (state.aiGoal || '未回答'),
+      'ご相談: ' + consultLine,
+      'お名前(入力): ' + ($('#who').value.trim() || 'なし'),
+      'ご連絡先(入力): ' + ($('#contact').value.trim() || 'なし')
     ].join('\n');
+    const who = shopName || $('#who').value.trim() || sid || '名前なし';
+    const tag = state.consult==='はい' ? (state.how==='self' ? '【相談予約】' : '【相談・日程提案】') : '【アンケート】';
     if(!preview){
       const fd = new FormData();
       fd.append(CONFIG.entry.q3, 'はい');
-      fd.append(CONFIG.entry.name, '【営業メール】' + (shopName || sid));
+      fd.append(CONFIG.entry.name, tag + who);
       fd.append(CONFIG.entry.remarks, remarks);
       try{ await fetch(CONFIG.formAction, { method:'POST', mode:'no-cors', body:fd }); }
       catch(err){
         $('#err').textContent = '送信できませんでした。通信状態をご確認のうえ、もう一度お試しください。';
-        $('#err').classList.add('on'); btn.disabled = false; btn.textContent = 'この日時で無料相談を申し込む';
+        $('#err').classList.add('on'); btn.disabled = false; btn.textContent = label0;
         return;
       }
     } else {
-      console.log('[preview] 送信内容\n' + remarks);
+      console.log('[preview] 送信内容\n' + tag + who + '\n' + remarks);
     }
-    $('#doneSummary').innerHTML = summaryHTML();
-    $('#bookForm').style.display = 'none';
+    const to = $('#contact').value.trim() ? 'ご記入の連絡先' : 'ご案内をお送りした宛先';
+    if(state.consult==='はい' && state.how==='self'){
+      $('#doneTitle').textContent = 'ご回答とお申し込みを受け付けました';
+      $('#doneMsg').textContent = '原則24時間以内に、' + to + 'へ日時の確定のご連絡を差し上げます。オンラインの場合は Google Meet のリンクをお付けします。';
+    } else if(state.consult==='はい'){
+      $('#doneTitle').textContent = 'ご回答ありがとうございました';
+      $('#doneMsg').textContent = '数日以内に、' + to + 'へ候補日をいくつかお送りします。';
+    } else {
+      $('#doneTitle').textContent = 'ご回答ありがとうございました';
+      $('#doneMsg').textContent = 'いただいた内容は、今後のご案内の参考にさせていただきます。';
+    }
+    $('#doneSummary').innerHTML = rows().map(([k,v]) => '<div><b>'+k+'：</b>'+esc(v)+'</div>').join('');
+    $('#f').style.display = 'none';
     $('#done').classList.add('on');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  function start(){ DAYS = buildDays(); const first = DAYS.find(d => d.free>0); if(first) state.day = first.key; renderDays(); renderSlots(); renderSummary(); }
+  function start(){ DAYS = buildDays(); const first = DAYS.find(d => d.free>0); if(first) state.day = first.key; renderDays(); renderSlots(); update(); }
   fetch(CONFIG.busyUrl, { cache:'no-store' })
     .then(r => r.ok ? r.json() : { busy:[] })
     .then(j => { busy = (j.busy || []).map(([a,b]) => [Date.parse(a), Date.parse(b)]).filter(x => !isNaN(x[0]) && !isNaN(x[1])); })
