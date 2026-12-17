@@ -12,21 +12,21 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Noto Sans JP', 'Inter', sans-serif;
-      color: #f1f5f9;
-      background: #070d18;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+      color: #23332C;
+      background: #F4FAF6;
       line-height: 1.7;
     }
     a { text-decoration: none; color: inherit; }
 
     :root {
-      --navy:  #070d18;
-      --teal:  #0ea5e9;
-      --dark:  #f1f5f9;
-      --gray:  #94a3b8;
-      --light: #0f1b2d;
-      --white: #132238;
-      --border: rgba(255, 255, 255, 0.1);
+      --navy:  #F4FAF6;
+      --teal:  #237556;
+      --dark:  #23332C;
+      --gray:  #55675E;
+      --light: #FFFFFF;
+      --white: #FFFFFF;
+      --border: rgba(35,51,44,0.18);
     }
 
     /* Header */
@@ -38,7 +38,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    .logo { font-size: 1.4rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: #23332C; letter-spacing: 0.04em; }
     .logo span { color: var(--teal); }
     .back-link {
       color: rgba(255,255,255,0.7);
@@ -48,7 +48,7 @@
       gap: 6px;
       transition: color 0.2s;
     }
-    .back-link:hover { color: #fff; }
+    .back-link:hover { color: #23332C; }
 
     /* Hero */
     .page-hero {
@@ -59,10 +59,10 @@
     .page-hero h1 {
       font-size: clamp(1.4rem, 3vw, 2rem);
       font-weight: 700;
-      color: #fff;
+      color: #23332C;
       margin-bottom: 10px;
     }
-    .page-hero p { font-size: 0.875rem; color: rgba(255,255,255,0.5); }
+    .page-hero p { font-size: 0.875rem; color: rgba(35,51,44,0.70); }
 
     /* Main content */
     main {
@@ -75,7 +75,7 @@
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+      box-shadow: 0 12px 32px rgba(35,117,86,0.105);
       overflow: hidden;
       margin-bottom: 16px;
     }
@@ -102,7 +102,7 @@
     td {
       padding: 20px 24px;
       font-size: 0.9rem;
-      color: #cbd5e1;
+      color: #3D4F46;
       line-height: 1.8;
       vertical-align: top;
     }
@@ -113,12 +113,12 @@
     td a:hover { opacity: 0.8; }
 
     .note {
-      background: rgba(245, 158, 11, 0.1);
-      border-left: 3px solid #f59e0b;
+      background: rgba(224,128,72,0.1);
+      border-left: 3px solid #F08C52;
       border-radius: 0 6px 6px 0;
       padding: 14px 18px;
       font-size: 0.82rem;
-      color: #fde68a;
+      color: #8A3D17;
       margin-top: 24px;
       line-height: 1.8;
     }
@@ -133,12 +133,12 @@
     /* Footer */
     footer {
       background: var(--navy);
-      color: rgba(255,255,255,0.5);
+      color: rgba(35,51,44,0.70);
       padding: 32px 40px;
       text-align: center;
       font-size: 0.78rem;
     }
-    footer a { color: rgba(255,255,255,0.5); }
+    footer a { color: rgba(35,51,44,0.70); }
     footer a:hover { color: var(--teal); }
 
     @media (max-width: 600px) {
@@ -148,6 +148,8 @@
       td { padding: 16px; font-size: 0.85rem; }
     }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-light.css" />
 </head>
 <body>
 
@@ -181,7 +183,7 @@
       </tr>
       <tr>
         <th>電話番号</th>
-        <td>090-5536-7113<br /><span style="font-size:0.8rem;color:#888;">（受付：平日 11:00〜14:00／17:00〜21:30、土日 10:00〜17:30。作業中などで出られない場合は、SMS でご連絡ください。折り返しご連絡します）</span></td>
+        <td>090-5536-7113<br /><span style="font-size:0.8rem;color:#6B7C73;">（受付：平日 11:00〜14:00／17:00〜21:30、土日 10:00〜17:30。作業中などで出られない場合は、SMS でご連絡ください。折り返しご連絡します）</span></td>
       </tr>
       <tr>
         <th>メールアドレス</th>

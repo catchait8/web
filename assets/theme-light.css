@@ -1,0 +1,8 @@
+/* やさしい相談室テーマ（A案）: 各ページの共通の仕上げ。色は各ページの <style> 側で定義。 */
+body { font-family: 'Zen Maru Gothic', 'Noto Sans JP', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+.btn-primary, .btn-ghost, .btn-cta, .nav-pill { border-radius: 999px !important; }
+.btn-primary { box-shadow: 0 6px 20px rgba(35, 117, 86, 0.18); }
+.eyebrow { border-radius: 999px; letter-spacing: 0.06em; }
+.pain-card, .flow-card, .prep-card, .faq-item, .card, .pkg-card, .policy-item, .plan-card, .subs-card, .privacy-note { border-radius: 20px; }
+.pain-card, .flow-card, .prep-card, .card, .pkg-card, .plan-card, .subs-card { box-shadow: 0 6px 20px rgba(35, 117, 86, 0.08); }
+::selection { background: #FFD9C2; color: #23332C; }

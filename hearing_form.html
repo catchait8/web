@@ -13,22 +13,22 @@
     html { scroll-behavior: smooth; }
 
     :root {
-      --navy:   #070d18;
-      --dark:   #f1f5f9;
-      --blue:   #2563eb;
-      --blue-l: #3b82f6;
-      --teal:   #0ea5e9;
-      --light:  #0b1322;
-      --gray:   #94a3b8;
-      --border: rgba(255, 255, 255, 0.12);
-      --white:  #132238;
-      --error:  #ef4444;
+      --navy:   #F4FAF6;
+      --dark:   #23332C;
+      --blue:   #174F3A;
+      --blue-l: #2E8B63;
+      --teal:   #237556;
+      --light:  #FFFFFF;
+      --gray:   #55675E;
+      --border: rgba(35,51,44,0.21);
+      --white:  #FFFFFF;
+      --error:  #D23F31;
     }
 
     body {
-      font-family: 'Noto Sans JP', 'Inter', sans-serif;
-      color: #f1f5f9;
-      background: #070d18;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+      color: #23332C;
+      background: #F4FAF6;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
@@ -41,12 +41,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(35,51,44,0.15);
     }
-    .topnav .logo { font-size: 1.4rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; text-decoration: none; }
+    .topnav .logo { font-size: 1.4rem; font-weight: 700; color: #23332C; letter-spacing: 0.04em; text-decoration: none; }
     .topnav .logo span { color: var(--teal); }
     .topnav .back-link { color: rgba(255,255,255,0.75); font-size: 0.875rem; text-decoration: none; transition: color 0.2s; }
-    .topnav .back-link:hover { color: #fff; }
+    .topnav .back-link:hover { color: #23332C; }
 
     /* ── Hero header ── */
     .hero {
@@ -60,13 +60,13 @@
       content: '';
       position: absolute; inset: 0;
       background: linear-gradient(135deg,
-        #0f1b2d 0%, #0d2847 35%, #0a1f3c 55%, #162033 75%, #0f1b2d 100%);
+        #FFFFFF 0%, #E2F2E8 35%, #E2F2E8 55%, #FFFFFF 75%, #FFFFFF 100%);
     }
     .hero::after {
       content: '';
       position: absolute; inset: 0;
       background: radial-gradient(ellipse 80% 60% at 50% 40%,
-        rgba(14, 165, 233, 0.18) 0%, transparent 70%);
+        rgba(35,117,86,0.18) 0%, transparent 70%);
     }
     .hero-inner { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; }
     .hero-eyebrow {
@@ -74,14 +74,14 @@
       font-size: 0.75rem; font-weight: 500;
       letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--teal);
-      border: 1px solid rgba(14,165,233,0.4);
+      border: 1px solid rgba(35,117,86,0.4);
       padding: 4px 14px;
       border-radius: 20px;
       margin-bottom: 22px;
     }
     .hero h1 {
       font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 700; color: #fff;
+      font-weight: 700; color: #23332C;
       line-height: 1.45; letter-spacing: 0.02em;
       margin-bottom: 20px;
     }
@@ -103,7 +103,7 @@
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 14px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(35,117,86,0.135);
       padding: 48px 44px;
     }
 
@@ -155,18 +155,18 @@
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s, transform 0.1s;
       font-size: 0.9rem;
-      color: #cbd5e1;
+      color: #3D4F46;
       line-height: 1.6;
     }
     .choice:hover {
-      background: rgba(14,165,233,0.1);
-      border-left-color: rgba(14,165,233,0.5);
+      background: rgba(35,117,86,0.1);
+      border-left-color: rgba(35,117,86,0.5);
     }
     .choice input { margin-top: 4px; accent-color: var(--teal); cursor: pointer; }
     .choice input:checked ~ .choice-text { color: var(--dark); font-weight: 500; }
     .choice:has(input:checked) {
-      background: rgba(14,165,233,0.06);
-      border-color: rgba(14,165,233,0.25);
+      background: rgba(35,117,86,0.06);
+      border-color: rgba(35,117,86,0.25);
       border-left-color: var(--teal);
     }
     .choice-text { flex: 1; }
@@ -178,13 +178,13 @@
       border-radius: 8px;
       border-left: 3px solid transparent;
     }
-    .other-row label { font-size: 0.9rem; color: #cbd5e1; white-space: nowrap; }
+    .other-row label { font-size: 0.9rem; color: #3D4F46; white-space: nowrap; }
     .other-row input[type="text"] {
       flex: 1;
       border: none; background: transparent;
       border-bottom: 1px solid var(--border);
       padding: 4px 0;
-      font-family: inherit; font-size: 0.9rem; color: var(--dark);
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: 0.9rem; color: var(--dark);
       outline: none;
       transition: border-color 0.15s;
     }
@@ -196,7 +196,7 @@
       border: none;
       border-bottom: 1.5px solid var(--border);
       padding: 10px 2px;
-      font-family: inherit;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
       font-size: 0.95rem;
       color: var(--dark);
       background: transparent;
@@ -204,7 +204,7 @@
       transition: border-color 0.15s;
     }
     .text-input:focus { border-bottom-color: var(--teal); }
-    .text-input::placeholder { color: #b0b6bf; }
+    .text-input::placeholder { color: #8A9891; }
 
     /* ── Textarea ── */
     .textarea-input {
@@ -212,7 +212,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 14px 16px;
-      font-family: inherit;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
       font-size: 0.95rem;
       color: var(--dark);
       background: var(--white);
@@ -222,8 +222,8 @@
       line-height: 1.7;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .textarea-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14,165,233,0.12); }
-    .textarea-input::placeholder { color: #b0b6bf; }
+    .textarea-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(35,117,86,0.12); }
+    .textarea-input::placeholder { color: #8A9891; }
 
     /* ── Contact group (Q4) ── */
     .contact-group {
@@ -243,7 +243,7 @@
       margin-bottom: 4px;
     }
     .contact-field .text-input { background: var(--white); padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border); }
-    .contact-field .text-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14,165,233,0.12); }
+    .contact-field .text-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(35,117,86,0.12); }
 
     /* ── Submit button ── */
     .actions {
@@ -258,16 +258,16 @@
       border: none;
       padding: 14px 36px;
       border-radius: 6px;
-      font-family: inherit;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
       font-weight: 600; font-size: 0.95rem;
       cursor: pointer;
       transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 4px 20px rgba(14,165,233,0.35);
+      box-shadow: 0 4px 20px rgba(35,117,86,0.35);
     }
     .btn-primary:hover:not(:disabled) {
       background: var(--blue-l);
       transform: translateY(-2px);
-      box-shadow: 0 6px 28px rgba(14,165,233,0.45);
+      box-shadow: 0 6px 28px rgba(35,117,86,0.45);
     }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .form-note {
@@ -283,8 +283,8 @@
       font-size: 0.9rem;
       display: none;
     }
-    .status.success { display: block; background: rgba(14,165,233,0.14); color: #7dd3fc; border-left: 3px solid var(--teal); }
-    .status.error   { display: block; background: rgba(239,68,68,0.14); color: #fca5a5;  border-left: 3px solid var(--error); }
+    .status.success { display: block; background: rgba(35,117,86,0.14); color: #1E6B4E; border-left: 3px solid var(--teal); }
+    .status.error   { display: block; background: rgba(239,68,68,0.14); color: #B42318;  border-left: 3px solid var(--error); }
 
     /* ── Footer ── */
     footer {
@@ -306,6 +306,8 @@
       .contact-group { padding: 18px; }
     }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-light.css" />
 </head>
 <body>
 
@@ -512,7 +514,7 @@
           mode: 'no-cors',
           body: fd,
         });
-        showStatus('success', '送信が完了しました。ご回答ありがとうございました。無料相談をご希望の方はこちらから日程をご予約いただけます → <a href="https://calendar.app.google.com/P1r3C9QkPEF5sxU97" style="color:#38bdf8;text-decoration:underline;font-weight:600;">無料相談を予約（30分）</a>');
+        showStatus('success', '送信が完了しました。ご回答ありがとうございました。無料相談をご希望の方はこちらから日程をご予約いただけます → <a href="https://calendar.app.google.com/P1r3C9QkPEF5sxU97" style="color:#237556;text-decoration:underline;font-weight:600;">無料相談を予約（30分）</a>');
         form.reset();
         contactGroup.classList.add('disabled');
       } catch (err) {

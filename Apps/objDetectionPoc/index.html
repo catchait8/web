@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Person Detect PoC</title>
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: light; }
   body { margin: 0; background: #111; color: #eee; font: 14px -apple-system, sans-serif; padding: 12px; padding-bottom: 40px; }
   #stage { position: relative; width: 100%; max-width: 640px; margin: 0 auto; background: #000; }
   video, canvas { width: 100%; display: block; }
@@ -13,7 +13,7 @@
   #alert { position: absolute; top: 8px; left: 8px; right: 8px; padding: 8px; text-align: center; font-weight: bold;
            background: rgba(220,0,0,.85); display: none; border-radius: 6px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; max-width: 640px; margin-inline: auto; }
-  button { font-size: 16px; padding: 10px 14px; border-radius: 8px; border: 0; background: #2d6cdf; color: #fff; }
+  button { font-size: 16px; padding: 10px 14px; border-radius: 8px; border: 0; background: #2d6cdf; color: #23332C; }
   button:disabled { background: #444; }
   select, input { font-size: 15px; padding: 6px; background: #222; color: #eee; border: 1px solid #444; border-radius: 6px; }
   #stats { max-width: 640px; margin: 8px auto; font: 13px ui-monospace, monospace; white-space: pre-wrap; background: #1a1a1a; padding: 8px; border-radius: 6px; }
@@ -21,12 +21,14 @@
   #log { height: 150px; overflow-y: auto; }
   textarea { width: 100%; max-width: 640px; height: 90px; display: block; margin: 8px auto; background: #1a1a1a; color: #ccc; border: 1px solid #333; font: 12px ui-monospace, monospace; }
   .poc-header { max-width: 640px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #2a2a2a; }
-  .poc-header .brand { font-weight: 700; font-size: 16px; color: #fff; text-decoration: none; }
-  .poc-header .brand span { color: #0ea5e9; }
-  .poc-header .back { font-size: 13px; color: #94a3b8; text-decoration: none; }
-  .poc-header .back:hover { color: #fff; }
-  .poc-guide { max-width: 640px; margin: 0 auto 12px; font-size: 12px; color: #94a3b8; background: #1a1a1a; padding: 8px 12px; border-radius: 6px; border-left: 3px solid #0ea5e9; line-height: 1.6; }
+  .poc-header .brand { font-weight: 700; font-size: 16px; color: #23332C; text-decoration: none; }
+  .poc-header .brand span { color: #237556; }
+  .poc-header .back { font-size: 13px; color: #55675E; text-decoration: none; }
+  .poc-header .back:hover { color: #23332C; }
+  .poc-guide { max-width: 640px; margin: 0 auto 12px; font-size: 12px; color: #55675E; background: #1a1a1a; padding: 8px 12px; border-radius: 6px; border-left: 3px solid #237556; line-height: 1.6; }
 </style>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/theme-light.css" />
 </head>
 <body>
 <div class="poc-header">

@@ -21,16 +21,16 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --navy:   #070d18;
-      --teal:   #0ea5e9;
-      --dark:   #f1f5f9;
-      --gray:   #94a3b8;
-      --light:  #0f1b2d;
-      --white:  #132238;
-      --border: rgba(255, 255, 255, 0.1);
+      --navy:   #F4FAF6;
+      --teal:   #237556;
+      --dark:   #23332C;
+      --gray:   #55675E;
+      --light:  #FFFFFF;
+      --white:  #FFFFFF;
+      --border: rgba(35,51,44,0.18);
     }
     body {
-      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
       color: var(--dark);
       background: var(--navy);
       line-height: 1.75;
@@ -46,18 +46,18 @@
       justify-content: space-between;
       border-bottom: 1px solid var(--border);
     }
-    .logo { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: #23332C; letter-spacing: 0.04em; }
     .logo span { color: var(--teal); }
     .back-link { color: rgba(255,255,255,0.75); font-size: 0.85rem; transition: color 0.2s; }
-    .back-link:hover { color: #fff; }
+    .back-link:hover { color: #23332C; }
 
     .page-hero {
-      background: linear-gradient(135deg, #070d18 0%, #0f1b2d 100%);
+      background: linear-gradient(135deg, #F4FAF6 0%, #FFFFFF 100%);
       padding: 44px 24px 48px;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
-    .page-hero h1 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .page-hero h1 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; color: #23332C; margin-bottom: 8px; }
     .page-hero p { font-size: 0.85rem; color: var(--gray); }
 
     main { max-width: 820px; margin: 0 auto; padding: 44px 20px 80px; }
@@ -66,31 +66,33 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 36px 32px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+      box-shadow: 0 12px 32px rgba(35,117,86,0.105);
     }
-    .intro { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 28px; }
-    .policy-item { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .intro { font-size: 0.94rem; color: #3D4F46; margin-bottom: 28px; }
+    .policy-item { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(35,51,44,0.12); }
     .policy-item:last-of-type { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
     .policy-item h2 { font-size: 1.02rem; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
-    .policy-item p { font-size: 0.9rem; color: #e2e8f0; line-height: 1.85; }
+    .policy-item p { font-size: 0.9rem; color: #23332C; line-height: 1.85; }
     .policy-item a { color: var(--teal); text-decoration: underline; }
     .updated { text-align: right; font-size: 0.82rem; color: var(--gray); margin-top: 24px; }
 
     footer {
-      background: #050911;
+      background: #EAF5EE;
       border-top: 1px solid var(--border);
       color: var(--gray);
       padding: 28px 24px;
       text-align: center;
       font-size: 0.78rem;
     }
-    footer a { color: #cbd5e1; text-decoration: underline; }
+    footer a { color: #3D4F46; text-decoration: underline; }
     footer a:hover { color: var(--teal); }
 
     @media (max-width: 600px) {
       .card { padding: 24px 18px; }
     }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme-light.css" />
 </head>
 <body>
 

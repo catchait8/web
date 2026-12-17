@@ -19,760 +19,305 @@
   <meta name="twitter:image" content="https://catchait8.github.io/web/assets/images/og-default.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy:   #070d18;
-      --dark:   #0f1b2d;
-      --surface:#132238;
-      --blue:   #2563eb;
-      --blue-l: #3b82f6;
-      --teal:   #0ea5e9;
-      --ok:     #22c55e;
-      --amber:  #f59e0b;
-      --gray:   #94a3b8;
-      --border: rgba(255, 255, 255, 0.1);
-      --font-sans: 'Noto Sans JP', 'Inter', -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-      --header-h: 56px;
-    }
-
-    html, body {
-      height: 100%;
-      overflow: hidden;
-      font-family: var(--font-sans);
-      color: #f1f5f9;
-      background: var(--navy);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { text-decoration: none; color: inherit; }
-    button { font-family: inherit; cursor: pointer; }
-    img { max-width: 100%; display: block; }
-
-    /* ── Unified Fixed Header (usecaseページと完全統一) ── */
-    header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--header-h);
-      z-index: 100;
-      background: rgba(7, 13, 24, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .logo { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
-    .logo span { color: var(--teal); }
-    nav { display: flex; align-items: center; gap: 10px; }
-    .nav-pill {
-      font-size: 0.76rem; color: #cbd5e1; padding: 5px 12px;
-      border-radius: 999px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.04); white-space: nowrap;
-      transition: 0.2s;
-    }
-    .nav-pill:hover { border-color: var(--teal); color: #fff; }
-    .btn-cta {
-      background: var(--teal); color: #fff; padding: 6px 14px;
-      border-radius: 5px; font-weight: 600; font-size: 0.78rem;
-      white-space: nowrap; transition: background 0.2s;
-    }
-    .btn-cta:hover { background: var(--blue-l); }
-
-    .hamburger {
-      width: 36px; height: 36px; background: transparent;
-      border: 1px solid rgba(255,255,255,0.2); border-radius: 6px;
-      position: relative;
-    }
-    .hamburger span {
-      position: absolute; left: 50%; top: 50%;
-      width: 16px; height: 1.5px; background: #fff;
-      transform: translate(-50%, -50%); transition: 0.2s;
-    }
-    .hamburger span:nth-child(1) { transform: translate(-50%, calc(-50% - 5px)); }
-    .hamburger span:nth-child(3) { transform: translate(-50%, calc(-50% + 5px)); }
-    .hamburger.open span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translate(-50%, -50%) rotate(-45deg); }
-
-    .mobile-drawer {
-      position: fixed; top: var(--header-h); left: 0; right: 0;
-      background: rgba(10, 17, 30, 0.98); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border); padding: 6px 24px 16px;
-      display: flex; flex-direction: column;
-      transform: translateY(-120%); opacity: 0; transition: 0.25s;
-      z-index: 99; pointer-events: none;
-    }
-    .mobile-drawer.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
-    .mobile-drawer a {
-      padding: 11px 6px; font-size: 0.9rem; color: #e2e8f0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .mobile-drawer a:last-child { border-bottom: none; }
-    .mobile-drawer a:hover, .mobile-drawer a.active { color: var(--teal); font-weight: 600; }
-
-    /* ── Fullscreen Slide Deck ── */
-    .deck {
-      height: 100dvh;
-      overflow-y: auto;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-    }
-    .slide {
-      height: 100dvh;
-      width: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      padding: calc(var(--header-h) + 14px) 42px 20px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .slide-inner {
-      width: 100%;
-      max-width: 1240px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      opacity: 0;
-      transform: translateY(22px) scale(0.985);
-      filter: blur(4px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                  filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .slide.is-active .slide-inner {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
-    }
-    .slide.is-active .feat-card,
-    .slide.is-active .goal-card,
-    .slide.is-active .plan-card {
-      animation: cardRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
-    .slide.is-active .feat-card:nth-child(2),
-    .slide.is-active .goal-card:nth-child(2),
-    .slide.is-active .plan-card:nth-child(2) { animation-delay: 0.08s; }
-    .slide.is-active .feat-card:nth-child(3),
-    .slide.is-active .plan-card:nth-child(3) { animation-delay: 0.16s; }
-    .slide.is-active .plan-card:nth-child(4) { animation-delay: 0.24s; }
-    @keyframes cardRise {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .slide-inner { opacity: 1; transform: none; filter: none; transition: none; }
-      .slide.is-active .feat-card, .slide.is-active .goal-card, .slide.is-active .plan-card { animation: none; }
-    }
-
-    /* ── Slide Dots ── */
-    .slide-dots {
-      position: fixed; right: 14px; top: 50%; transform: translateY(-50%);
-      z-index: 90; display: flex; flex-direction: column; gap: 10px;
-    }
-    .slide-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.4);
-      padding: 0; transition: 0.2s;
-    }
-    .slide-dot.active {
-      background: var(--teal); border-color: var(--teal);
-      transform: scale(1.25); box-shadow: 0 0 10px rgba(14,165,233,0.7);
-    }
-    .next-hint {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      font-family: var(--font-mono); font-size: 0.66rem; color: rgba(255,255,255,0.5);
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-      padding: 2px 12px; border-radius: 999px;
-    }
-    .next-hint:hover { color: #fff; border-color: var(--teal); }
-
-    /* ── Typography & Buttons ── */
-    .eyebrow {
-      display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
-      font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--teal); border: 1px solid rgba(14,165,233,0.4);
-      padding: 3px 12px; border-radius: 999px; margin-bottom: 12px;
-      width: fit-content;
-    }
-    .sec-title {
-      font-size: clamp(1.45rem, 3vw, 2.3rem);
-      font-weight: 700; line-height: 1.32; color: #fff; margin-bottom: 12px;
-    }
-    .sec-title em { font-style: normal; color: var(--teal); }
-    .sec-desc {
-      font-size: clamp(0.86rem, 1.45vw, 0.98rem);
-      color: var(--gray); line-height: 1.75; max-width: 680px;
-    }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--teal); color: #fff; padding: 11px 24px;
-      border-radius: 6px; font-weight: 600; font-size: 0.9rem; border: none;
-      box-shadow: 0 6px 20px rgba(14,165,233,0.3); transition: 0.2s;
-    }
-    .btn-primary:hover { background: var(--blue-l); transform: translateY(-1px); }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 8px;
-      border: 1px solid rgba(255,255,255,0.3); color: #fff;
-      padding: 11px 22px; border-radius: 6px; font-size: 0.88rem;
-      background: rgba(255,255,255,0.04); transition: 0.2s;
-    }
-    .btn-ghost:hover { border-color: var(--teal); }
-
-    /* ── Slide 1: Hero ── */
-    .s-hero {
-      background: radial-gradient(ellipse 80% 60% at 50% 35%, rgba(14,165,233,0.18), transparent 70%),
-                  linear-gradient(135deg, #070d18 0%, #0f1b2d 100%);
-      text-align: center;
-    }
-    .hero-box { max-width: 820px; margin: 0 auto; }
-    .hero-box h1 {
-      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
-      font-weight: 700; line-height: 1.32; margin-bottom: 18px;
-    }
-    .hero-box h1 em { font-style: normal; color: var(--teal); }
-    .hero-box p {
-      font-size: clamp(0.92rem, 1.6vw, 1.06rem);
-      color: #cbd5e1; max-width: 600px; margin: 0 auto 28px; line-height: 1.8;
-    }
-    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .hero-actions > .btn-primary,
-    .hero-actions > .btn-ghost {
-      min-width: 230px;
-      justify-content: center;
-      text-align: center;
-    }
-    @media (max-width: 640px) {
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-        max-width: 320px;
-        margin-inline: auto;
-      }
-      .hero-actions > .btn-primary,
-      .hero-actions > .btn-ghost {
-        width: 100%;
-        min-width: 0;
-      }
-    }
-
-    /* ── Slide 2: About ── */
-    .s-about { background: #0a1220; border-top: 1px solid var(--border); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
-    .pain-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .pain-list li {
-      display: flex; gap: 12px; align-items: flex-start;
-      padding: 13px 16px; background: var(--surface);
-      border: 1px solid var(--border); border-left: 3px solid var(--teal);
-      border-radius: 8px; font-size: 0.88rem; color: #e2e8f0; line-height: 1.55;
-    }
-    .pain-list li::before {
-      content: '?'; font-size: 0.72rem; font-weight: 700; color: var(--teal);
-      background: rgba(14,165,233,0.15); width: 22px; height: 22px;
-      border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
-    }
-
-    /* ── Slide 3: Features (画像中心・端的に) ── */
-    .s-features { background: var(--navy); border-top: 1px solid var(--border); }
-    .feat-head { text-align: center; margin-bottom: 20px; }
-    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .feat-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden;
-      display: flex; flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .feat-card:hover { transform: translateY(-3px); border-color: rgba(14,165,233,0.45); }
-    .feat-img {
-      width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
-      max-height: 190px; background: #0b1322;
-    }
-    .feat-body { padding: 16px 18px; display: flex; flex-direction: column; flex: 1; }
-    .feat-body h3 { font-size: 1.04rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
-    .feat-body p { font-size: 0.84rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 12px; flex: 1; }
-    .feat-link { font-size: 0.82rem; font-weight: 600; color: var(--teal); display: inline-flex; align-items: center; gap: 4px; }
-    .feat-link:hover { text-decoration: underline; }
-
-    /* ── Slide 4: Goal (不安と負担を取り除く) ── */
-    .s-goal {
-      background: radial-gradient(ellipse 70% 60% at 20% 20%, rgba(14,165,233,0.12), transparent 70%), #0a1220;
-      border-top: 1px solid var(--border);
-    }
-    .goal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
-    .goal-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 28px 26px;
-      border-top: 3px solid var(--teal);
-    }
-    .goal-card:nth-child(2) { border-top-color: var(--blue-l); }
-    .goal-tag {
-      display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
-      font-weight: 600; color: var(--teal); background: rgba(14,165,233,0.15);
-      padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
-    }
-    .goal-card h3 { font-size: 1.18rem; color: #fff; margin-bottom: 10px; line-height: 1.4; }
-    .goal-card p { font-size: 0.88rem; color: #cbd5e1; line-height: 1.75; margin-bottom: 14px; }
-    .goal-points { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    .goal-points li { font-size: 0.84rem; color: #94a3b8; padding-left: 18px; position: relative; }
-    .goal-points li::before { content: '✓'; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
-
-    /* ── Slide 5: Plans (One time support + サブスク) ── */
-    .s-plans { background: var(--navy); border-top: 1px solid var(--border); }
-    .plans-head { text-align: center; margin-bottom: 18px; }
-    .plans-head .sec-desc { margin: 0 auto; font-size: 0.86rem; }
-    .plans-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .plan-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px 16px; position: relative;
-      display: flex; flex-direction: column;
-    }
-    .plan-card.spot { border-color: rgba(148,163,184,0.35); background: var(--surface); }
-    .plan-card.campaign { border: 1.5px solid rgba(245,158,11,0.65); background: linear-gradient(180deg, rgba(245,158,11,0.1), var(--surface)); }
-    .plan-card.featured { border: 2px solid var(--teal); }
-    .plan-badge {
-      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-      background: var(--teal); color: #fff; font-size: 0.66rem; font-weight: 700;
-      padding: 2px 10px; border-radius: 999px; white-space: nowrap;
-    }
-    .plan-card.spot .plan-badge { background: #334155; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.15); }
-    .plan-card.campaign .plan-badge { background: var(--amber); color: #070d18; }
-    .plan-card h3 { font-size: 0.96rem; color: #fff; margin-bottom: 6px; }
-    .plan-price {
-      padding-bottom: 10px; margin-bottom: 10px;
-      border-bottom: 1px solid var(--border); font-size: 0.78rem; color: var(--gray);
-    }
-    .plan-price strong { display: block; font-size: 1.08rem; color: #fff; }
-    .price-strike { text-decoration: line-through; color: #64748b; font-size: 0.82rem; margin-right: 6px; }
-    .price-sale { color: #f8fafc; font-size: 1.18rem; font-weight: 700; }
-    .plan-card.campaign .price-sale { color: #fbbf24; }
-    .plan-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; flex: 1; }
-    .plan-card ul li { font-size: 0.78rem; color: #cbd5e1; padding-left: 16px; position: relative; line-height: 1.45; }
-    .plan-card ul li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
-    .btn-plan {
-      display: block; text-align: center; padding: 8px 12px; border-radius: 6px;
-      font-size: 0.8rem; font-weight: 600; border: 1px solid var(--teal); color: var(--teal);
-      transition: 0.2s;
-    }
-    .btn-plan:hover, .plan-card.featured .btn-plan { background: var(--teal); color: #fff; }
-    .plan-card.campaign .btn-plan { border-color: var(--amber); color: #fbbf24; }
-    .plan-card.campaign .btn-plan:hover { background: var(--amber); color: #070d18; }
-
-    /* ── Slide 6: Contact + Community + Footer ── */
-    .s-end {
-      background: radial-gradient(ellipse 70% 70% at 50% 25%, rgba(14,165,233,0.16), transparent 70%), #0a1220;
-      border-top: 1px solid var(--border);
-    }
-    .end-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: stretch; margin-bottom: 18px; }
-    .cta-panel {
-      background: linear-gradient(135deg, #0f1b2d, #132238);
-      border: 1px solid rgba(14,165,233,0.4); border-radius: 14px;
-      padding: 28px; display: flex; flex-direction: column; justify-content: center;
-    }
-    .cta-panel h2 { font-size: 1.45rem; color: #fff; margin-bottom: 10px; }
-    .cta-panel p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 20px; line-height: 1.7; }
-    .partner-panel {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: center;
-    }
-    .partner-panel h3 { font-size: 1.05rem; color: #fff; margin-bottom: 8px; }
-    .partner-panel p { font-size: 0.82rem; color: var(--gray); margin-bottom: 14px; line-height: 1.65; }
-    .mini-footer {
-      border-top: 1px solid var(--border); padding-top: 12px;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; font-size: 0.76rem; color: #64748b;
-    }
-    .mini-footer a:hover { color: var(--teal); }
-
-    /* ── Responsive: スマホ縦向き (コンテンツ溢れ防止) ── */
-    @media (max-width: 920px) {
-      .about-grid, .feat-grid, .goal-grid, .end-grid { grid-template-columns: 1fr; gap: 14px; }
-      .plans-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .nav-pill { display: none; }
-    }
-    @media (max-width: 720px) and (orientation: portrait) {
-      .slide { height: auto; min-height: 100dvh; padding: calc(var(--header-h) + 20px) 32px 36px 16px; }
-      .plans-grid { grid-template-columns: 1fr; }
-      .feat-img { max-height: 140px; }
-    }
-
-    /* ── Responsive: スマホ横型 (高さ360〜460px) ── */
-    @media (max-height: 460px) and (orientation: landscape) {
-      :root { --header-h: 46px; }
-      .slide { padding: calc(var(--header-h) + 6px) 36px 10px 18px; }
-      .sec-title { font-size: 1.32rem; margin-bottom: 6px; }
-      .hero-box h1 { font-size: 1.65rem; margin-bottom: 8px; }
-      .hero-box p { font-size: 0.82rem; margin-bottom: 14px; }
-      .pain-list { gap: 6px; }
-      .pain-list li { padding: 7px 10px; font-size: 0.75rem; }
-      .feat-head { margin-bottom: 10px; }
-      .feat-img { max-height: 92px; }
-      .feat-body { padding: 10px 12px; }
-      .feat-body h3 { font-size: 0.88rem; margin-bottom: 3px; }
-      .feat-body p { font-size: 0.74rem; margin-bottom: 6px; }
-      .goal-grid { gap: 12px; margin-top: 10px; }
-      .goal-card { padding: 12px 14px; }
-      .goal-card h3 { font-size: 0.96rem; margin-bottom: 4px; }
-      .goal-card p { font-size: 0.76rem; margin-bottom: 6px; }
-      .plans-head { margin-bottom: 10px; }
-      .plan-card { padding: 10px 12px; }
-      .plan-card ul { gap: 3px; margin-bottom: 8px; }
-      .plan-card ul li { font-size: 0.7rem; }
-      .cta-panel, .partner-panel { padding: 14px 16px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F4FAF6;font-family:'Zen Maru Gothic','Noto Sans JP',-apple-system,sans-serif;color:#23332C;line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:#237556}a:hover{color:#174F3A}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);border-bottom:1px solid #DCEBE2;backdrop-filter:blur(8px)}
+.hd-inner{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hd-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#23332C}
+.hd-logo:hover{color:#23332C}
+.hd-mark{width:40px;height:40px;border-radius:50%;background:#237556;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.hd-kana{font-size:13px;color:#4F6158;margin-left:8px}
+.hd-nav{display:flex;align-items:center;gap:6px 18px;font-size:15px}
+.hd-link{text-decoration:none;padding:10px 4px}
+.hd-cta{text-decoration:none;background:#237556;color:#fff;padding:10px 20px;border-radius:999px;font-weight:700}
+.hd-cta:hover{background:#174F3A;color:#fff}
+.hamburger{display:none;width:40px;height:40px;background:#fff;border:1px solid #DCEBE2;border-radius:12px;position:relative;cursor:pointer}
+.hamburger span{position:absolute;left:50%;top:50%;width:18px;height:2px;border-radius:2px;background:#23332C;transform:translate(-50%,-50%);transition:.2s}
+.hamburger span:nth-child(1){transform:translate(-50%,-7px)}
+.hamburger span:nth-child(3){transform:translate(-50%,5px)}
+.hamburger.open span:nth-child(1){transform:translate(-50%,-50%) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translate(-50%,-50%) rotate(-45deg)}
+.mobile-drawer{display:none;position:fixed;top:65px;left:0;right:0;z-index:99;background:rgba(255,255,255,0.98);border-bottom:1px solid #DCEBE2;box-shadow:0 12px 24px rgba(35,117,86,0.10);padding:8px 20px 16px;flex-direction:column}
+.mobile-drawer.open{display:flex}
+.mobile-drawer a{padding:12px 6px;border-bottom:1px solid #EAF3EE;text-decoration:none;color:#23332C;font-size:15px}
+.mobile-drawer a.active{color:#237556;font-weight:700}
+.plan-card{background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.plan-badge{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+.plan-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin:4px 0 8px;font-size:14px;color:#4F6158}
+.plan-list li{padding-left:22px;position:relative}
+.plan-list li::before{content:"";position:absolute;left:4px;top:8px;width:10px;height:6px;border-left:2px solid #237556;border-bottom:2px solid #237556;transform:rotate(-45deg)}
+.plan-btn{margin-top:auto;text-align:center;text-decoration:none;padding:11px 18px;border-radius:999px;font-weight:700}
+.plan-btn:hover{opacity:.9}
+#contact .c8-status{color:#23332C}
+@media (max-width:720px){
+ .hd-link{display:none}
+ .hamburger{display:block}
+ .hd-kana{display:none}
+ .hd-cta{padding:9px 16px;font-size:14px}
+ section h1{font-size:30px !important}
+ section h2{font-size:24px !important}
+}
+</style>
 </head>
 <body>
+<header class="site-header">
+<div class="hd-inner">
+<a href="index.html" class="hd-logo">
+<span class="hd-mark">C8</span>
+<span style="font-weight: 700; font-size: 20px">Catch8<span class="hd-kana">キャッチエイト</span></span>
+</a>
+<nav class="hd-nav">
+<a href="#service" class="hd-link">できること</a>
+<a href="#plans" class="hd-link">料金</a>
+<a href="#cases" class="hd-link">事例</a>
+<a href="reserve_consult.html" class="hd-cta">無料相談</a>
+<button class="hamburger" id="hamburger" type="button" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+</div>
+</header>
+<div class="mobile-drawer" id="mobileDrawer">
+<a href="index.html" class="active">ホーム</a>
+<a href="year_end_cleanup.html">年末のスマホ大掃除（90分）</a>
+<a href="package_organize.html">環境整理パッケージ（個人向け）</a>
+<a href="usecase_webcam.html">ユースケース（Webカメラ検知）</a>
+<a href="usecase_ai.html">ユースケース（AI・業務自動化）</a>
+<a href="Apps/objDetectionPoc/index.html" target="_blank">人物検知ブラウザデモ (PoC)</a>
+<a href="aboutUS.html">About Us</a>
+<a href="hearing_form.html">無料相談・ヒアリングシート</a>
+</div>
 
-  <!-- ════ HEADER ════ -->
-  <header>
-    <a href="index.html" class="logo">Catch<span>AIT</span></a>
-    <nav>
-      <a class="nav-pill" href="usecase_webcam.html">Webカメラ事例</a>
-      <a class="nav-pill" href="usecase_ai.html">AI業務自動化事例</a>
-      <a href="reserve_consult.html" class="btn-cta">いますぐ無料相談</a>
-      <button class="hamburger" id="hamburger" type="button" aria-label="メニュー" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
-  </header>
+<main>
+<section id="top" style="scroll-margin-top: 80px; max-width: 1120px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="align-self: flex-start; background: #FFE9DC; color: #8A3D17; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 700">パソコン・スマホの相談室</span>
+<h1 style="font-size: 42px; line-height: 1.5; font-weight: 700">スマホとパソコンの「ちょっと困った」を、<span style="background: linear-gradient(transparent 62%, #FFD9C2 62%)">いっしょに整えます</span></h1>
+<p style="font-size: 17px; color: #4F6158">個人・個人事業主・小規模企業のみなさまへ。散らかった写真やメール、増えすぎたアプリや会員登録の整理から、自分に役立つAIの見つけ方、いま必要なセキュリティ対策まで。お使いの機器のまま、ご自身で使いこなせるところまで伴走します。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="reserve_consult.html" style="text-decoration: none; background: #237556; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 17px">無料相談を予約（30分）</a>
+<a href="#plans" style="text-decoration: none; background: #FFFFFF; color: #237556; border: 2px solid #237556; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 17px">料金を見る</a>
+</div>
+<a href="year_end_cleanup.html" style="align-self: flex-start; text-decoration: none; display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px dashed #E9A985; color: #8A3D17; padding: 10px 18px; border-radius: 16px; font-size: 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>
+季節企画：年末のスマホ大掃除（90分）モニター実施中</a>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
+<svg viewBox="0 0 400 340" style="width: 100%; max-width: 420px; height: auto" role="img" aria-label="パソコンとスマホを前に、ふたりで話している様子のイラスト">
+<circle cx="200" cy="170" r="160" fill="#E2F2E8"></circle>
+<circle cx="320" cy="70" r="34" fill="#FFE9DC"></circle>
+<rect x="70" y="120" width="170" height="112" rx="14" fill="#FFFFFF" stroke="#23332C" stroke-width="3"></rect>
+<rect x="86" y="136" width="138" height="66" rx="6" fill="#CFE8DA"></rect>
+<path d="M50 244h210" stroke="#23332C" stroke-width="3" stroke-linecap="round"></path>
+<rect x="262" y="140" width="64" height="112" rx="12" fill="#FFFFFF" stroke="#23332C" stroke-width="3"></rect>
+<rect x="272" y="156" width="44" height="70" rx="4" fill="#FFD9C2"></rect>
+<path d="M104 160h70M104 176h96M104 192h52" stroke="#237556" stroke-width="5" stroke-linecap="round"></path>
+<path d="M282 176h24M282 192h16" stroke="#8A3D17" stroke-width="5" stroke-linecap="round"></path>
+<path d="M150 90c0-22 22-36 46-36s44 14 44 32c0 16-14 28-34 30l-12 14-2-14c-24-2-42-12-42-26z" fill="#FFFFFF" stroke="#23332C" stroke-width="3" stroke-linejoin="round"></path>
+<circle cx="180" cy="86" r="4" fill="#237556"></circle><circle cx="196" cy="86" r="4" fill="#237556"></circle><circle cx="212" cy="86" r="4" fill="#237556"></circle>
+<path d="M300 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F2B48C"></path>
+</svg>
+</div>
+</section>
 
-  <div class="mobile-drawer" id="mobileDrawer">
-    <a href="index.html" class="active">ホーム</a>
-    <a href="year_end_cleanup.html">年末のスマホ大掃除（90分）</a>
-    <a href="package_organize.html">環境整理パッケージ（個人向け）</a>
-    <a href="usecase_webcam.html">ユースケース（Webカメラ検知）</a>
-    <a href="usecase_ai.html">ユースケース（AI・業務自動化）</a>
-    <a href="Apps/objDetectionPoc/index.html" target="_blank">人物検知ブラウザデモ (PoC)</a>
-    <a href="aboutUS.html">About Us</a>
-    <a href="hearing_form.html">無料相談・ヒアリングシート</a>
-  </div>
+<section style="background: #FFFFFF; padding: 56px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 8px">
+<h2 style="font-size: 30px; font-weight: 700">こんなこと、ありませんか？</h2>
+<p style="color: #4F6158">ひとつでも当てはまれば、お気軽にどうぞ。30分の無料相談で、何から始めるかを一緒に決めましょう。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="background: #F4FAF6; border-radius: 20px; padding: 22px; display: flex; gap: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#237556" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><p>写真やメール、アプリ、会員登録やメルマガが増えすぎて、一度すっきり整理したい</p></div>
+<div style="background: #F4FAF6; border-radius: 20px; padding: 22px; display: flex; gap: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#237556" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><p>AIのサービスがたくさんあるけれど、自分の役に立つものがあるのか知りたい</p></div>
+<div style="background: #F4FAF6; border-radius: 20px; padding: 22px; display: flex; gap: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#237556" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><p>「セキュリティに気をつけて」とよく聞くけれど、具体的に何をすればいいのか分からない</p></div>
+<div style="background: #F4FAF6; border-radius: 20px; padding: 22px; display: flex; gap: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#237556" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><p>お金などの大事なデータを扱うので、知り合いや外部には相談しづらい</p></div>
+<div style="background: #F4FAF6; border-radius: 20px; padding: 22px; display: flex; gap: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#237556" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg><p>ExcelやPCでの作業を自己流でやっていて、もっと楽にしたい</p></div>
+</div>
+</div>
+</section>
 
-  <!-- Slide Dots -->
-  <div class="slide-dots" aria-label="セクション移動">
-    <button class="slide-dot active" data-slide="0" aria-label="ホーム"></button>
-    <button class="slide-dot" data-slide="1" aria-label="サービスについて"></button>
-    <button class="slide-dot" data-slide="2" aria-label="提供技術"></button>
-    <button class="slide-dot" data-slide="3" aria-label="ゴール"></button>
-    <button class="slide-dot" data-slide="4" aria-label="サポートプラン"></button>
-    <button class="slide-dot" data-slide="5" aria-label="導入事例"></button>
-    <button class="slide-dot" data-slide="6" aria-label="無料相談"></button>
-  </div>
+<section id="service" style="max-width: 1120px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 8px">
+<h2 style="font-size: 30px; font-weight: 700">Catch8 にできること</h2>
+<p style="color: #4F6158">いまお使いのスマホやパソコンのまま、ひとつずつ整えます。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 20px rgba(35,117,86,0.08)">
+<span style="width: 56px; height: 56px; border-radius: 18px; background: #E2F2E8; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#237556" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg></span>
+<h3 style="font-size: 19px">スマホ・PCのまるごと整理</h3>
+<p style="color: #4F6158; font-size: 15px">写真・動画とクラウド容量、使っていないアプリや通知、サブスク・メルマガ・会員登録の棚卸しまで。いつのまにか散らかった端末を、すっきり使いやすく整えます。</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 20px rgba(35,117,86,0.08)">
+<span style="width: 56px; height: 56px; border-radius: 18px; background: #FFE9DC; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8A3D17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"></path><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg></span>
+<h3 style="font-size: 19px">あなたに役立つAI探し</h3>
+<p style="color: #4F6158; font-size: 15px">たくさんあるAIサービスの中から、暮らしや仕事に合うものを一緒に選び、分かりやすい言葉と実際のデモで使い方をお伝えします。</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 20px rgba(35,117,86,0.08)">
+<span style="width: 56px; height: 56px; border-radius: 18px; background: #E2F2E8; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#237556" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+<h3 style="font-size: 19px">はじめてのセキュリティ対策</h3>
+<p style="color: #4F6158; font-size: 15px">パスワードの使い回しの見直しや2段階認証の設定など、まずやっておきたい基本を一つずつ整えます。</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 20px rgba(35,117,86,0.08)">
+<span style="width: 56px; height: 56px; border-radius: 18px; background: #FFE9DC; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8A3D17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 4v16"></path></svg></span>
+<h3 style="font-size: 19px">仕事の手間を減らす自動化</h3>
+<p style="color: #4F6158; font-size: 15px">Excelやスプレッドシート、LINEなど、いまお使いの道具を活かして、毎回手でやっている作業を楽にします。</p>
+</div>
+</div>
+<p style="text-align: center; color: #4F6158; font-size: 15px"><a href="usecase_webcam.html">カメラ×AIでの見守り・通知</a>や、作曲・動画・ブログの環境づくりもご相談いただけます。<br><a href="usecase_ai.html">AI・業務自動化の事例を見る</a></p>
+</section>
 
-  <main class="deck" id="deck">
+<section style="background: #FFFFFF; padding: 56px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<h2 style="font-size: 28px; font-weight: 700; text-align: center">安心して相談いただくために</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="background: #FFF4EC; border-radius: 20px; padding: 22px; display: flex; gap: 14px; align-items: flex-start"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A3D17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M8 13V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v8M16 9a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2-3a2 2 0 0 1 3-2l1 1"></path></svg><p>操作はご自身の手元で行います。こちらで勝手に遠隔操作はしません。</p></div>
+<div style="background: #FFF4EC; border-radius: 20px; padding: 22px; display: flex; gap: 14px; align-items: flex-start"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A3D17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><p>パスワードはお聞きしません・お預かりしません。</p></div>
+<div style="background: #FFF4EC; border-radius: 20px; padding: 22px; display: flex; gap: 14px; align-items: flex-start"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A3D17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.6M6.4 7.4C4 9 2.5 12 2.5 12S6 18 12 18c1.6 0 3-.4 4.2-1"></path></svg><p>見られたくない写真や画面は、共有を止めたまま進められます。</p></div>
+</div>
+</div>
+</section>
 
-    <!-- ════ SLIDE 1: HERO ════ -->
-    <section class="slide s-hero is-active" id="top" data-idx="0">
-      <div class="slide-inner">
-        <div class="hero-box">
-          <span class="eyebrow">Catch8 / キャッチエイト</span>
-          <h1>あなたの業務や生活を<br /><em>快適にする</em>方法があります</h1>
-          <p>
-            個人・個人事業主・小規模企業向けに、AI・IT環境の最適化と自動化ツール・伴走サポートを提供します。
-          </p>
-          <div class="hero-actions">
-            <a href="reserve_consult.html" class="btn-primary">無料相談を予約（30分）</a>
-            <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-ghost" style="border-color:var(--teal);">パッケージを申し込む</a>
-            <button type="button" class="btn-ghost" onclick="goSlide(2)">技術と事例を見る ↓</button>
-          </div>
-          <div style="margin-top:20px;">
-            <a href="year_end_cleanup.html" style="display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:#fde68a;font-size:0.82rem;font-weight:500;">
-              <span>✨ 季節企画：年末のスマホ大掃除（90分）モニター実施中 →</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <button class="next-hint" type="button" onclick="goSlide(1)">SCROLL / NEXT ▾</button>
-    </section>
+<section style="background: #E2F2E8; padding: 64px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 8px">
+<h2 style="font-size: 30px; font-weight: 700">使いこなす「あなた」が、私たちのゴールです</h2>
+<p style="color: #3E5148">ツールを渡して終わりにはしません。大事にしている3つのこと。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 32px; font-weight: 700; color: #237556; line-height: 1">01</span>
+<h3 style="font-size: 20px">お客様に合わせたご支援</h3>
+<p style="color: #4F6158">お使いの機器・慣れ具合・ご希望に合わせて進め方を変えます。専門用語は使わず、分かるまでご説明します。</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 32px; font-weight: 700; color: #237556; line-height: 1">02</span>
+<h3 style="font-size: 20px">ご自身で回せる状態まで伴走</h3>
+<p style="color: #4F6158">作業して終わりにせず、手順を残し、ご自身で運用できるところまでお手伝いします。今お使いのExcelやLINEも活かします。</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 32px; font-weight: 700; color: #237556; line-height: 1">03</span>
+<h3 style="font-size: 20px">気軽に相談できる、動きの早さ</h3>
+<p style="color: #4F6158">小さなご相談から歓迎です。導入後の疑問も、チャットや定例でどうぞ（返信は原則24時間以内）。</p>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 2px dashed #8CC4A8; border-radius: 24px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<span style="flex: none; background: #237556; color: #FFFFFF; font-weight: 700; padding: 8px 18px; border-radius: 999px">今のやり方を大切に</span>
+<p style="flex: 1 1 420px; min-width: 0; color: #23332C">新しい道具を入れることがゴールではありません。今のやり方を変える手間や不安も踏まえて、無理なく続けられる進め方をご提案します。</p>
+</div>
+</div>
+</section>
 
-    <!-- ════ SLIDE 2: ABOUT ════ -->
-    <section class="slide s-about" id="about" data-idx="1">
-      <div class="slide-inner">
-        <div class="about-grid">
-          <div>
-            <span class="eyebrow">About CatchAIT</span>
-            <h2 class="sec-title">あなたのまわりのIT環境を整え、<br />快適な業務と生活を手助けします</h2>
-            <p class="sec-desc">
-              個人や小規模環境で自製運用しているITツールを、最新のAI・自動化技術で最適化。日々の手作業や不安を解消します。
-            </p>
-          </div>
-          <div>
-            <ul class="pain-list">
-              <li>ExcelやPCでのデータ処理を自己流でやっており、もっと効率化したい</li>
-              <li>お金などの機密データを扱うため、外部や知り合いに相談しづらい</li>
-              <li>AIが話題だが、自分の仕事にどう活かせるか分からない・乗り遅れたくない</li>
-              <li>PC・スマホの最新技術を、実例ベースで一から身につけたい</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <button class="next-hint" type="button" onclick="goSlide(2)">NEXT · 提供技術 ▾</button>
-    </section>
+<section id="plans" style="max-width: 1120px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 28px; scroll-margin-top: 80px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 8px">
+<h2 style="font-size: 30px; font-weight: 700">料金プラン</h2>
+<p style="color: #4F6158">はじめての方には、写真・アプリ・会員登録の整理とセキュリティの見直しをまとめた「まるごと整理パッケージ」がおすすめです。<br>月額プランは、パーソナルトレーニングの月謝くらいの感覚で。ご自身のPC・スマホでそのまま相談できます。</p>
+<p style="color: #4F6158; font-size: 14px">まずは単発で試したい方から継続伴走まで。無料相談後に、環境・規模に合わせたお見積りをご提示します。</p>
+</div>
+<div style="background: #FFF4EC; border-radius: 20px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<p><span style="font-size: 13px; font-weight: 700; color: #8A3D17">はじめての方におすすめ</span><br><strong>まるごと整理パッケージ（個人向け・90〜120分）</strong><br><span style="font-size: 14px; color: #4F6158">通常 ¥12,000 → <strong style="color: #23332C">¥9,800</strong>（税込）</span></p>
+<a href="package_organize.html" style="text-decoration: none; background: #FFFFFF; color: #8A3D17; border: 2px solid #E9A985; padding: 10px 20px; border-radius: 999px; font-weight: 700">くわしく見る</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div class="plan-card" style="border: 2px solid #DCEBE2">
+<span class="plan-badge" style="background: #F4FAF6; color: #237556">単発OK</span>
+<h3 style="font-size: 19px">スポットサポート</h3>
+<p style="font-size: 13px; color: #4F6158">One time support</p>
+<p><span style="text-decoration: line-through; color: #6B7A72; font-size: 14px">¥8,000</span> <strong style="font-size: 28px">¥6,000</strong></p>
+<p style="font-size: 13px; color: #4F6158">税込 / 45分スポットサポート</p>
+<ul class="plan-list"><li>1回45分の集中オンライン支援</li><li>単発完結（継続契約なし）</li></ul>
+<a href="https://buy.stripe.com/8x200b89WdtH0kjeX01kA06" target="_blank" rel="noopener" class="plan-btn" style="background: #FFFFFF; color: #237556; border: 2px solid #237556">申し込む</a>
+</div>
+<div class="plan-card" style="border: 2px solid #E9A985">
+<span class="plan-badge" style="background: #FFE9DC; color: #8A3D17">キャンペーン中</span>
+<h3 style="font-size: 19px">ライトプラン</h3>
+<p style="font-size: 13px; color: #4F6158">Light plan</p>
+<p><span style="text-decoration: line-through; color: #6B7A72; font-size: 14px">¥10,000</span> <strong style="font-size: 28px">¥8,000</strong></p>
+<p style="font-size: 13px; color: #4F6158">月額（税込）</p>
+<ul class="plan-list"><li>相談月4回・定例月1回30分・小改修1件</li><li>解約：前月末連絡で翌月末終了</li></ul>
+<a href="https://buy.stripe.com/00w00bai40GV8QP16a1kA07" target="_blank" rel="noopener" class="plan-btn" style="background: #FFFFFF; color: #237556; border: 2px solid #237556">申し込む</a>
+</div>
+<div class="plan-card" style="border: 3px solid #237556">
+<span class="plan-badge" style="background: #237556; color: #FFFFFF">おすすめ</span>
+<h3 style="font-size: 19px">スタンダードプラン</h3>
+<p style="font-size: 13px; color: #4F6158">継続伴走プラン</p>
+<p><strong style="font-size: 28px">¥25,000</strong></p>
+<p style="font-size: 13px; color: #4F6158">月額（税込）</p>
+<ul class="plan-list"><li>相談無制限・定例月2回（各60分）・小改修1件</li><li>解約：前月末連絡で翌月末終了</li></ul>
+<a href="https://buy.stripe.com/6oU4gr2PC2P39UTg141kA08" target="_blank" rel="noopener" class="plan-btn" style="background: #237556; color: #FFFFFF; border: 2px solid #237556">申し込む</a>
+</div>
+<div class="plan-card" style="border: 2px solid #DCEBE2">
+<span class="plan-badge" style="background: #F4FAF6; color: #237556">事業者向け</span>
+<h3 style="font-size: 19px">AI/IT 顧問（準委任）</h3>
+<p style="font-size: 13px; color: #4F6158">Advisory</p>
+<p><strong style="font-size: 20px">月8h ¥40,000〜 / 16h ¥75,000〜</strong></p>
+<p style="font-size: 13px; color: #4F6158">税込（無料相談後にお見積り）</p>
+<ul class="plan-list"><li>業務棚卸し・自動化設計・小規模開発</li><li>解約：3か月毎更新（1か月前申出）</li></ul>
+<a href="reserve_consult.html" class="plan-btn" style="background: #FFFFFF; color: #237556; border: 2px solid #237556">無料相談を予約（30分）</a>
+</div>
+</div>
+<p style="font-size: 13px; color: #4F6158; text-align: center">※ 対象外：税務の判断・申告書の作成（税理士業務）、補助金・官公署向け書類作成（行政書士業務）、違法・権利侵害にあたる作業</p>
+</section>
 
-    <!-- ════ SLIDE 3: FEATURES (画像メイン・端的な表現) ── -->
-    <section class="slide s-features" id="features" data-idx="2">
-      <div class="slide-inner">
-        <div class="feat-head">
-          <span class="eyebrow">Technology</span>
-          <h2 class="sec-title">最新の技術はあなたの生活や業務を劇的に進化させます</h2>
-        </div>
-        <div class="feat-grid">
-          <div class="feat-card">
-            <img class="feat-img" src="assets/images/feat_camera.jpg" alt="カメラ × AI" />
-            <div class="feat-body">
-              <h3>カメラ × AIで</h3>
-              <p>人間と同様の見守りと連絡を。ペットや車両、勤怠や防犯を言葉で自在に通知します。</p>
-              <a class="feat-link" href="usecase_webcam.html">Webカメラ事例を見る →</a>
-            </div>
-          </div>
+<section id="cases" style="scroll-margin-top: 80px; background: #FFFFFF; padding: 64px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 8px">
+<h2 style="font-size: 30px; font-weight: 700">導入事例</h2>
+<p style="color: #4F6158">現在モニター実施中です。改善の数字やお客様の声は、順次ご紹介します。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="background: #F4FAF6; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #237556">モニター実施中</span><h3 style="font-size: 18px">個人向け PC・スマホ環境整理</h3><p style="font-size: 14px; color: #4F6158">クラウド容量の圧縮、不要なサブスクの見直し、パスワード管理・2段階認証の導入。</p></div>
+<div style="background: #F4FAF6; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #237556">モニター実施中</span><h3 style="font-size: 18px">Webカメラ × AI 見守り・通知</h3><p style="font-size: 14px; color: #4F6158">ペットや店舗前の停車検知など、言葉で決めた条件での通知を検証中。</p></div>
+<div style="background: #F4FAF6; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #237556">モニター実施中</span><h3 style="font-size: 18px">LINE × AI 業務日報・自動化</h3><p style="font-size: 14px; color: #4F6158">いつものLINEやスプレッドシートを活かした、定型の報告・集計の自動化。</p></div>
+</div>
+</div>
+</section>
 
-          <div class="feat-card">
-            <img class="feat-img" src="assets/images/feat_ai.jpg" alt="スマホで日々の業務" />
-            <div class="feat-body">
-              <h3>スマホで日々の業務を</h3>
-              <p>あなたの必要な情報を、必要な形で。いつものスマホから日々の業務を完結できます。</p>
-              <a class="feat-link" href="usecase_ai.html">スマホ・AI業務事例を見る →</a>
-            </div>
-          </div>
+<section id="contact" style="padding: 64px 24px; scroll-margin-top: 80px">
+<div data-c8-news-section style="max-width: 880px; margin: 0 auto 28px">
+<h2 style="font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 14px">お知らせ</h2>
+<div class="c8-news"></div>
+</div>
+<div style="max-width: 880px; margin: 0 auto; background: #237556; color: #FFFFFF; border-radius: 32px; padding: 48px 28px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+<h2 style="font-size: 30px; font-weight: 700">まずは、お話を聞かせてください</h2>
+<p style="font-size: 16px; color: #E6F4EC">「何から手をつければいいか分からない」という段階でも大丈夫です。<br>初回相談（30分・オンライン）は無料で、申込・契約の義務はありません。</p>
+<div class="c8-status" style="width: 100%"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<a href="reserve_consult.html" style="text-decoration: none; background: #FFFFFF; color: #174F3A; padding: 16px 28px; border-radius: 999px; font-weight: 700; font-size: 17px">無料相談を予約（30分）</a>
+<a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" target="_blank" rel="noopener" style="text-decoration: none; color: #FFFFFF; border: 2px solid #FFFFFF; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 17px">パッケージを申し込む</a>
+<a href="hearing_form.html" style="text-decoration: none; color: #FFFFFF; border: 2px solid #FFFFFF; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 17px">ヒアリングシート</a>
+</div>
+</div>
+<div style="max-width: 880px; margin: 28px auto 0; background: #FFFFFF; border: 1px dashed #8CC4A8; border-radius: 24px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; background: #E2F2E8; color: #237556; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px">Community &amp; Partners</span>
+<h3 style="font-size: 19px">ITツールを創りたい方との交流も歓迎</h3>
+<p style="font-size: 15px; color: #4F6158">空いた時間を活かして実社会のニーズに合ったツール開発をしたい方、知識や刺激を交換したいエンジニア・クリエイターの方もお気軽にご連絡ください。</p>
+<a href="hearing_form.html" style="align-self: flex-start; font-weight: 700">コミュニティについて問い合わせる</a>
+</div>
+</section>
 
-          <div class="feat-card">
-            <img class="feat-img" src="assets/images/feat_hobby.jpg" alt="趣味がまた動く" />
-            <div class="feat-body">
-              <h3>あなたの趣味が、また動く</h3>
-              <p>作曲、動画作成、ブログなど。準備が億劫なものが劇的なスピードでセットアップできます。</p>
-              <a class="feat-link" href="reserve_consult.html">環境構築を相談する →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <button class="next-hint" type="button" onclick="goSlide(3)">NEXT · 私たちのゴール ▾</button>
-    </section>
+<footer style="background: #FFFFFF; border-top: 1px solid #DCEBE2; padding: 28px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #4F6158">
+<span>&copy; 2026 CatchAIT / Catch8. All rights reserved.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px">
+<a href="package_organize.html">環境整理パッケージ</a><a href="year_end_cleanup.html">年末のスマホ大掃除</a><a href="usecase_webcam.html">Webカメラ事例</a><a href="usecase_ai.html">AI業務自動化事例</a><a href="Apps/objDetectionPoc/index.html" target="_blank" rel="noopener">人物検知ブラウザデモ (PoC)</a><a href="aboutUS.html">About Us</a><a href="tokutei.html">特定商取引法に基づく表示</a><a href="privacy.html">プライバシーポリシー</a><a href="https://www.threads.com/@catch.ait.8" target="_blank" rel="noopener">最新情報：Threads</a>
+</div>
+</div>
+</footer>
 
-    <!-- ════ SLIDE 4: GOAL (不安と負担を取り除く) ════ -->
-    <section class="slide s-goal" id="goal" data-idx="3">
-      <div class="slide-inner">
-        <span class="eyebrow">Our Goal</span>
-        <h2 class="sec-title">使いこなす「あなた」が、私たちのゴールです</h2>
-        <p class="sec-desc">ツールを売って終わりではありません。最新技術への心理的な壁と、導入の手間をまるごと取り除きます。</p>
-        <div class="goal-grid">
-          <div class="goal-card">
-            <span class="goal-tag">01 · ANXIETY FREE</span>
-            <h3>「技術に乗り遅れているかも」という<br />不安を取り除く</h3>
-            <p>日々進化するAIやITツールを、専門用語なしであなたの業務に合う形へ噛み砕いてご提案。「何から始めればいいか分からない」状態を解消します。</p>
-            <ul class="goal-points">
-              <li>あなたの業務に本当に必要な技術だけを厳選</li>
-              <li>分かりやすい言葉での解説と実践的なデモ提示</li>
-            </ul>
-          </div>
-          <div class="goal-card">
-            <span class="goal-tag">02 · ZERO BURDEN</span>
-            <h3>新しいものを導入する<br />実務的・心的負担を取り払う</h3>
-            <p>環境構築・設定・テストから運用レクチャーまで丁寧に伴走。今お使いのExcelやLINEを活かすため、現場の混乱や学習ストレスを最小限に抑えます。</p>
-            <ul class="goal-points">
-              <li>既存ツールを活かすため新しい操作を覚えなくてOK</li>
-              <li>導入後の疑問も、チャットや定例でご相談いただけます（返信は原則24時間以内）</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <button class="next-hint" type="button" onclick="goSlide(4)">NEXT · サポートプラン ▾</button>
-    </section>
-
-    <!-- ════ SLIDE 5: PLANS (One time support + サブスク) ════ -->
-    <section class="slide s-plans" id="subscription" data-idx="4">
-      <div class="slide-inner">
-        <div class="plans-head">
-          <span class="eyebrow">Plans</span>
-          <h2 class="sec-title">あなたのニーズに柔軟に対応するサポートプラン</h2>
-          <p class="sec-desc">まずは単発で試したい方から継続伴走まで。無料相談後に環境・規模に合わせた最適なお見積りをご提示します。（<a href="package_organize.html" style="color:var(--teal);text-decoration:underline;">個人向け「まるごと整理パッケージ」はこちら →</a>）</p>
-          <p class="sec-desc" style="margin-top:6px;font-weight:600;color:var(--teal);">月額プランは、パーソナルトレーニングの月謝くらいの感覚で。スクールに通わなくても、ご自身のPC・スマホでそのまま相談できます。</p>
-        </div>
-
-        <div class="plans-grid">
-          <div class="plan-card spot">
-            <div class="plan-badge">単発OK</div>
-            <h3>One time support</h3>
-            <div class="plan-price">
-              <span class="price-strike">¥8,000</span><span class="price-sale">¥6,000</span>
-              <span>税込 / 45分スポットサポート</span>
-            </div>
-            <ul>
-              <li>1回45分の集中オンライン支援</li>
-              <li>単発完結（継続契約なし）</li>
-            </ul>
-            <a href="https://buy.stripe.com/8x200b89WdtH0kjeX01kA06" class="btn-plan">申し込む</a>
-          </div>
-
-          <div class="plan-card campaign">
-            <div class="plan-badge">キャンペーン中</div>
-            <h3>ライトプラン</h3>
-            <div class="plan-price">
-              <span class="price-strike">¥10,000</span><span class="price-sale">¥8,000</span>
-              <span>月額（税込）</span>
-            </div>
-            <ul>
-              <li>相談月4回・定例月1回30分・小改修1件</li>
-              <li>解約：前月末連絡で翌月末終了</li>
-            </ul>
-            <a href="https://buy.stripe.com/00w00bai40GV8QP16a1kA07" class="btn-plan">申し込む</a>
-          </div>
-
-          <div class="plan-card featured">
-            <div class="plan-badge">おすすめ</div>
-            <h3>スタンダードプラン</h3>
-            <div class="plan-price">
-              <strong>月額 ¥25,000 <small style="font-size:0.72rem;color:var(--gray);">(税込)</small></strong>
-              <span>継続伴走プラン</span>
-            </div>
-            <ul>
-              <li>相談無制限・定例月2回（各60分）・小改修1件</li>
-              <li>解約：前月末連絡で翌月末終了</li>
-            </ul>
-            <a href="https://buy.stripe.com/6oU4gr2PC2P39UTg141kA08" class="btn-plan">申し込む</a>
-          </div>
-
-          <div class="plan-card">
-            <h3>AI/IT 顧問（準委任）</h3>
-            <div class="plan-price">
-              <strong>月8h ¥40,000〜 / 16h ¥75,000〜</strong>
-              <span>税込（無料相談後にお見積り）</span>
-            </div>
-            <ul>
-              <li>業務棚卸し・自動化設計・小規模開発</li>
-              <li>解約：3か月毎更新（1か月前申出）</li>
-            </ul>
-            <a href="reserve_consult.html" class="btn-plan">無料相談を予約（30分）</a>
-          </div>
-        </div>
-        <p style="text-align:center;margin-top:12px;font-size:0.76rem;color:var(--gray);">
-          ※ 対象外：税務の判断・申告書の作成（税理士業務）、補助金・官公署向け書類作成（行政書士業務）、違法・権利侵害にあたる作業
-        </p>
-      </div>
-      <button class="next-hint" type="button" onclick="goSlide(5)">NEXT · 導入事例 ▾</button>
-    </section>
-
-    <!-- ════ SLIDE 6: CASE STUDIES (モニター実施中) ════ -->
-    <section class="slide s-about" id="cases" data-idx="5">
-      <div class="slide-inner">
-        <div class="feat-head">
-          <span class="eyebrow">Case Studies</span>
-          <h2 class="sec-title">導入事例</h2>
-          <p class="sec-desc" style="margin:0 auto;">現在モニター実施中（実際の改善数値・お客様の声を順次公開予定です）。</p>
-        </div>
-        <div class="feat-grid">
-          <div class="feat-card" style="padding:22px;">
-            <span class="goal-tag" style="margin-bottom:8px;">モニター実施中</span>
-            <h3 style="font-size:1.02rem;color:#fff;margin-bottom:6px;">個人向け PC・スマホ環境整理</h3>
-            <p style="font-size:0.82rem;color:var(--gray);">クラウド容量の圧縮、不要サブスク見直し、パスワード管理・2段階認証の導入を実施中。</p>
-          </div>
-          <div class="feat-card" style="padding:22px;">
-            <span class="goal-tag" style="margin-bottom:8px;">モニター実施中</span>
-            <h3 style="font-size:1.02rem;color:#fff;margin-bottom:6px;">Webカメラ × AI 見守り・通知</h3>
-            <p style="font-size:0.82rem;color:var(--gray);">ペットや店舗前の停車検知など、自然言語条件での通知ルール構築を検証中。</p>
-          </div>
-          <div class="feat-card" style="padding:22px;">
-            <span class="goal-tag" style="margin-bottom:8px;">モニター実施中</span>
-            <h3 style="font-size:1.02rem;color:#fff;margin-bottom:6px;">LINE × AI 業務日報・自動化</h3>
-            <p style="font-size:0.82rem;color:var(--gray);">既存のLINEやスプレッドシートを活かした定型報告・集計の自動化を実施中。</p>
-          </div>
-        </div>
-      </div>
-      <button class="next-hint" type="button" onclick="goSlide(6)">NEXT · 無料相談 ▾</button>
-    </section>
-
-    <!-- ════ SLIDE 7: CONTACT + COMMUNITY + FOOTER ════ -->
-    <section class="slide s-end" id="contact" data-idx="6">
-      <div class="slide-inner">
-        <div data-c8-news-section style="margin-bottom:20px;">
-          <span class="eyebrow" style="margin-bottom:8px;">News · お知らせ</span>
-          <div class="c8-news"></div>
-        </div>
-        <div class="end-grid">
-          <div class="cta-panel">
-            <span class="eyebrow" style="margin-bottom:8px;">Free Consultation</span>
-            <h2>まずは無料でご相談ください</h2>
-            <p>
-              あなたの業務や生活の課題をヒアリングし、最適なAI・IT活用をご提案します。<br />
-              初回相談（30分・オンライン）は完全無料です。申込・契約の義務はありません。
-            </p>
-            <div class="c8-status" style="margin:0 0 18px;max-width:none;"></div>
-            <div class="hero-actions" style="justify-content:flex-start;">
-              <a href="reserve_consult.html" class="btn-primary">無料相談を予約（30分）</a>
-              <a href="https://buy.stripe.com/4gM7sDcqc0GV9UT0261kA02" class="btn-ghost" style="border-color:var(--teal);">パッケージを申し込む</a>
-              <a href="hearing_form.html" class="btn-ghost">ヒアリングシート</a>
-            </div>
-          </div>
-
-          <div class="partner-panel" id="community">
-            <span class="eyebrow" style="margin-bottom:8px;">Community &amp; Partners</span>
-            <h3>ITツールを創りたい方との交流も歓迎</h3>
-            <p>
-              空いた時間を活かして実社会のニーズに合ったツール開発をしたい方、知識や刺激を交換したいエンジニア・クリエイターの方もお気軽にご連絡ください。
-            </p>
-            <a href="hearing_form.html" class="btn-ghost" style="width:fit-content;">コミュニティについて問い合わせる</a>
-          </div>
-        </div>
-
-        <footer class="mini-footer">
-          <span>&copy; 2026 CatchAIT / Catch8. All rights reserved.</span>
-          <div style="display:flex;gap:18px;flex-wrap:wrap;">
-            <a href="package_organize.html">環境整理パッケージ</a>
-            <a href="usecase_webcam.html">Webカメラ事例</a>
-            <a href="usecase_ai.html">AI業務自動化事例</a>
-            <a href="aboutUS.html">About Us</a>
-            <a href="tokutei.html">特定商取引法に基づく表示</a>
-            <a href="privacy.html">プライバシーポリシー</a>
-            <a href="https://www.threads.com/@catch.ait.8" target="_blank" rel="noopener">最新情報：Threads</a>
-          </div>
-        </footer>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    /* ── Hamburger Drawer ── */
-    (function () {
-      const btn = document.getElementById('hamburger');
-      const drawer = document.getElementById('mobileDrawer');
-      const close = () => { btn.classList.remove('open'); drawer.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
-      btn.addEventListener('click', () => {
-        const open = btn.classList.toggle('open');
-        drawer.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', String(open));
-      });
-      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
-      document.addEventListener('click', e => { if (drawer.classList.contains('open') && !drawer.contains(e.target) && !btn.contains(e.target)) close(); });
-    })();
-
-    /* ── Slide Navigation ── */
-    const deck = document.getElementById('deck');
-    const dots = document.querySelectorAll('.slide-dot');
-    const slides = document.querySelectorAll('.slide');
-
-    function goSlide(idx) {
-      slides[idx]?.scrollIntoView({ behavior: 'smooth' });
-    }
-    dots.forEach(d => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
-
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          en.target.classList.add('is-active');
-          const i = Number(en.target.dataset.idx);
-          dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
-        }
-      });
-    }, { root: deck, threshold: 0.45 });
-    slides.forEach(s => obs.observe(s));
-  </script>
-  <script src="assets/status.js"></script>
+</main>
+<script>
+(function(){
+ var hb=document.getElementById('hamburger'),dr=document.getElementById('mobileDrawer');
+ if(!hb||!dr)return;
+ hb.addEventListener('click',function(){var o=dr.classList.toggle('open');hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',o?'true':'false');});
+ dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){dr.classList.remove('open');hb.classList.remove('open');hb.setAttribute('aria-expanded','false');});});
+})();
+</script>
+<script src="assets/status.js"></script>
 </body>
 </html>
