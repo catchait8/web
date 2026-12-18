@@ -132,7 +132,7 @@
         <button type="button" class="chip" data-v="パソコンの動きが遅い・調子が悪い">💻 パソコンの動きが遅い・調子が悪い</button>
         <button type="button" class="chip" data-v="その他">✏️ その他</button>
       </div>
-      <div class="group-label" style="margin-top:16px">具体的に書いていただくと、より合ったお話ができます <span class="opt">任意</span></div>
+      <div class="group-label" style="margin-top:16px">もし思いあたる相談事項がございましたら、具体的にご記入いただけるとよりテーマに沿ったお話ができます（任意）</div>
       <textarea id="topicNote" maxlength="600" placeholder="例：お店のスマホが写真でいっぱい／LINEの通知を見落としがち など"></textarea>
     </div>
 
@@ -149,15 +149,23 @@
     </div>
 
     <div class="card">
-      <div class="step"><span class="num">3</span>これからのAI</div>
-      <p class="q">どのくらい使えるようになりたいですか？</p>
-      <div class="list" data-single="aiGoal">
-        <button type="button" class="item" data-v="まずは安心して試せるようになりたい">まずは安心して試せるようになりたい</button>
-        <button type="button" class="item" data-v="調べもの・文章づくりで普段使いしたい">調べもの・文章づくりで普段使いしたい</button>
-        <button type="button" class="item" data-v="予約・問い合わせ・事務などお店の仕事に役立てたい">予約・問い合わせ・事務など、お店の仕事に役立てたい</button>
-        <button type="button" class="item" data-v="決まった作業はAIに任せて自動化したい">決まった作業はAIに任せて自動化したい</button>
-        <button type="button" class="item" data-v="今のところ考えていない">今のところ考えていない</button>
+      <div class="step"><span class="num">3</span>AIへのご懸念・不安 <span class="opt">任意</span></div>
+      <p class="q">AIを使用される上で、もしご懸念や不安などございましたら、あてはまるものを教えてください。</p>
+      <p class="qsub">複数選んでいただけます。</p>
+      <div class="chips" data-multi="worries">
+        <button type="button" class="chip" data-v="料金がかかりそう・費用に見合うか分からない">💴 料金がかかりそう・費用に見合うか分からない</button>
+        <button type="button" class="chip" data-v="情報漏えい・お客さまの個人情報の扱い">🔐 情報漏えい・お客さまの個人情報の扱い</button>
+        <button type="button" class="chip" data-v="AIに任せること自体に抵抗がある">🙇 AIに任せること自体に抵抗がある</button>
+        <button type="button" class="chip" data-v="AIの答えが正しいか不安">❓ AIの答えが正しいか不安</button>
+        <button type="button" class="chip" data-v="使い方が難しそう・覚えられるか心配">🧩 使い方が難しそう・覚えられるか心配</button>
+        <button type="button" class="chip" data-v="何に使えばよいか分からない">🤔 何に使えばよいか分からない</button>
+        <button type="button" class="chip" data-v="試したり覚えたりする時間がない">⏰ 試したり覚えたりする時間がない</button>
+        <button type="button" class="chip" data-v="お客さまにどう思われるか気になる">👥 お客さまにどう思われるか気になる</button>
+        <button type="button" class="chip" data-v="その他">✏️ その他</button>
+        <button type="button" class="chip" data-v="特にない" data-only="1">🙆 特にない</button>
       </div>
+      <div class="group-label" style="margin-top:16px">その他・気になる点があればご記入ください（任意）</div>
+      <textarea id="worryNote" maxlength="400" placeholder="例：AIに入力した内容がどこに残るのか知りたい など"></textarea>
     </div>
 
     <div class="card">
@@ -273,7 +281,7 @@
   function epoch(dateKey, min){ return Date.parse(dateKey+'T'+fmt(min)+':00+09:00'); }
 
   let busy = [];
-  const state = { day:null, slot:null, method:'オンライン（Google Meet）', topics:new Set(), aiNow:'', aiGoal:'', consult:'', how:'' };
+  const state = { day:null, slot:null, method:'オンライン（Google Meet）', topics:new Set(), worries:new Set(), aiNow:'', consult:'', how:'' };
 
   function buildDays(){
     const base = jstNow(); base.setUTCHours(0,0,0,0);
@@ -338,7 +346,8 @@
     if(state.topics.size) r.push(['気になること', [...state.topics].join('、')]);
     const tn = $('#topicNote').value.trim(); if(tn) r.push(['具体的に', tn]);
     if(state.aiNow) r.push(['AIの利用', state.aiNow]);
-    if(state.aiGoal) r.push(['これから', state.aiGoal]);
+    if(state.worries.size) r.push(['AIへの懸念', [...state.worries].join('、')]);
+    const wn = $('#worryNote').value.trim(); if(wn) r.push(['懸念の詳細', wn]);
     if(state.consult==='はい'){
       if(state.how==='self') r.push(['ご相談', label() ? label()+'（'+state.method+'）' : '日時を選んでください']);
       else if(state.how==='propose'){ const p=$('#prefer').value.trim(); r.push(['ご相談', '日程の提案を希望' + (p ? '（'+p+'）' : '')]); }
@@ -366,7 +375,7 @@
     $('#contactTag').className = needContact ? 'req' : 'opt';
     $('#contactHint').textContent = sid ? 'ご案内をお送りした宛先にご連絡します。ほかの連絡先をご希望の場合だけご記入ください。'
       : (needContact ? '日程のご連絡に使います。メールアドレスか電話番号のどちらかで大丈夫です。' : 'ご返信をご希望の場合はご記入ください。');
-    const done = [state.topics.size>0 || $('#topicNote').value.trim(), state.aiNow, state.aiGoal, state.consult];
+    const done = [state.topics.size>0 || $('#topicNote').value.trim(), state.aiNow, state.worries.size>0 || $('#worryNote').value.trim(), state.consult];
     document.querySelectorAll('#progress i').forEach((i,k) => i.classList.toggle('on', !!done[k]));
     const r = rows();
     $('#summary').innerHTML = r.length ? r.map(([k,v]) => '<div><b>'+k+'：</b>'+esc(v)+'</div>').join('') : '<span class="empty">質問にお答えいただくと、ここに内容が表示されます。</span>';
@@ -379,8 +388,13 @@
 
   document.querySelectorAll('[data-multi]').forEach(g => g.addEventListener('click', e => {
     const c = e.target.closest('.chip'); if(!c) return;
+    const set = state[g.dataset.multi];
     c.classList.toggle('on');
-    c.classList.contains('on') ? state.topics.add(c.dataset.v) : state.topics.delete(c.dataset.v);
+    if(c.classList.contains('on')){
+      // 「特にない」は他の選択肢と同時に選べない
+      g.querySelectorAll('.chip.on').forEach(x => { if(x!==c && (!!x.dataset.only || !!c.dataset.only)){ x.classList.remove('on'); set.delete(x.dataset.v); } });
+      set.add(c.dataset.v);
+    } else set.delete(c.dataset.v);
     update();
   }));
   document.querySelectorAll('[data-single]').forEach(g => g.addEventListener('click', e => {
@@ -394,7 +408,7 @@
     e.currentTarget.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x===c));
     state.method = c.dataset.v; update();
   });
-  ['#topicNote','#prefer','#who','#contact'].forEach(s => $(s).addEventListener('input', update));
+  ['#topicNote','#worryNote','#prefer','#who','#contact'].forEach(s => $(s).addEventListener('input', update));
 
   $('#f').addEventListener('submit', async e => {
     e.preventDefault();
@@ -411,7 +425,8 @@
       '気になること: ' + ([...state.topics].join('、') || 'なし'),
       '具体的に: ' + ($('#topicNote').value.trim() || 'なし'),
       'AIの利用: ' + (state.aiNow || '未回答'),
-      'これから: ' + (state.aiGoal || '未回答'),
+      'AIへの懸念: ' + ([...state.worries].join('、') || '未回答'),
+      '懸念の詳細: ' + ($('#worryNote').value.trim() || 'なし'),
       'ご相談: ' + consultLine,
       'お名前(入力): ' + ($('#who').value.trim() || 'なし'),
       'ご連絡先(入力): ' + ($('#contact').value.trim() || 'なし')
